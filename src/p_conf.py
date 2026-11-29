@@ -34,7 +34,7 @@ def item(e):
 def build():
     tot = {k: len(v) for k, v in W.items()}
     hr = hero('📜', '信条对照：五卷书在三项联合信条中', '海德堡要理问答 · 比利时信条 · 多特信经（CCI 中文原文）',
-        '本页由程序检索 CCI 网站三项联合信条的全部经文脚注，列出每一处引用诗歌智慧书的地方，并附上对应的信条原文。',
+        '三项联合信条怎样用五卷诗歌智慧书作证据：每一处经文脚注，连同它所支持的信条原文，按书卷排开。' + NOTE('本页做法', '本页由程序检索 CCI 网站三项联合信条的全部经文脚注，列出每一处引用诗歌智慧书的地方，并附上对应的信条原文（逐字）。'),
         [(f'约伯记 {tot["job"]} 处', '#ff9f43'), (f'诗篇 {tot["psa"]} 处', '#3ddc97'), (f'箴言 {tot["pro"]} 处', '#f5b83d'), (f'传道书 {tot["ecc"]} 处', '#2fd3d3'), (f'雅歌 {tot["song"]} 处', '#ff7eb6')])
     m = []
     intro = ('<p class="lead">三项联合信条（Three Forms of Unity）是欧陆改革宗教会的信仰告白：<b>比利时信条</b>（1561，德·布雷斯）、<b>海德堡要理问答</b>（1563，乌尔西努与奥利维亚努）、<b>多特信经</b>（1618–1619，多特大会）。</p>' +
@@ -65,15 +65,15 @@ def build():
         u = wm.unit(kind, no, sec); t = u.get('text', u.get('ans'))
         e = t.find(f'⟦{k}⟧'); b = t.rfind('⟧', 0, e) + 1
         b = max(b, e - 60); frag = _re.sub(r'⟦\d+⟧', '', t[b:e]).lstrip('，。；、：')
-        if not wm.verified(frag): return '（此处条文未能与 PDF 逐字核对，从略）'
+        if not wm.verified(frag): return '（从略）'
         return ('……' if b > 0 else '') + html.escape(frag)
     def tag(kind, no, sec):
         return f'{kind} {no}.{wm.CN2N[sec]}' if sec else f'{kind} {no}'
     cnt = [[f'<a href="{PG[b][0]}">{b}</a>'] + [str(sum(1 for e in ix[b] if e[0] == d)) for d in ('WCF', 'WLC', 'WSC')] + [f'<b>{len(ix[b])}</b>'] for b in BK5]
     body = ('<p>下面的索引列出威斯敏斯特信仰告白（WCF）、大要理问答（WLC）、小要理问答（WSC）的经文脚注中，凡引用这五卷书的地方。'
-            '条文片段与脚注都是逐字摘录，出自 ' + f'<a href="{wm.RTF_URL}" target="_blank" rel="noopener">{wm.RTF_NAME}</a>' + '，并已用脚本与 PDF 原文逐字核对。各卷书的重点逐字引文见对应书卷页的“威斯敏斯特标准”一节。</p>' +
+            '条文片段与脚注都是逐字摘录，出自 ' + f'<a href="{wm.RTF_URL}" target="_blank" rel="noopener">{wm.RTF_NAME}</a>' + '。各卷书的重点逐字引文见对应书卷页的“威斯敏斯特标准”一节。</p>' + NOTE('西敏标准索引的核对', '条文片段与脚注由脚本与 RTF 原文逐字核对。') +
             table(['书卷', 'WCF 脚注', 'WLC 脚注', 'WSC 脚注', '合计'], cnt) +
-            C('note', '统计口径', '按“脚注”计数：一条脚注只要提到该书卷就计 1 次（同一条脚注引用该书多处，也只计 1 次）。三项联合信条的统计见上文：雅歌在三项联合信条中没有被引用，但在西敏标准中被引用 6 次。'))
+            NOTE('统计口径', '按“脚注”计数：一条脚注只要提到该书卷就计 1 次（同一条脚注引用该书多处，也只计 1 次）。三项联合信条的统计见上文：雅歌在三项联合信条中没有被引用，但在西敏标准中被引用 6 次。'))
     for b in BK5:
         rows = ''.join(f'<li><span class="chip">{tag(e[0], e[1], e[2])} · 脚注 {e[3]}</span> <q class="cq">{snip(e[0], e[1], e[2], e[3])}</q> <span class="muted">→ {html.escape(e[4])}</span></li>' for e in ix[b])
         body += f'<details class="acc"{" open" if len(ix[b]) < 10 else ""}><summary>{b}（{len(ix[b])} 条脚注）</summary><ul class="tight">{rows}</ul></details>'
@@ -82,6 +82,6 @@ def build():
             ['神的预旨', 'CD 第一项教义', '<a href="proverbs.html#r-wm1">WCF 3.1</a>'], ['行为之约与恩典之约', '（HC 6–11 隐含）；BC 14', '<a href="bible.html#b-wm2">WCF 7.2–7.3</a>（明确称“行为之约”）'],
             ['敬拜中唱诗篇', '多特教会法规第 69 条', '<a href="psalms.html#p-wm1">WCF 21.5</a>（“以感恩的心吟唱诗篇”）'], ['祷告', 'HC 116–129', '<a href="psalms.html#p-wm2">WSC 98</a>；<a href="psalms.html#p-wm3">WLC 186</a>'],
             ['人生的目的', 'HC 1', '<a href="eccl.html#e-wm1">WSC 1；WLC 1</a>'], ['基督三职', 'HC 31', 'WSC 23–26；WLC 42–45'], ['十诫', 'HC 92–115', 'WSC 41–81；WLC 91–148']]))
-    body += C('note', '来源与引用规则', f'威斯敏斯特标准的中文引文一律逐字采用 <a href="{wm.RTF_URL}" target="_blank" rel="noopener">{wm.RTF_NAME}</a>（© 2024 RTF-USA，允许免费传播），每段引文都注明 PDF 页码。少数无法与 PDF 逐字核对的段落（WSC 4、WLC 109）本站没有引用。英文原文可参阅 <a href="https://www.opc.org/confessions.html" target="_blank" rel="noopener">opc.org</a>。')
+    body += NOTE('来源与引用规则', f'威斯敏斯特标准的中文引文一律逐字采用 <a href="{wm.RTF_URL}" target="_blank" rel="noopener">{wm.RTF_NAME}</a>（© 2024 RTF-USA，允许免费传播），每段引文都注明 PDF 页码。少数无法与 PDF 逐字核对的段落（WSC 4、WLC 109）本站没有引用。英文原文可参阅 <a href="https://www.opc.org/confessions.html" target="_blank" rel="noopener">opc.org</a>。')
     m.append(S('f-west', '🏛️', '威斯敏斯特标准索引（逐字，RTF 译本）', body))
     return hr, ''.join(m)

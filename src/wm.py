@@ -2,6 +2,7 @@
 """威斯敏斯特标准逐字引文：RTF-USA《威斯敏斯特标准》简体中文新版（贾少彬 译，© 2024 RTF-USA，免费分发）。
 文字取自 data/westminster_rtf.json（由该 PDF 解析），每段引文在构建时都要在 PDF 全文（data/rtf_live.txt）中逐字找到，否则构建失败。"""
 import json, os, re, unicodedata, html
+from lib import NOTE
 B = os.path.join(os.path.dirname(__file__), '..', 'data')
 RTF_URL = 'https://rtf-usa.com/wp-content/uploads/2024/08/RTF-Westminster-Standards-FINAL-DIGITAL.pdf'
 RTF_NAME = 'RTF-USA《威斯敏斯特标准》简体中文新版（贾少彬 译，2024）'
@@ -73,7 +74,8 @@ def W(kind, no, sec=None, part=None, refs=True, hi=(), book=None):
     USED.append(tag)
     qh = f'<p class="q">问：{html.escape(q)}</p>' if q else ''
     return (f'<div class="conf wm"><div class="conf-h">🏛️ {head}</div>{qh}<p class="a">{"答：" if q else ""}{body}</p>{rf}'
-            f'<a class="src" href="{RTF_URL}" target="_blank" rel="noopener">原文 · {RTF_NAME}{f" · PDF 第 {pg} 页" if pg else ""}</a></div>')
+            f'<a class="src" href="{RTF_URL}" target="_blank" rel="noopener" title="{RTF_NAME}{f" · 第 {pg} 页" if pg else ""}">原文 ↗</a></div>'
+            + NOTE('威斯敏斯特标准引文', f'WCF / WLC / WSC 引文与经文脚注逐字取自 <a href="{RTF_URL}" target="_blank" rel="noopener">{RTF_NAME}</a>，构建时用程序与原文逐字核对；每条引文旁的「原文 ↗」可打开原文（悬停可见页码）。'))
 BOOKS = {'约伯记': 'job', '诗篇': 'psa', '箴言': 'pro', '传道书': 'ecc', '雅歌': 'song'}
 def index_refs():
     """五卷书在西敏三份文件经文脚注中的出现：{book: [(tag, 单位文字, 脚注号, 脚注)]}"""

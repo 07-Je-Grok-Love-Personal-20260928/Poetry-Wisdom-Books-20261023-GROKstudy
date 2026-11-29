@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """v4.3.0 可视化：所有数字都由真实数据（本站概述、原书目录、和合本诗篇全文）计算；SVG/HTML 内联，<template> 懒渲染，附数据表。"""
 import re, math, json, os, collections
-from lib import esc
+from lib import esc, NOTE
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 PSV = json.load(open(os.path.join(ROOT, 'data', 'psalms_cuv.json')))           # 和合本诗篇全文（每篇经节列表）
 VERSES = {int(k): len(v) for k, v in PSV.items()}
@@ -22,7 +22,10 @@ def nt_refs(text):
 # ---------- 通用外壳 ----------
 def fig(vid, title, inner, table='', note='', cls=''):
     tb = f'<details class="vz-t"><summary>📋 数据表（无障碍 / 打印）</summary>{table}</details>' if table else ''
-    nt = f'<p class="vz-n">{note}</p>' if note else ''
+    if note and not note.startswith('👆'):
+        nt = NOTE('图表 · ' + re.sub(r'^\W+\s*', '', title), note)
+    else:
+        nt = f'<p class="vz-n">{note}</p>' if note else ''
     return (f'<figure class="vz {cls}" id="{vid}" aria-labelledby="{vid}-t"><figcaption id="{vid}-t">{title}</figcaption>'
             f'<div class="vz-c"><div class="vz-ph" aria-hidden="true"></div></div><template>{inner}</template>{tb}{nt}</figure>')
 def tbl(head, rows):

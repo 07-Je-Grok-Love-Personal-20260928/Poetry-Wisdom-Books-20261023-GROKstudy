@@ -196,3 +196,7 @@ def automark(main, extra=(), per_sec=12):
         out.append(''.join(res))
     automark.count = getattr(automark, 'count', 0) + nmark
     return ''.join(out)
+# ================= v5.0.0：来源与说明一律收进页脚 =================
+def NOTE(title, html):
+    """出处、版权、方法、转换等说明：正文里只留标记，shell.page 构建时统一移到页面最底部的「来源与说明」折叠区。"""
+    return f'<aside class="srcn" data-t="{esc(title)}">{html}</aside>'
