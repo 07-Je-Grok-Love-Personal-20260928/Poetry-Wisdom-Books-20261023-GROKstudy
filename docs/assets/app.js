@@ -110,11 +110,14 @@ var pc=$('#pcount');if(pc)pc.textContent=Object.keys(vis).length;
 function svgs(f){document.querySelectorAll('svg.scene.live,svg.map.live,.anim.live svg,.dg.live svg,svg.anim.live,svg.dg.live').forEach(function(s){if(s.pauseAnimations){try{f?s.pauseAnimations():s.unpauseAnimations()}catch(_){}}})}
 addEventListener('scroll',function(){if(!on){on=true;de.classList.add('scrolling');svgs(true)}clearTimeout(t);t=setTimeout(function(){on=false;de.classList.remove('scrolling');svgs(false)},180)},{passive:true})})();
 // v4 灵修进度：勾选已读（本机保存）
-(function(){var bx=document.querySelectorAll('.dchk input');if(!bx.length)return;var K='pw-dev',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
-function up(){var n=0;bx.forEach(function(b){if(b.checked)n++});var c=document.getElementById('dcount'),br=document.getElementById('dbar');if(c)c.textContent=n;if(br)br.style.setProperty('--p',(n/bx.length).toFixed(4))}
-bx.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){if(b.checked)st[b.dataset.k]=1;else delete st[b.dataset.k];try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}up()})});up()})();
+(function(){if(!document.querySelector('.dchk input,[data-lzwk]'))return;var K='pw-dev',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
+function total(){var n=document.querySelectorAll('.dchk input').length;document.querySelectorAll('[data-lzwk]').forEach(function(x){n+=+x.getAttribute('data-n')||0});return n}
+function up(){var n=0;for(var k in st)if(/^d\d+$/.test(k))n++;var c=document.getElementById('dcount'),br=document.getElementById('dbar'),t=total();if(c)c.textContent=n;if(br)br.style.setProperty('--p',(t?n/t:0).toFixed(4))}
+function apply(root){(root||document).querySelectorAll('.dchk input').forEach(function(b){b.checked=!!st[b.dataset.k]})}
+document.addEventListener('change',function(e){var b=e.target;if(!b.closest||!b.closest('.dchk'))return;if(b.checked)st[b.dataset.k]=1;else delete st[b.dataset.k];try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}up()});
+window.__dchkApply=apply;apply();up()})();
 /* v4.1：带 # 的深链接——先让目标之前的 .sec 正常渲染（取消 content-visibility 估算高度），再精确跳到目标 */
-(function(){function go(){var h=location.hash.slice(1);if(!h)return;var t;try{t=document.getElementById(decodeURIComponent(h))}catch(_){return}if(!t)return;
+(function(){function go(){var h=location.hash.slice(1);if(!h)return;var t;try{t=document.getElementById(decodeURIComponent(h))}catch(_){return}if(!t&&window.__lzAll){window.__lzAll();t=document.getElementById(decodeURIComponent(h))}if(!t)return;
 var ss=document.querySelectorAll('.sec');for(var i=0;i<ss.length;i++){ss[i].style.contentVisibility='visible';if(ss[i].contains(t)||(ss[i].compareDocumentPosition(t)&2))break}
 t.scrollIntoView({behavior:'instant',block:'start'});requestAnimationFrame(function(){t.scrollIntoView({behavior:'instant',block:'start'})})}
 if(document.readyState==='complete')go();else addEventListener('load',go);addEventListener('hashchange',go)})();

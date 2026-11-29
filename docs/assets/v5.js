@@ -20,7 +20,7 @@
   function clean(t) {
     var sup = '';
     var i = t.indexOf('</b>'); if (i >= 0) { sup = t.slice(0, i).replace(/<[^>]+>/g, ''); t = t.slice(i + 4); }
-    t = t.replace(/<h2>[\s\S]*?<\/h2>/g, '').replace(/\(\[\d+\.\d+\][^)]*\)/g, '').replace(/（#[^）]*?\|）/g, '')
+    t = t.replace(/<h2>[\s\S]*?<\/h2>/g, '').replace(/[(（]\s*\[\s*\d+\.\d+\s*\][^)）]*[)）]/g, '').replace(/（#[^）]*?\|）/g, '')
       .replace(/<\/?u>/g, '').replace(/\n/g, '').replace(/(<br\s*\/?>\s*)+$/g, '').replace(/^(\s*<br\s*\/?>)+/g, '')
       .replace(/(<br\s*\/?>\s*){2,}/g, '<br>').replace(/<(?!br\s*\/?>)[^>]+>/g, '').replace(/裏/g, '里');
     return { sup: sup.replace(/裏/g, '里'), t: t.trim() };
@@ -177,4 +177,28 @@
   }
   window.__spAll = function () { document.querySelectorAll('.sp').forEach(initSP); document.querySelectorAll('.hp-card,.v5-hand').forEach(function (e) { e.classList.add('v5in'); }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* v5.0.0 · 366 天渐进渲染：周卡片先放在 <template>，接近视口时再盖章（深链接与打印前全部盖章） */
+(function () {
+  'use strict';
+  var ph = document.querySelectorAll('[data-lzwk]'); if (!ph.length) return;
+  function stamp(el) {
+    if (!el.hasAttribute('data-lzwk')) return;
+    var t = el.querySelector('template'); if (!t) return;
+    el.appendChild(t.content); t.remove(); el.removeAttribute('data-lzwk'); el.removeAttribute('data-n'); el.style.removeProperty('--n');
+    if (window.__dchkApply) window.__dchkApply(el);
+  }
+  window.__lzAll = function () { document.querySelectorAll('[data-lzwk]').forEach(stamp); };
+  window.addEventListener('beforeprint', window.__lzAll);
+  if (!('IntersectionObserver' in window)) { window.__lzAll(); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); var el = e.target; (window.requestIdleCallback || setTimeout)(function () { stamp(el); }, { timeout: 300 }); } });
+  }, { rootMargin: '1500px 0px' });
+  ph.forEach(function (el) { io.observe(el); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = decodeURIComponent(a.getAttribute('href').slice(1)); if (id && !document.getElementById(id)) window.__lzAll();
+  }, true);
+  if (location.hash && !document.getElementById(decodeURIComponent(location.hash.slice(1)))) window.__lzAll();
 })();

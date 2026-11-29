@@ -816,3 +816,17 @@ a.ps.on:hover,a.ps.on:focus-visible{transform:scale(1.18);z-index:1;position:rel
 .tp-l{fill:var(--mute);font-size:17px}.tp-l.c{text-anchor:middle;fill:var(--ink2);font-weight:700}
 @media (max-width:520px){.sp-node text{font-size:26px}.sp-node circle{r:24px}.sp-t{font-size:.92em}}
 @media (prefers-reduced-motion:reduce){.sp-dot,.sp-seg,.sp-prog i,.sp-caps li{transition:none}.sp-dot circle,.v5in *{animation:none!important}}
+/* ===== v5.0.0 · 流畅度：更少的毛玻璃层、按需渲染折叠内容 ===== */
+#fab button,#fab a{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--bg2) 92%,transparent)!important}
+@media (max-width:900px),(pointer:coarse){
+ #top,.top,header.top,#toc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ #top,.top,header.top{background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
+ #toc{background:var(--bg)!important}
+ .aurora i{animation:none}
+}
+details .conf,details .cci,details .tbl-wrap,details .dcg,details .vz,details .hp-card,.msi>div,.srcgrid,.sp-caps{content-visibility:auto;contain-intrinsic-size:auto 260px}
+.sref{transition:none}
+@media (hover:hover){.sref{transition:background-color .15s,color .15s}}
+@media (max-width:359px){.top{gap:6px;padding:0 8px}.tools{gap:4px}.ib{min-width:32px;height:32px;border-radius:10px;font-size:14px}.brand b{font-size:15px;letter-spacing:.02em}}
+.dcg[data-lzwk]{min-height:calc(var(--n,7) * 78px)}
+@media (min-width:900px){.dcg[data-lzwk]{min-height:calc(var(--n,7) * 40px)}}
