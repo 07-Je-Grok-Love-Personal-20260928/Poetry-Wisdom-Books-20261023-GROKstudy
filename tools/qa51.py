@@ -16,7 +16,7 @@ WIDTHS = [int(w) for w in opt('--widths', ['320', '360', '390', '414', '768', '1
 OUTF = opt('--out', [os.path.join(os.path.dirname(__file__), '..', 'qa', 'qa51.json')])[0]
 TRUNC = r'''(sid) => { const s = document.getElementById(sid), bad = [];
   for (const m of s.querySelectorAll('.imap')) { if (!m.offsetParent) continue;
-    for (const l of m.querySelectorAll('.mm-p:not([hidden]) .mm-t .l, .mm-p:not([hidden]) .mm-c')) { if (!l.offsetParent) continue;
+    for (const l of m.querySelectorAll('.mm-p:not([hidden]) .mm-t .l, .mm-p:not([hidden]) .mm-c')) { if (!l.offsetParent || l.closest('.mm-hit')) continue;
       if (l.scrollWidth > l.clientWidth + 1) bad.push('trunc ' + l.textContent.slice(0, 12) + ' ' + l.scrollWidth + '/' + l.clientWidth); }
     const r = m.getBoundingClientRect(); if (r.right > document.documentElement.clientWidth + 1 || r.left < -1) bad.push('map-x ' + Math.round(r.left) + '→' + Math.round(r.right)); }
   return bad.slice(0, 8); }'''

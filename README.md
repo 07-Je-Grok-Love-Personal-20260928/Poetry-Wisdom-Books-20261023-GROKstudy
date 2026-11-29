@@ -1,32 +1,35 @@
-# 诗歌智慧书深度学习 · Poetry & Wisdom Books — 2026-11-29 · v5.0.0 · GROKstudy
+# 诗歌智慧书深度学习 · Poetry & Wisdom Books — 2026-11-29 · v5.1.0 · GROKstudy
 
 **主题**：约伯记 · 诗篇 · 箴言 · 传道书 · 雅歌 —— 从整本圣经（圣经神学、圣约神学、救赎历史、基督中心）出发，按欧陆改革宗正统立场（三项联合信条 + 三大信经）深度学习。
-**日期**：2026-11-29（UTC+8；首版 2026-10-23） · **版本**：v5.0.0 · **标签**：poetry-wisdom-20261129-v5.0.0-GROKstudy
+**日期**：2026-11-29（UTC+8；首版 2026-10-23） · **版本**：v5.1.0 · **标签**：poetry-wisdom-20261129-v5.1.0-GROKstudy
 
 ## 🔗 在线链接
 | 平台 | 链接 | 版本 |
 |---|---|---|
-| **Surge（v5.0.0 新域名）** | https://poetry-wisdom-20261129-v5-0-grokstudy.surge.sh/ | v5.0.0 |
-| **Netlify（v5.0.0 新站点）** | https://poetry-wisdom-20261129-v5-0-grokstudy.netlify.app/ | v5.0.0 |
-| **GitHub Pages** | https://07-je-grok-love-personal-20260928.github.io/Poetry-Wisdom-Books-20261023-GROKstudy/ | v5.0.0 |
+| **Surge（v5.1.0 新域名）** | https://poetry-wisdom-20261129-v5-1-grokstudy.surge.sh/ | v5.1.0 |
+| **Netlify（v5.1.0 新站点）** | https://poetry-wisdom-20261129-v5-1-grokstudy.netlify.app/ | v5.1.0 |
+| **GitHub Pages** | https://07-je-grok-love-personal-20260928.github.io/Poetry-Wisdom-Books-20261023-GROKstudy/ | v5.1.0 |
 | **仓库** | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy | |
-| Surge（v4.3.0 域名，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.surge.sh/ | v5.0.0 |
-| Netlify（v4.3.0 站点，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.netlify.app/ | v5.0.0 |
-| Surge（v4.2.0 域名，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.surge.sh/ | v5.0.0 |
-| Netlify（v4.2.0 站点，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.netlify.app/ | v5.0.0 |
-| Surge（v4.1.0 域名，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.surge.sh/ | v5.0.0 |
-| Netlify（v4.1.0 站点，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.netlify.app/ | v5.0.0 |
-| Surge（v4.0.0 域名，已更新） | https://poetry-wisdom-20261119-v4-0-grokstudy.surge.sh/ | v5.0.0 |
-| Netlify（v4.0.0 站点，已更新） | https://poetry-wisdom-20261119-v4-grokstudy.netlify.app/ | v5.0.0 |
-| Surge（v3.0.0 域名，已更新） | https://poetry-wisdom-20261114-v3-0-grokstudy.surge.sh/ | v5.0.0 |
-| Surge（v2.1.0 域名，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.surge.sh/ | v5.0.0 |
-| Surge（v2.0.0 域名，已更新） | https://poetry-wisdom-20261114-v2-0-grokstudy.surge.sh/ | v5.0.0 |
-| Surge（原域名，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.surge.sh/ | v5.0.0 |
-| Netlify（v3.0.0 站点，已更新） | https://poetry-wisdom-20261114-v3-grokstudy.netlify.app/ | v5.0.0 |
-| Netlify（v2.1.0 站点，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.netlify.app/ | v5.0.0 |
-| Netlify（v2.0.0 站点，已更新） | https://poetry-wisdom-20261114-v2-grokstudy.netlify.app/ | v5.0.0 |
-| Netlify（原站点，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.netlify.app/ | v5.0.0 |
+| Surge（v5.0.0 域名，已更新） | https://poetry-wisdom-20261129-v5-0-grokstudy.surge.sh/ | v5.1.0 |
+| Netlify（v5.0.0 站点，已更新） | https://poetry-wisdom-20261129-v5-0-grokstudy.netlify.app/ | v5.1.0 |
+| Surge（v4.3.0 域名，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.surge.sh/ | v5.1.0 |
+| Netlify（v4.3.0 站点，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.netlify.app/ | v5.1.0 |
+| Surge（v4.2.0 域名，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.surge.sh/ | v5.1.0 |
+| Netlify（v4.2.0 站点，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.netlify.app/ | v5.1.0 |
+| Surge（v4.1.0 域名，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.surge.sh/ | v5.1.0 |
+| Netlify（v4.1.0 站点，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.netlify.app/ | v5.1.0 |
+| Surge（v4.0.0 域名，已更新） | https://poetry-wisdom-20261119-v4-0-grokstudy.surge.sh/ | v5.1.0 |
+| Netlify（v4.0.0 站点，已更新） | https://poetry-wisdom-20261119-v4-grokstudy.netlify.app/ | v5.1.0 |
+| Surge（v3.0.0 域名，已更新） | https://poetry-wisdom-20261114-v3-0-grokstudy.surge.sh/ | v5.1.0 |
+| Surge（v2.1.0 域名，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.surge.sh/ | v5.1.0 |
+| Surge（v2.0.0 域名，已更新） | https://poetry-wisdom-20261114-v2-0-grokstudy.surge.sh/ | v5.1.0 |
+| Surge（原域名，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.surge.sh/ | v5.1.0 |
+| Netlify（v3.0.0 站点，已更新） | https://poetry-wisdom-20261114-v3-grokstudy.netlify.app/ | v5.1.0 |
+| Netlify（v2.1.0 站点，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.netlify.app/ | v5.1.0 |
+| Netlify（v2.0.0 站点，已更新） | https://poetry-wisdom-20261114-v2-grokstudy.netlify.app/ | v5.1.0 |
+| Netlify（原站点，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.netlify.app/ | v5.1.0 |
 | Surge（v1.1.0 存档别名） | https://poetry-wisdom-20261024-v1-1-grokstudy.surge.sh/ | v1.1.0 |
+| 发布 v5.1.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v5.1.0 | |
 | 发布 v5.0.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v5.0.0 | |
 | 发布 v4.3.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v4.3.0 | |
 | 发布 v4.2.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v4.2.0 | |
@@ -36,6 +39,18 @@
 | 发布 v2.1.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v2.1.0 | |
 | 发布 v2.0.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v2.0.0 | |
 | 还原点 v1.1.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v1.1.0 | |
+
+## ✨ v5.1.0 更新说明（2026-11-29）
+- **图标记忆地图**（参考姊妹站海德堡 52 主日的图标地图）：13 种地图，页面上共 30 张；每张都有 **五种模式**，按内容调整——①一屏图块（图标 + 编号 + 2–4 字全标签，按部分上色）②完整标题 ③本书自己的结构 ④圣约脉络／基督线 ⑤关键词／体裁／说话者谱。
+  - 约伯记 42 章（十段结构 · 说话者谱）、诗篇 150 篇（五卷结构 · 体裁谱）、箴言 31 章（六个集子 · 主题谱）、传道书 12 章、雅歌 8 章（意象谱）；
+  - 整本圣经页 26 段五卷总图、首页 16 页导航图、三大信经 38 格（使徒 12 · 尼西亚 15 · 亚他那修 11 组）、信经对比页；
+  - 信条对照页：海德堡 52 主日（本站引用次数徽章）、比利时信条 37 条、多特信经 59 条（标题逐字取自 CCI）；
+  - 《爱上诗篇》52 单元、《家庭灵修》53 周（阅读版另有 150 篇诗篇图）；**速记中心**汇集全部 13 张。
+- **点格即达**：书卷图块点开弹出该章经文（和合本修订版，点击时向信望爱站取文，不存储）；其余图块跳到对应段落、自动展开并闪光提示。
+- **背诵工具**：🙈 遮盖自测（点格逐个揭开）、🎲 随机抽一格；键盘可用方向键切换模式。
+- **动画**：错落进场、模式切换（View Transition，不支持时用 CSS 过渡）、结构色谱生长、脉络竖线展开、抽中脉冲；全部只用 transform／opacity，系统设为「减少动态」时关闭。地图接近视口时才渲染（数据为 JSON，体积小）。
+- **一屏显示**：手机正文满宽无边距、紧凑字号、模式按钮一行五格；390×844 与 1440×900 下各图实测高度见下方检查。
+- **检查**：QA_SUMMARY
 
 ## ✨ v5.0.0 更新说明（2026-11-29）
 - **说明一律移到页底**：16 页中所有出处、转换、版权／概述声明、方法与版本说明，都集中到每页最底部可折叠的「📚 来源与说明」（卡片网格，自动去重）；正文直接从内容开始。目录里有「📚 来源与说明」入口。
