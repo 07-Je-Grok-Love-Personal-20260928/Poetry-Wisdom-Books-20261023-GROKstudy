@@ -83,7 +83,7 @@ def calendar(D, st, href='#day-{n}', vid='vz-cal'):
     for sc in SECC:
         ns = [n for n, i in enumerate(O, 1) if D[i]['sec'] == sc]; rows.append((SECN[sc], len(ns), f'{ns[0]}–{ns[-1]}'))
     return fig(vid, '📅 366 天阅读日历热图（与勾选进度同步）', inner, tbl(['部分', '天数', '日次'], rows),
-               '勾选进度保存在本机浏览器，与「家庭灵修」篇目页共用；勾上或取消后，这张图会即时更新。', 'vz-calf')
+               '👆 勾选进度存在本机浏览器，与篇目页共用，勾选后即时变色。', 'vz-calf')
 def sections(D, K, SUM, st):
     out = {}
     s = st['sec']; vb = st['verses_book']; db = st['days_book']
@@ -136,7 +136,7 @@ def sections(D, K, SUM, st):
         else:
             lab = '、'.join(dict.fromkeys(SECN.get(x['sec'], f'诗{psal(x)}').split(' · ')[-1] if x['sec'] != 'main' else f'诗{psal(x)}' for x in xs))
         wk += f'<a href="#day-{w + 1}" style="--c:{color(xs[0])}"><b>第 {w // 7 + 1} 周</b>{esc(lab)}<br><i>第 {w + 1}–{w + len(ids)} 天</i></a>'
-    out['week'] = fig('vz-week', '🗂️ 53 周一览：每周读哪几篇', f'<nav class="vz-wk" aria-label="53 周一览">{wk}</nav>', '', '每格一周（第 53 周只有 2 天）；点一下跳到该周第一天。')
+    out['week'] = fig('vz-week', '🗂️ 53 周一览：每周读哪几篇', f'<nav class="vz-wk" aria-label="53 周一览">{wk}</nav>', '', '👆 每格一周（第 53 周只有 2 天）；点一下跳到该周第一天。')
     top = [(V.NTFULL.get(b) or OTFULL.get(b) or b, n, 'var(--purple)' if b not in OT else 'var(--b3)', '') for b, n in st['xb'].most_common(12)]
     out['xref'] = (hbars('vz-xr', f'📚 概述里的延伸经文：最常出现的 12 卷（共 {st["x_total"]} 处）', top, ' 处',
                          f'从每天的本站概述中抽出、不含当天诗篇本身：新约 {st["x_nt"]} 处（紫色）、旧约 {st["x_ot"]} 处（橙色），分布在 {st["x_days"]} 天。每张卡片展开后可见当天的延伸经文。'))

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import os, sys, json, shutil, importlib
+import os, sys, json, shutil, importlib, re
 sys.path.insert(0, os.path.dirname(__file__))
 import lib, shell
 OUT = os.path.join(os.path.dirname(__file__), '..', 'docs')
@@ -8,13 +8,50 @@ MOD = dict(index='p_index', bible='p_bible', job='p_job', psalms='p_psalms', **{
 only = sys.argv[1:]
 os.makedirs(OUT + '/assets', exist_ok=True)
 shutil.copytree(os.path.join(os.path.dirname(__file__), '..', 'static'), OUT + '/assets', dirs_exist_ok=True)
+
+# v5.0.0：离线备用经文（1919 和合本，公版）：诗篇全卷 + 本站已引用经节；仅在线取 RCUV 失败时才下载
+def _cuv_fb():
+    import re, sref
+    root = os.path.join(os.path.dirname(__file__), '..', 'data')
+    fb = {'诗': {}}
+    for c, vs in json.load(open(os.path.join(root, 'psalms_cuv.json'))).items():
+        fb['诗'][int(c)] = {i + 1: t for i, t in enumerate(vs)}
+    for k, vs in json.load(open(os.path.join(root, 'cuv.json'))).items():
+        m = re.match(r'(\D+?)\s?(\d+)[:：]', k)
+        if not m or m.group(1) not in sref.NAME: continue
+        ab = sref.NAME[m.group(1)][0]; ch = int(m.group(2))
+        for v, t in vs: fb.setdefault(ab, {}).setdefault(ch, {}).setdefault(int(v), t)
+    json.dump(fb, open(OUT + '/assets/cuv-fb.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+_cuv_fb()
+
+def lz_weeks(html, keep=3):
+    """v5.0.0：家庭灵修阅读版 366 天——除前几周外，每周的卡片放进 <template>，由 v5.js 接近视口时再渲染。"""
+    out = []; pos = 0; k = 0
+    for m in re.finditer(r'<div class="dcg">', html):
+        if m.start() < pos: continue
+        i = m.end(); depth = 1
+        for t in re.finditer(r'<div\b|</div>', html[i:]):
+            depth += 1 if t.group(0) == '<div' else -1
+            if depth == 0: j = i + t.start(); break
+        inner = html[i:j]; k += 1
+        out.append(html[pos:m.start()])
+        if k <= keep: out.append(html[m.start():j + 6])
+        else:
+            n = inner.count('class="dc"')
+            out.append(f'<div class="dcg" data-lzwk data-n="{n}" style="--n:{n}"><template>{inner}</template></div>')
+        pos = j + 6
+    out.append(html[pos:]); return ''.join(out)
 for pid, _, _, _ in shell.PAGES:
     if only and pid not in only: continue
     try: mod = importlib.import_module(MOD[pid])
     except ModuleNotFoundError as e:
         print('skip', pid, e); continue
     hr, main = mod.build()
-    open(f'{OUT}/{pid}.html', 'w').write(shell.page(pid, hr, main, ACC[pid]))
+    import v5mods; main = v5mods.inject(pid, main)
+    _html = shell.page(pid, hr, main, ACC[pid])
+    if pid == 'psalms-devotional-read': _html = lz_weeks(_html)
+    _html = _html.replace('<h4>', '<h4 aria-level="3">')   # v5.0.0：卡片小标题在无障碍树中按第 3 级处理，标题层级连续
+    open(f'{OUT}/{pid}.html', 'w').write(_html)
     print('built', pid, len(main))
 if not only:
     open(OUT + '/assets/search.js', 'w').write('window.PW_IDX=' + json.dumps(shell.S_IDX, ensure_ascii=False) + ';')

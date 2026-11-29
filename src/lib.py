@@ -2,7 +2,7 @@
 import json, re, html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import cuv
-VERSION = "v4.3.0"; DATE = "2026-11-22"; TAG = "poetry-wisdom-20261122-v4.3.0-GROKstudy"
+VERSION = "v5.0.0"; DATE = "2026-11-29"; TAG = "poetry-wisdom-20261129-v5.0.0-GROKstudy"
 CCI = '/workspace/cci/'
 HC = json.load(open(CCI + 'heidelberg.json')); BC = json.load(open(CCI + 'belgic.json')); CD = json.load(open(CCI + 'dort.json'))
 CR = json.load(open(CCI + 'creeds.json'))
@@ -41,7 +41,7 @@ def HCQ(n, refs=False, hi=None):
         rf = '<details class="refs"><summary>经文脚注（CCI）</summary><ol>' + ''.join(f'<li>{esc(r)}</li>' for r in q['refs']) + '</ol></details>'
     return (f'<div class="conf hc"><div class="conf-h">📘 海德堡要理问答 · 主日{ld} · 第{n}问</div>'
             f'<p class="q">{sup(q["question"])}</p><p class="a">{a}</p>{rf}'
-            f'<a class="src" href="https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism" target="_blank" rel="noopener">原文 · ccifellowship.org</a></div>')
+            f'<a class="src" href="https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism" target="_blank" rel="noopener" title="ccifellowship.org">原文 ↗</a></div>')
 def BCA(n, part=None, refs=False):
     a = BCA_[n]; t = a['text']
     if part:
@@ -53,7 +53,7 @@ def BCA(n, part=None, refs=False):
     if refs and a['refs']:
         rf = '<details class="refs"><summary>经文脚注（CCI）</summary><ol>' + ''.join(f'<li>{esc(r)}</li>' for r in a['refs']) + '</ol></details>'
     return (f'<div class="conf bc"><div class="conf-h">📗 比利时信条 · {esc(a["title"])}</div>{paras}{rf}'
-            f'<a class="src" href="{a["url"]}" target="_blank" rel="noopener">原文 · ccifellowship.org</a></div>')
+            f'<a class="src" href="{a["url"]}" target="_blank" rel="noopener" title="ccifellowship.org">原文 ↗</a></div>')
 def CDA(head, n, part=None):
     hd = CD['heads'][head]; a = [x for x in hd['articles'] if x['number'] == n][0]
     t = a['text'].split('\n\n- ')[0]
@@ -62,7 +62,7 @@ def CDA(head, n, part=None):
         t = ('……' if i > 0 else '') + t[i:j + len(part[1])] + '……'
     paras = ''.join(f'<p>{sup(p)}</p>' for p in t.split('\n') if p.strip())
     return (f'<div class="conf cd"><div class="conf-h">📕 多特信经 · {esc(hd["title"])} · {esc(a["title"])}</div>{paras}'
-            f'<a class="src" href="{a["url"]}" target="_blank" rel="noopener">原文 · ccifellowship.org</a></div>')
+            f'<a class="src" href="{a["url"]}" target="_blank" rel="noopener" title="ccifellowship.org">原文 ↗</a></div>')
 def cci_text(fn): return open(CCI + 'text/' + fn).read()
 def CX(fn, start, end, note=''):
     t = cci_text(fn); i = t.find(start); j = t.find(end, i)
@@ -71,7 +71,7 @@ def CX(fn, start, end, note=''):
     title, url = INDEX[fn]
     paras = ''.join(f'<p>{esc(p)}</p>' for p in ex.split('\n') if p.strip())
     return (f'<div class="cci"><div class="conf-h">⛪ CCI 讲章／书籍摘录 · 《{esc(title)}》</div>{paras}'
-            f'<a class="src" href="{url}" target="_blank" rel="noopener">原文 · {url.replace("https://","")}</a>{("<p class=note>"+note+"</p>") if note else ""}</div>')
+            f'<a class="src" href="{url}" target="_blank" rel="noopener" title="{url.replace('https://','')}">原文 ↗</a></div>' + (NOTE("摘录说明 · " + title, note) if note else ''))
 # ---------- 组件 ----------
 def C(kind, title, body):
     ic = dict(key='🔑', hard='⚠️', app='🌱', christ='✝️', cov='🤝', mem='🧠', ctx='🏺', geo='🧭', why='❓', view='🔭', note='📝').get(kind, '•')
@@ -196,3 +196,7 @@ def automark(main, extra=(), per_sec=12):
         out.append(''.join(res))
     automark.count = getattr(automark, 'count', 0) + nmark
     return ''.join(out)
+# ================= v5.0.0：来源与说明一律收进页脚 =================
+def NOTE(title, html):
+    """出处、版权、方法、转换等说明：正文里只留标记，shell.page 构建时统一移到页面最底部的「来源与说明」折叠区。"""
+    return f'<aside class="srcn" data-t="{esc(title)}">{html}</aside>'

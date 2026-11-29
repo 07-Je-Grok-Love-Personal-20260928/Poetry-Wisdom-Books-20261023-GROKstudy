@@ -4,7 +4,7 @@ from shell import S, H3, hero, PAGES, LEGEND
 def build():
     hr = hero('📖', '诗歌智慧书深度学习', '约伯记 · 诗篇 · 箴言 · 传道书 · 雅歌',
         '从整本圣经的圣约与救赎历史出发，以基督为中心，按照三项联合信条（海德堡要理问答、比利时信条、多特信经）和三大信经学习五卷诗歌智慧书。',
-        [(f'{VERSION} · {DATE}', '#3ddc97'), ('🗺️ 地图三视图 · 🖍️ 笔记标记', '#ff7ac6'), ('欧陆改革宗 · 正统立场', '#5ab0ff'), ('信条原文逐字取自 CCI', '#f5b83d'), ('GROKstudy', '#b48cff')])
+        [('苦 · 祷 · 行 · 思 · 爱', '#3ddc97'), ('敬畏耶和华是智慧的开端', '#f5b83d'), ('基督＝神的智慧', '#b48cff'), ('欧陆改革宗 · 三大信经 · 三项联合信条', '#5ab0ff')])
     m = []
     m.append(S('i-five', '📚', '五卷书一览',
         '<div class="big5">' + ''.join(f'<a class="b5" href="{h}.html" style="--c:{c}"><div class="e">{e}</div><b>{t}</b><small>{d}</small></a>' for h, e, t, d, c in [
@@ -20,8 +20,8 @@ def build():
     m.append(S('i-how', '🖍️', '笔记标记图例：颜色就是记忆', 
         '<p class="lead">全站用<b>同一套</b>标记：看到颜色就知道这句话的“身份”。页面右上角 <span class="kbd">🖍️</span>（或按 <span class="kbd">L</span>）随时打开图例。</p>' + LEGEND +
         '<p>示例：约伯记的问题是<span class="mk-hard">「义人为何受苦」</span>，但书中真正的答案是<span class="mk-god">神的主权与护理</span>；朋友们的<span class="mk-sin">机械报应论</span>被神否定；约伯渴望的<span class="mk-christ">救赎主</span>就是基督；这一切都在<span class="mk-cov">恩典之约</span>之内（<span class="mk-conf">HC 27–28</span>；<span class="mk-conf">BC 13</span>）。口诀：<span class="mk-mem">苦·祷·行·思·爱</span>。乌斯地的位置<span class="mk-dash">不确定</span>。<span class="mk-app">今天就把一篇诗篇读成祷告。</span></p>' +
-        C('note', '使用方法', '左侧（手机为左上角 ☰，按 <span class="kbd">T</span>）是可隐藏的详细目录；目录顶部可搜索全站标题；右上角可调字号、切换明暗主题。每张地图都有三种视图：<b>🎨 情景讲解图</b>（可离线、可播放讲解）、<b>🗺️ 地形图</b>（离线）、<b>🌐 实时地图</b>（14 个全球底图来源，失败自动换源）。') +
-        C('key', '引用原则', '信条和信经的文字逐字取自 <a href="https://ccifellowship.org/" target="_blank" rel="noopener">ccifellowship.org</a>，威斯敏斯特标准逐字取自 RTF-USA 译本，经文取自和合本。“……”＋出处＝逐字；「……」＝转述。详见<a href="sources.html">来源与方法</a>。')))
+        NOTE('使用方法', '左侧（手机为左上角 ☰，按 <span class="kbd">T</span>）是可隐藏的详细目录；目录顶部可搜索全站标题；右上角可调字号、切换明暗主题。每张地图都有三种视图：<b>🎨 情景讲解图</b>（可离线、可播放讲解）、<b>🗺️ 地形图</b>（离线）、<b>🌐 实时地图</b>（14 个全球底图来源，失败自动换源）。') +
+        NOTE('引用原则', '信条和信经的文字逐字取自 <a href="https://ccifellowship.org/" target="_blank" rel="noopener">ccifellowship.org</a>，威斯敏斯特标准逐字取自 RTF-USA 译本，经文取自和合本。“……”＋出处＝逐字；「……」＝转述。详见<a href="sources.html">来源与方法</a>。')))
     m.append(S('i-cov', '🤝', '为什么先看整本圣经？',
         flow([('🌱', '创造', '神借智慧创造世界（箴3:19；8:22–31）', '#3ddc97'), ('🐍', '堕落', '虚空与咒诅（传1:2；罗8:20）', '#ff6b6b'), ('🤝', '圣约', '敬畏耶和华的百姓（诗25:14）', '#5ab0ff'),
               ('👑', '基督', '神的智慧与受膏君王（林前1:24；诗2）', '#b48cff'), ('🌅', '成全', '新天新地，婚筵（启19:7；21:1）', '#f5b83d')]) +

@@ -53,13 +53,13 @@ var fb=$('#fabt');function fab(on){h.classList.toggle('fab-open',on);fb.setAttri
 fb.onclick=function(e){e.stopPropagation();fab(!h.classList.contains('fab-open'))};
 d.addEventListener('click',function(e){if(h.classList.contains('fab-open')&&!e.target.closest('#fab'))fab(false)});
 function go(y,bot){var c=scrollY,v=innerHeight;if(Math.abs(y-c)>v*2)scrollTo({top:bot?y-v*1.5:v*1.5,behavior:'instant'});scrollTo({top:bot?h.scrollHeight:0,behavior:sm});
- var n=0,t=setInterval(function(){n++;var dy=bot?h.scrollHeight-v-scrollY:scrollY;if(Math.abs(dy)<3||n>20){clearInterval(t);return}if(n%4===0)scrollTo({top:bot?h.scrollHeight:0,behavior:'instant'})},120)}
+ var n=0,t=setInterval(function(){n++;var dy=bot?h.scrollHeight-v-scrollY:scrollY;if(Math.abs(dy)<3||n>20){clearInterval(t);return}if((bot&&n>1)||n%4===0)scrollTo({top:bot?h.scrollHeight:0,behavior:'instant'})},120)}
 var sm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 $$('#fab [data-go]').forEach(function(b){b.addEventListener('click',function(e){var g=b.dataset.go;
  if(g==='back'){e.preventDefault();if(history.length>1)history.back();else location.href='index.html'}
  else if(g==='fwd'){e.preventDefault();history.forward()}
  else if(g==='top')go(0,0);
- else if(g==='bot')go(h.scrollHeight,1);
+ else if(g==='bot'){if(window.__lzAll)window.__lzAll();go(h.scrollHeight,1)}
  else if(g==='toc'){e.stopPropagation();tocToggle()}
  if(g!=='home')fab(false)})});
 // 滚动高亮：当前位置及其上级都高亮，上级自动展开（不改变保存的状态），目录自动滚到当前项
@@ -110,11 +110,14 @@ var pc=$('#pcount');if(pc)pc.textContent=Object.keys(vis).length;
 function svgs(f){document.querySelectorAll('svg.scene.live,svg.map.live,.anim.live svg,.dg.live svg,svg.anim.live,svg.dg.live').forEach(function(s){if(s.pauseAnimations){try{f?s.pauseAnimations():s.unpauseAnimations()}catch(_){}}})}
 addEventListener('scroll',function(){if(!on){on=true;de.classList.add('scrolling');svgs(true)}clearTimeout(t);t=setTimeout(function(){on=false;de.classList.remove('scrolling');svgs(false)},180)},{passive:true})})();
 // v4 灵修进度：勾选已读（本机保存）
-(function(){var bx=document.querySelectorAll('.dchk input');if(!bx.length)return;var K='pw-dev',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
-function up(){var n=0;bx.forEach(function(b){if(b.checked)n++});var c=document.getElementById('dcount'),br=document.getElementById('dbar');if(c)c.textContent=n;if(br)br.style.setProperty('--p',(n/bx.length).toFixed(4))}
-bx.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){if(b.checked)st[b.dataset.k]=1;else delete st[b.dataset.k];try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}up()})});up()})();
+(function(){if(!document.querySelector('.dchk input,[data-lzwk]'))return;var K='pw-dev',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
+function total(){var n=document.querySelectorAll('.dchk input').length;document.querySelectorAll('[data-lzwk]').forEach(function(x){n+=+x.getAttribute('data-n')||0});return n}
+function up(){var n=0;for(var k in st)if(/^d\d+$/.test(k))n++;var c=document.getElementById('dcount'),br=document.getElementById('dbar'),t=total();if(c)c.textContent=n;if(br)br.style.setProperty('--p',(t?n/t:0).toFixed(4))}
+function apply(root){(root||document).querySelectorAll('.dchk input').forEach(function(b){b.checked=!!st[b.dataset.k]})}
+document.addEventListener('change',function(e){var b=e.target;if(!b.closest||!b.closest('.dchk'))return;if(b.checked)st[b.dataset.k]=1;else delete st[b.dataset.k];try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}up()});
+window.__dchkApply=apply;apply();up()})();
 /* v4.1：带 # 的深链接——先让目标之前的 .sec 正常渲染（取消 content-visibility 估算高度），再精确跳到目标 */
-(function(){function go(){var h=location.hash.slice(1);if(!h)return;var t;try{t=document.getElementById(decodeURIComponent(h))}catch(_){return}if(!t)return;
+(function(){function go(){var h=location.hash.slice(1);if(!h)return;var t;try{t=document.getElementById(decodeURIComponent(h))}catch(_){return}if(!t&&window.__lzAll){window.__lzAll();t=document.getElementById(decodeURIComponent(h))}if(!t)return;
 var ss=document.querySelectorAll('.sec');for(var i=0;i<ss.length;i++){ss[i].style.contentVisibility='visible';if(ss[i].contains(t)||(ss[i].compareDocumentPosition(t)&2))break}
 t.scrollIntoView({behavior:'instant',block:'start'});requestAnimationFrame(function(){t.scrollIntoView({behavior:'instant',block:'start'})})}
 if(document.readyState==='complete')go();else addEventListener('load',go);addEventListener('hashchange',go)})();

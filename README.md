@@ -1,30 +1,33 @@
-# 诗歌智慧书深度学习 · Poetry & Wisdom Books — 2026-11-22 · v4.3.0 · GROKstudy
+# 诗歌智慧书深度学习 · Poetry & Wisdom Books — 2026-11-29 · v5.0.0 · GROKstudy
 
 **主题**：约伯记 · 诗篇 · 箴言 · 传道书 · 雅歌 —— 从整本圣经（圣经神学、圣约神学、救赎历史、基督中心）出发，按欧陆改革宗正统立场（三项联合信条 + 三大信经）深度学习。
-**日期**：2026-11-22（台北时间；首版 2026-10-23） · **版本**：v4.3.0 · **标签**：poetry-wisdom-20261122-v4.3.0-GROKstudy
+**日期**：2026-11-29（UTC+8；首版 2026-10-23） · **版本**：v5.0.0 · **标签**：poetry-wisdom-20261129-v5.0.0-GROKstudy
 
 ## 🔗 在线链接
 | 平台 | 链接 | 版本 |
 |---|---|---|
-| Surge（v4.3.0 新域名） | https://poetry-wisdom-20261122-v4-3-grokstudy.surge.sh/ | v4.3.0 |
-| Netlify（v4.3.0 新站点） | https://poetry-wisdom-20261122-v4-3-grokstudy.netlify.app/ | v4.3.0 |
-| Surge（v4.2.0 域名，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.surge.sh/ | v4.3.0 |
-| Netlify（v4.2.0 站点，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.netlify.app/ | v4.3.0 |
-| Surge（v4.1.0 域名，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.surge.sh/ | v4.3.0 |
-| Netlify（v4.1.0 站点，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.netlify.app/ | v4.3.0 |
-| Surge（v4.0.0 域名，已更新） | https://poetry-wisdom-20261119-v4-0-grokstudy.surge.sh/ | v4.3.0 |
-| Netlify（v4.0.0 站点，已更新） | https://poetry-wisdom-20261119-v4-grokstudy.netlify.app/ | v4.3.0 |
-| GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Poetry-Wisdom-Books-20261023-GROKstudy/ | v4.3.0 |
-| Surge（v3.0.0 域名，已更新） | https://poetry-wisdom-20261114-v3-0-grokstudy.surge.sh/ | v4.3.0 |
-| Surge（v2.1.0 域名，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.surge.sh/ | v4.3.0 |
-| Surge（v2.0.0 域名，已更新） | https://poetry-wisdom-20261114-v2-0-grokstudy.surge.sh/ | v4.3.0 |
-| Surge（原域名，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.surge.sh/ | v4.3.0 |
-| Netlify（v3.0.0 站点，已更新） | https://poetry-wisdom-20261114-v3-grokstudy.netlify.app/ | v4.3.0 |
-| Netlify（v2.1.0 站点，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.netlify.app/ | v4.3.0 |
-| Netlify（v2.0.0 站点，已更新） | https://poetry-wisdom-20261114-v2-grokstudy.netlify.app/ | v4.3.0 |
-| Netlify（原站点，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.netlify.app/ | v4.3.0 |
+| **Surge（v5.0.0 新域名）** | https://poetry-wisdom-20261129-v5-0-grokstudy.surge.sh/ | v5.0.0 |
+| **Netlify（v5.0.0 新站点）** | https://poetry-wisdom-20261129-v5-0-grokstudy.netlify.app/ | v5.0.0 |
+| **GitHub Pages** | https://07-je-grok-love-personal-20260928.github.io/Poetry-Wisdom-Books-20261023-GROKstudy/ | v5.0.0 |
+| **仓库** | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy | |
+| Surge（v4.3.0 域名，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.surge.sh/ | v5.0.0 |
+| Netlify（v4.3.0 站点，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.netlify.app/ | v5.0.0 |
+| Surge（v4.2.0 域名，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.surge.sh/ | v5.0.0 |
+| Netlify（v4.2.0 站点，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.netlify.app/ | v5.0.0 |
+| Surge（v4.1.0 域名，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.surge.sh/ | v5.0.0 |
+| Netlify（v4.1.0 站点，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.netlify.app/ | v5.0.0 |
+| Surge（v4.0.0 域名，已更新） | https://poetry-wisdom-20261119-v4-0-grokstudy.surge.sh/ | v5.0.0 |
+| Netlify（v4.0.0 站点，已更新） | https://poetry-wisdom-20261119-v4-grokstudy.netlify.app/ | v5.0.0 |
+| Surge（v3.0.0 域名，已更新） | https://poetry-wisdom-20261114-v3-0-grokstudy.surge.sh/ | v5.0.0 |
+| Surge（v2.1.0 域名，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.surge.sh/ | v5.0.0 |
+| Surge（v2.0.0 域名，已更新） | https://poetry-wisdom-20261114-v2-0-grokstudy.surge.sh/ | v5.0.0 |
+| Surge（原域名，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.surge.sh/ | v5.0.0 |
+| Netlify（v3.0.0 站点，已更新） | https://poetry-wisdom-20261114-v3-grokstudy.netlify.app/ | v5.0.0 |
+| Netlify（v2.1.0 站点，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.netlify.app/ | v5.0.0 |
+| Netlify（v2.0.0 站点，已更新） | https://poetry-wisdom-20261114-v2-grokstudy.netlify.app/ | v5.0.0 |
+| Netlify（原站点，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.netlify.app/ | v5.0.0 |
 | Surge（v1.1.0 存档别名） | https://poetry-wisdom-20261024-v1-1-grokstudy.surge.sh/ | v1.1.0 |
-| 仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy | |
+| 发布 v5.0.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v5.0.0 | |
 | 发布 v4.3.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v4.3.0 | |
 | 发布 v4.2.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v4.2.0 | |
 | 发布 v4.1.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v4.1.0 | |
@@ -33,6 +36,19 @@
 | 发布 v2.1.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v2.1.0 | |
 | 发布 v2.0.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v2.0.0 | |
 | 还原点 v1.1.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v1.1.0 | |
+
+## ✨ v5.0.0 更新说明（2026-11-29）
+- **说明一律移到页底**：16 页中所有出处、转换、版权／概述声明、方法与版本说明，都集中到每页最底部可折叠的「📚 来源与说明」（卡片网格，自动去重）；正文直接从内容开始。目录里有「📚 来源与说明」入口。
+- **点击经文弹出卡**：构建时自动识别 66 卷书的简称与全名、章节、范围、多节、续接（如「诗23:1-3；45:6、7」「约伯记 42:5–6」「伯38–41」），全站约 4,600 处。点击弹出毛玻璃卡片：桌面锚定在经文旁、自动上下翻转不出视窗；手机为底部抽屉。再点一次、点外面或按 Esc 关闭；键盘可用（Enter／空格），有 aria-expanded。经文为**和合本修订版（2010）**，点击时才向信望爱站（bible.fhl.net）取文，缓存在本次浏览会话，**不在本站存储**；取文失败时改用和合本（1919）。卡片底部链接到信望爱站整章。
+- **每卷「精要」**：一句话核心、6 个原文关键词（希伯来文 · 转写 · 含义 · 经文）、本书自己的结构条；**「常见误读与改革宗的回答」**（每卷 4 条，附经文与信条依据）。
+- **约伯记「苦难与护理」**：护理层次流程图 + 海德堡要理问答第 26–28 问、比利时信条第 13 条（CCI 逐字）。
+- **整本圣经页新增**：「敬畏耶和华」贯穿五卷的金线、智慧与愚昧（两条路）、基督是真智慧（西2:3；林前1:24, 30）、五卷书在圣约神学中的位置、古代近东智慧文学比较、**希伯来诗歌图解**（同义／反义平行、递进、交错 A-B-C-B′-A′、诗119 离合诗 22 字母，点字母读该段）、智慧传统的时间地图。
+- **4 个故事播放器**（SVG/CSS，无视频文件）：约伯记的弧线、大卫的一生与诗篇标题、诗篇五卷的旅程、所罗门的兴衰 × 传道书；另有圣殿与敬拜示意图（从门到至圣所）。
+- **新地图**：大卫生平地图（诗篇标题的现场）、所罗门的世界（贸易路线）、以东特写（乌斯地与君王大道）、智慧传统时间地图、雅歌意象地图（地名 × 比喻）。
+- **速记**：五指记忆法（苦 · 祷 · 行 · 思 · 爱）与数字钩。
+- **配色**：深色改为柔和的午夜墨蓝，强调色更明快；浅色为暖象牙底。
+- **流畅度**：手机上取消顶栏、目录与浮动按钮的毛玻璃层；折叠内容按需渲染（content-visibility）；《家庭灵修 · 阅读版》366 天改为渐进渲染（首屏 DOM 8,573 → 约 3,600 个节点，接近视口时在空闲时间逐周渲染；深链接、打印与「到底部」前先全部渲染）；滚动与动画只用 transform／opacity；被动监听与 rAF 节流。
+- **检查**：`tools/qa50.py` 在 320／360／390／414／768／1024／1280／1440／1920 九个宽度 × 16 页上，每页 details 开合 3 轮、目录三级切换、目录抽屉、地图视图、故事播放器、经文弹出卡（再点／点外／Esc 关闭）逐状态检测溢出与重叠：2,034 个状态 0 问题，423 次弹出全部在视窗内（422 次取得和合本修订版）；新地图页复查 387 个状态 0 问题。`tools/vcheck.py` 无差异；版权检查（`qa/overlap-v5.0.txt`、`qa/neardup-v5.0.txt`）无新增重合。
 
 ## ✨ v4.3.0 更新说明（2026-11-22）
 - **《爱上诗篇 · 阅读版》新增「导览与图解」**（7 节 11 张图表 + 统计卡）：统计卡（52 单元、30 精读章/32 首、150 道原书讨论题、178 条深入要点、123 处新约引用）、单元分布环形图、可点击的结构地图、全书思维导图（六把钥匙）、诗篇 150 格地图（38 首重点诗篇可点击）、类型分布（本站近似分类）、从哀歌到赞美的五卷走势、主题热图（8 部分 × 8 主题，可展开 52 单元明细）、基督—新约网络（35 个诗篇单元 → 新约 18 卷）、新约书卷排行、关键词云。
@@ -110,20 +126,23 @@
 11. **速记中心**：五卷总表、全部口诀、20 张钥节卡、综合测验、30 天计划
 12. **来源与方法**：引用原则、CCI 原文来源、地图与底图来源、标注系统、版本记录
 
+每页底部都有可折叠的「📚 来源与说明」；全站经文可点击弹出和合本修订版。
+
 ## 📏 引用原则
 - 信条和信经的文字逐字取自 [ccifellowship.org](https://ccifellowship.org/)。生成页面时，程序会检查每段摘录的起止文字确实存在于原文中。
-- 经文取自和合本（新标点），通过信望爱站 API 获取。v1.1.0 起，`tools/vcheck.py` 会把全站带出处的短引语（经文卡、表格、行内引语、口诀、测验、信条对照）逐一与和合本核对，结果写入 `tools/vcheck_report.json`。
+- 页面上显示的经文取自和合本（新标点），通过信望爱站 API 获取。点击经文弹出的和合本修订版（2010）只在浏览时向信望爱站取文，本站与仓库都不存储修订版经文。v1.1.0 起，`tools/vcheck.py` 会把全站带出处的短引语（经文卡、表格、行内引语、口诀、测验、信条对照）逐一与和合本核对，结果写入 `tools/vcheck_report.json`。
 - 威斯敏斯特标准（WCF/WLC/WSC）逐字取自 [RTF-USA《威斯敏斯特标准》简体中文新版（贾少彬 译，2024）](https://rtf-usa.com/wp-content/uploads/2024/08/RTF-Westminster-Standards-FINAL-DIGITAL.pdf)，每段注明 PDF 页码。`src/wm.py` 在生成页面时与 PDF 文本逐字核对，未通过核对的段落（WSC 4、WLC 109）不作引用。
 - 引号用法：“……”加出处＝逐字引文；「……」或标注“意译／概括／本站译”＝转述。
 - 其他改革宗机构的资料只作概述并附链接，不作原文引用。
 
 ## 🛠 技术
 纯静态网站，由 Python 生成器（`src/build.py`）输出到 `docs/`。除了实时地图的瓦片图片，所有资源都在本地，没有外部 CDN；Leaflet 1.9.4（BSD-2）打包在 `docs/assets/vendor/leaflet/`。采用玻璃拟态设计，支持响应式与全宽布局，有三级可折叠、可拖宽的目录、全站搜索、明暗主题。
-检查工具：`tools/overlap.py`（与原书文本的 n-gram 重合检查，版权审核用）、`tools/vcheck.py`（经文逐字核对）、`tools/qa2.py`（多宽度版面检查，截图保存在 `qa/`）、`tools/scrollperf.py`（移动端滚动性能）。
+检查工具：`tools/qa50.py`（v5：9 个宽度 × 多轮点击检测）、`tools/perf50.py`（移动端 4× 降速性能）、`tools/overlap.py`（与原书文本的 n-gram 重合检查，版权审核用）、`tools/vcheck.py`（经文逐字核对）、`tools/qa2.py`（多宽度版面检查，截图保存在 `qa/`）、`tools/scrollperf.py`（移动端滚动性能）。
 
 ## 📝 版本记录
 | 版本 | 日期 | 说明 |
 |---|---|---|
+| v5.0.0 | 2026-11-29 | 说明集中到页底「来源与说明」；点击经文弹出和合本修订版（按需取文、不存储）；每卷精要与常见误读；苦难与护理（HC 26–28、BC 13）；敬畏金线、智慧与愚昧、基督是真智慧、圣约位置、近东比较、希伯来诗歌图解；4 个故事播放器与圣殿示意图；5 幅新地图；五指记忆法；新配色；流畅度优化；9 个宽度多轮 QA 全部通过；新增 Surge 与 Netlify v5-0 域名 |
 | v4.3.0 | 2026-11-22 | 两个阅读版加「导览与图解」（共 21 张图表 + 统计卡：统计、结构地图、思维导图、诗篇地图、类型、哀歌→赞美走势、主题热图、基督—新约网络、词云；366 天日历热图与勾选同步、长度散点、月份主题、附录流程、53 周一览、延伸经文统计）；每部分信息头；《爱上诗篇》每单元「深入」层 178 条与一页速记；《家庭灵修》每天延伸经文 485 处；导读页图解速览；版权复查与改写 |
 | v4.2.0 | 2026-11-22 | 两个阅读版精简并重新设计（每章核心＋短要点＋基督＋应用；每天 ≤60 字核心卡片）；去掉原书页码；阅读进度条与五卷配色；新增 Surge 与 Netlify v4-2 域名 |
 | v4.1.0 | 2026-11-21 | 新增《爱上诗篇》阅读版（52 单元）与《家庭灵修》阅读版（366 天概述），均为原创转述并经 n-gram 版权检查；修正深链接跳转；新增 Surge 与 Netlify v4-1 域名 |

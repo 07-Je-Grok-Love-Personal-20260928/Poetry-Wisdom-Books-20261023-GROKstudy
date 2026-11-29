@@ -26,7 +26,7 @@ def build():
     VIZ = [('stat', '🔢', '数字一览：366 天怎样分配'), ('cal', '📅', '366 天日历热图'), ('book', '📊', '每卷天数与节数'), ('len', '🔵', '诗篇长度与天数'),
            ('month', '🗓️', '主题随月份变化'), ('flow', '🧭', '三个附录：流程与选篇'), ('week', '🗂️', '53 周一览'), ('xref', '📚', '延伸经文统计')]
     parts = [('导览与图解', '📊', ('note',) + tuple('v' + k for k, _, _ in VIZ), '#2fd3d3',
-              '<div class="part-x"><span class="px-ic" aria-hidden="true">📊</span><p class="px-core">先用 8 组图看清一年的路线、节奏与主题，再按天读卡片。</p><div class="px-tags"><span>10 张图表 + 统计卡</span><span>数字均由本站数据计算</span><span>日历与勾选同步</span></div></div>')]
+              '<div class="part-x"><span class="px-ic" aria-hidden="true">📊</span><p class="px-core">先用 8 组图看清一年的路线、节奏与主题，再按天读卡片。</p><div class="px-tags"><span>路线</span><span>节奏</span><span>主题</span></div></div>')]
     hr = hero('📘', '家庭灵修 · 阅读版', '366 天，一天一张卡片',
         '每张卡片：题目、经文和一句核心（不超过 60 字）；点开看和合本钥节与较长的概述。勾选进度与「家庭灵修」篇目页共用。',
         [('366 天', '#3ddc97'), ('一句核心', '#5ab0ff'), ('点开看钥节', '#f5b83d'), ('← 篇目页', '#ff7eb6')])
@@ -35,7 +35,7 @@ def build():
             '<div><b>③ 勾选</b><span>左上角数字＝第几天，勾上即记进度；日历热图同步变色</span></div><div><b>④ 图解</b><span>下面 8 组图先看一年全貌</span></div></div>'
             f'<div class="rd-strip">{strip}<span style="--c:#ff7eb6"><b>附</b>基督 · 节令 · 圣餐</span></div>'
             '<div class="dprog"><span>✅ 已读 <b id="dcount">0</b> / 366 天</span><i><b id="dbar"></b></i></div>' +
-            C('note', '出处与版权', f'题目与经文依{SRC}的目录。每天的核心与概述都是本站用自己的话写的，不是原书文字；钥节用和合本。阅读全文请购买原书。').replace('<div class="call-h">', '<div class="call-h" data-nt="1">', 1) +
+            NOTE('出处与版权', f'题目与经文依{SRC}的目录。每天的核心与概述都是本站用自己的话写的，不是原书文字；钥节用和合本。阅读全文请购买原书。').replace('<div class="call-h">', '<div class="call-h" data-nt="1">', 1) +
             '<p class="rd-nav">👉 <a href="psalms-devotional.html">篇目与进度页</a> · <a href="psalms-love-read.html">爱上诗篇 · 阅读版</a> · <a href="psalms.html">诗篇主页</a></p>')
     m = [S('dr-note', '🧭', '怎样用这一页', note)]
     for k, ic, t in VIZ:
@@ -65,5 +65,7 @@ def build():
     m.append(S('dr-end', '➡️', '继续', '<p class="back-l">➡️ <a href="psalms-devotional.html">家庭灵修篇目页</a> · <a href="psalms-love-read.html">爱上诗篇阅读版</a> · <a href="psalms.html">返回诗篇主页</a></p>'))
     shell.PAGE_PARTS['psalms-devotional-read'] = parts
     out = os.path.join(os.path.dirname(__file__), '..', 'docs', 'assets'); os.makedirs(out, exist_ok=True)
-    json.dump([extra(i, D[i]) for i in idx], open(os.path.join(out, 'devread.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    import sref
+    _t = lambda x: sref.tag_html(x) if isinstance(x, str) else ({k: _t(v) for k, v in x.items()} if isinstance(x, dict) else ([_t(v) for v in x] if isinstance(x, list) else x))
+    json.dump([_t(extra(i, D[i])) for i in idx], open(os.path.join(out, 'devread.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     return hr, VDZ.V.externalize(''.join(m), 'vz-dev-read.json')

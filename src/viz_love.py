@@ -68,7 +68,7 @@ def sections(U, T, D, po, st):
     nfeat = len(FEAT)
     out['stat'] = (stats([(st['units'], '单元', '按原书目录', '#ff7eb6'), (8, '导论章', '怎样读诗篇', '#2fd3d3'), (5, '卷首总论', '信委危慰庆', '#5ab0ff'),
                           (30, '精读章', f'{nfeat} 首诗篇', '#3ddc97'), (nfeat + len(EXTRA), '首有专门讨论', '另含诗114 与 146–150', '#f5b83d'),
-                          (st['qs'], '道讨论题', '原书题目', '#b48cff'), (st['deep'], '条深入要点', '本站整理', '#ff9f43'), (st['nt_total'], '处新约引用', '阅读版概述中出现（去重）', '#ff6b81')]) +
+                          (st['qs'], '道讨论题', '原书题目', '#b48cff'), (st['deep'], '条深入要点', '论证 · 结构 · 例证', '#ff9f43'), (st['nt_total'], '处新约引用', '阅读版概述中出现（去重）', '#ff6b81')]) +
                    donut('vz-parts', '📊 52 个单元在全书中的分布', [(PNAME[p], st['parts'][p], PCOL[p]) for p in PCOL], (st['units'], '个单元'),
                          '按原书目录计数：导论 9（含推荐语）、五卷各 7（1 章总论 + 6 章精读）、结论 6、后记 2。') +
                    structure(U, po))
@@ -87,7 +87,7 @@ def sections(U, T, D, po, st):
         if p == 114: return '#r-c2'
         return f'#r-p{p}'
     out['psalter'] = (psalter('vz-psalter', f'🗺️ 诗篇 150 篇地图：本书重点讨论的 {len(marks)} 首', marks,
-                              '每格一篇，按五卷分带；亮色格可点击跳到对应单元。悬停（或长按）显示经节数（和合本）。', href) +
+                              '👆 每格一篇，按五卷分带；亮色格可点击跳到对应单元，悬停显示节数。', href) +
                       hbars('vz-genre', f'🎼 {len(marks)} 首重点诗篇的类型（本站分类，近似）', [(g, len(v), GCOL[g], '') for g, v in GENRE.items()], ' 首',
                             '每首只计一个主类型，许多诗篇兼具多种类型。这是本站为方便概览所作的归类，不是原书的统计。'))
     xl = [f'卷{BKN[k - 1]}' for k, _, _ in BOOKS]
@@ -108,7 +108,7 @@ def sections(U, T, D, po, st):
                         '按关键词在本页本站概述（核心、要点、基督、应用、细读、深入）中出现的次数计算，已去掉经文出处。颜色越深＝该部分越常谈这个主题。', rowgroups=[PCOL[p] for p in pids]) +
                    '<details class="rd-more vz-more"><summary>🔎 展开：52 个单元逐一的主题热图</summary>' +
                    heat('vz-heat52', '🔥 52 个单元 × 8 个主题', [short(x) for x in U], cols, [st['theme'][x['key']] for x in U],
-                        '点击左侧单元名可跳到该单元。', rowhref=[f'#r-{x["key"]}' for x in U], rowgroups=[PCOL[po[x['key']]] for x in U]) + '</details>')
+                        '👆 点击左侧单元名可跳到该单元。', rowhref=[f'#r-{x["key"]}' for x in U], rowgroups=[PCOL[po[x['key']]] for x in U]) + '</details>')
     edges = collections.OrderedDict()
     for x in U:
         if re.match(r'p\d', x['key']) and st['nt'][x['key']]:
@@ -129,7 +129,7 @@ def structure(U, po):
         rows += (f'<div class="sm-r" style="--c:{PCOL[p]}"><b>{PNAME[p]}<small>{len(us)}</small></b><div>' +
                  ''.join(f'<a href="#r-{x["key"]}" title="{esc(x["num"])} · {esc(x["title"])}">{short(x)}</a>' for x in us) + '</div></div>')
     return fig('vz-struct', '🧱 结构地图：原书目录一眼看完（点任一格跳到该单元）', f'<nav class="vz-sm" aria-label="原书目录结构地图">{rows}</nav>', '',
-               '颜色＝部分；每格一个单元。')
+               '👆 颜色＝部分；每格一个单元。')
 def cheat(U, T, po):
     return ('<div class="vz-cheat">' + ''.join(
         f'<a class="ch-c" href="#r-{x["key"]}" style="--c:{PCOL[po[x["key"]]]}"><b>{short(x)}</b><span>{esc(T[x["key"]][0])}</span></a>' for x in U) + '</div>')

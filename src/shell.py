@@ -50,16 +50,16 @@ def cnum(n):
     if n < 20: return '十' + CN[n-11]
     return CN[n//10-1] + '十' + (CN[n%10-1] if n % 10 else '')
 # 书卷页：把各节分成五个部分（一级目录）
-BOOK_PARTS = [('核心与总览', '💎', ('core', 'glance', 'bible', 'cov')),
-              ('历史 · 地理 · 文化', '🧭', ('time', 'geo', 'trade', 'zion', 'kingdom', 'pilgrim', 'anemap', 'auth', 'ctx')),
-              ('结构与神学', '🧱', ('why', 'struct', 'theo', 'hard')),
+BOOK_PARTS = [('核心与总览', '💎', ('core', 'ess', 'glance', 'bible', 'cov')),
+              ('历史 · 地理 · 文化', '🧭', ('time', 'sol', 'geo', 'edom', 'img', 'solmap', 'trade', 'zion', 'temple', 'kingdom', 'dmap', 'dstory', 'pilgrim', 'anemap', 'auth', 'ctx')),
+              ('结构与神学', '🧱', ('why', 'struct', 'arc', 'jour', 'theo', 'prov', 'hard', 'mis')),
               ('信条与多角度', '📜', ('conf', 'wm', 'views')),
               ('应用与记忆', '🌱', ('app', 'pdf', 'cci2', 'mem', 'pmem'))]
 PAGE_PARTS = {
   'psalms-love': [('导读与总览', '💎', ('core', 'viz', 'intro')), ('五卷书逐章', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('结论 · 对照 · 记忆', '🎆', ('final', 'notes', 'mem'))],
   'psalms-devotional': [('总览', '💎', ('core', 'viz')), ('五卷 · 310 天', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('附录 · 56 天', '✝️', ('a1', 'a2', 'a3')), ('对照与记忆', '🧠', ('notes', 'mem'))],
   'bible': [('核心与正典', '💎', ('core', 'canon')), ('圣经神学与圣约', '🤝', ('bt', 'cov')), ('历史与地理', '🧭', ('time', 'geo')),
-            ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry')), ('学习路径', '🧭', ('path',))],
+            ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry', 'hpoem', 'ane', 'anew')), ('贯穿五卷的主线', '🧵', ('thread', 'wf', 'christ', 'covp')), ('学习路径', '🧭', ('path',))],
   'compare': [('总览与对照', '⚖️', ('over', 'side', 'same', 'diff')), ('历史：异端与会议', '🏛️', ('here', 'map')), ('为什么三份 · 记忆', '🧠', ('why', 'wis', 'mem'))],
 }
 for _p in ('job', 'psalms', 'proverbs', 'eccl', 'song'): PAGE_PARTS[_p] = BOOK_PARTS
@@ -122,7 +122,12 @@ def page(pid, hero, main, accent='#f5b83d'):
     # sections lacking id on h2 -> add
     def addid(m):
         return m.group(0)
+    # v5.0.0：把正文中的所有说明（aside.srcn）抽出，集中到页脚「来源与说明」
+    notes = re.findall(r'<aside class="srcn" data-t="([^"]*)">(.*?)</aside>', hero + main, re.S)
+    hero = re.sub(r'<aside class="srcn" data-t="[^"]*">.*?</aside>', '', hero, flags=re.S)
+    main = re.sub(r'<aside class="srcn" data-t="[^"]*">.*?</aside>', '', main, flags=re.S)
     main = automark(main, MK_EXTRA.get(pid, ()))
+    import sref; main = sref.tag_html(main); hero = sref.tag_html(hero)
     def _cls(m):
         sid, cl = m.group(1), m.group(2)
         if re.search(r'-(core|theo|app|christ)$', sid) and 'key' not in cl: cl += ' key'
@@ -143,8 +148,8 @@ def page(pid, hero, main, accent='#f5b83d'):
 <title>{title}</title><meta name="description" content="约伯记·诗篇·箴言·传道书·雅歌 —— 欧陆改革宗、圣经神学与圣约神学深度解读（{TAG}）">
 <meta name="theme-color" content="#090d21"><link rel="icon" href="assets/icon.svg"><meta name="color-scheme" content="dark light">
 <script>try{{var t=localStorage.getItem('pw-theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('pw-fs');if(f)document.documentElement.style.setProperty('--fs',f+'px');if(localStorage.getItem('pw-toc')==='0')document.documentElement.classList.add('toc-off');var w=+localStorage.getItem('pw-tocw');if(w>=220)document.documentElement.style.setProperty('--tocw',Math.min(w,innerWidth*.96)+'px')}}catch(e){{}}</script>
-<link rel="stylesheet" href="assets/app.css?v={VERSION}">
-<script src="assets/app.js?v={VERSION}" defer></script>{'<script src="assets/map.js?v=' + VERSION + '" defer></script>' if 'class="mapfig"' in main else ''}</head>
+<link rel="preconnect" href="https://bible.fhl.net" crossorigin><link rel="stylesheet" href="assets/app.css?v={VERSION}">
+<script src="assets/app.js?v={VERSION}" defer></script><script src="assets/v5.js?v={VERSION}" defer></script>{'<script src="assets/map.js?v=' + VERSION + '" defer></script>' if 'class="mapfig"' in main else ''}</head>
 <body class="p-{pid}" style="--accent:{accent}">
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="prog" aria-hidden="true"></div>
@@ -155,13 +160,25 @@ def page(pid, hero, main, accent='#f5b83d'):
 <aside id="toc" aria-label="目录"><div class="toc-bar"><b>📑 目录</b><span><button class="mini" id="tocfull" title="全宽／还原">⤢</button><button class="mini" id="tocx" title="隐藏目录">✕</button></span></div><div class="toc-in">
 <input id="q" type="search" placeholder="🔍 搜索全站标题…" aria-label="搜索"><ol id="qres"></ol>
 <div class="toc-h">本页目录<span class="toc-lv" role="group" aria-label="展开层级"><button class="mini" data-lv="1" title="只看一级">一级</button><button class="mini" data-lv="2" title="展开到二级">二级</button><button class="mini" data-lv="3" title="全部展开">三级</button></span></div><ol class="toc-list" data-pid="{pid}">{toc}</ol>
-<div class="toc-h">全站页面</div><ol class="toc-pages">{pnav}</ol></div><div id="tocgrip" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" aria-valuenow="300" aria-valuemin="220" aria-valuemax="820" tabindex="0" title="拖动调整宽度（双击还原）"></div></aside>
+<a class="toc-src" href="#srcnotes">📚 来源与说明</a><div class="toc-h">全站页面</div><ol class="toc-pages">{pnav}</ol></div><div id="tocgrip" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" aria-valuenow="300" aria-valuemin="220" aria-valuemax="820" tabindex="0" title="拖动调整宽度（双击还原）"></div></aside>
 <div id="scrim"></div>
 <div id="legpop" role="dialog" aria-label="笔记标记图例"><h4>🖍️ 笔记标记图例 <button class="mini" id="legx" aria-label="关闭图例">关闭</button></h4>{LEGEND}</div>
 <main id="main"><div class="hero">{hero}</div>{main}{pn}
-<footer class="foot"><p>📚 {TAG} · 版本 {VERSION} · {DATE}（台北时间） · <a href="sources.html#o-ver">版本记录</a></p><p>信经与三项联合信条原文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；威斯敏斯特标准逐字取自 <a href="https://rtf-usa.com/wp-content/uploads/2024/08/RTF-Westminster-Standards-FINAL-DIGITAL.pdf" target="_blank" rel="noopener">RTF-USA 简体中文新版</a>；经文取自和合本（新标点，信望爱站 FHL 接口）。本站讲解文字为学习用概述。</p></footer></main>
+{footer_notes(notes)}</main>
 <nav id="fab" aria-label="快速导航"><div class="fab-m" id="fabm"><button type="button" data-go="back" aria-label="返回上一页" title="返回（Alt+←）"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-go="fwd" aria-label="前进到下一页" title="前进（Alt+→）"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" data-go="top" aria-label="回到顶部" title="顶部（Home）"><svg viewBox="0 0 24 24"><path d="M6 5h12M12 19V9m-5 5l5-5 5 5"/></svg></button><button type="button" data-go="bot" aria-label="到页面底部" title="底部（End）"><svg viewBox="0 0 24 24"><path d="M6 19h12M12 5v10m-5-5l5 5 5-5"/></svg></button><button type="button" data-go="toc" aria-label="显示或隐藏目录" title="目录（T）"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h10M5 17h12"/></svg></button><a href="index.html" data-go="home" aria-label="回到首页" title="首页"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h4v-5h4v5h4v-9"/></svg></a></div><button type="button" id="fabt" aria-expanded="false" aria-controls="fabm" aria-label="快速导航" title="快速导航"><svg viewBox="0 0 24 24" class="fab-i"><circle cx="12" cy="12" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg><svg class="fab-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="100"/></svg></button></nav>
 </body></html>'''
 def hero(icon, title, sub, core, chips=(), extra=''):
     ch = ''.join(f'<span class="chip" style="--c:{c}">{t}</span>' for t, c in chips)
     return f'<div class="hero-in"><div class="hero-ic">{icon}</div><div><h1>{title}</h1><p class="sub">{sub}</p><p class="core">💎 {core}</p><div class="chips">{ch}</div>{extra}</div></div>'
+
+STD_NOTES = [
+    ('📜 引用原则', '三大普世信经与三项联合信条（海德堡要理问答、比利时信条、多特信经）原文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>；威斯敏斯特标准逐字取自 <a href="https://rtf-usa.com/wp-content/uploads/2024/08/RTF-Westminster-Standards-FINAL-DIGITAL.pdf" target="_blank" rel="noopener">RTF-USA 简体中文新版</a>。页面上的经文直接引语取自和合本（1919，公有领域，新标点），构建时逐字核对。“……”＝逐字引文；「……」＝本站转述或概括。'),
+    ('📖 点击经文', '页面上的经文出处都可以点击：弹窗即时向信望爱站（<a href="https://bible.fhl.net" target="_blank" rel="noopener">bible.fhl.net</a>）取《和合本修订版》（2010，香港圣经公会版权所有）经文，只在浏览时读取，本站不收录其文字；取不到或离线时改显示和合本（1919）。'),
+]
+def footer_notes(notes):
+    seen = set(); notes = [n for n in notes if not (n in seen or seen.add(n))]
+    cards = ''.join(f'<div class="srcc"><b>{t}</b><div>{h}</div></div>' for t, h in notes)
+    std = ''.join(f'<div class="srcc std"><b>{t}</b><div>{h}</div></div>' for t, h in STD_NOTES)
+    return (f'<footer class="foot"><details class="srcfoot" id="srcnotes"><summary><span>📚 来源与说明</span><small>{len(notes) + len(STD_NOTES)} 条 · 出处 · 方法 · 版本</small></summary>'
+            f'<div class="srcgrid">{cards}{std}<div class="srcc std"><b>🏷️ 版本</b><div>{TAG} · {VERSION} · {DATE}（UTC+8） · <a href="sources.html#o-ver">版本记录</a> · <a href="sources.html">全部来源与方法</a></div></div></div></details>'
+            f'<p class="foot-l">📚 诗歌智慧书深读 · GROKstudy · {VERSION}</p></footer>')
