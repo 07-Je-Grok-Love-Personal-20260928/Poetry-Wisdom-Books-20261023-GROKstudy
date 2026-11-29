@@ -203,11 +203,11 @@ def hpoem():
         '<p class="hp-note">诗119：22 个字母 × 每段 8 节＝176 节。点任一字母读那一段（和合本修订版）。其他离合诗：诗9–10、25、34、37、111、112、145；箴31:10–31；哀1–4。</p>')
     return ('<p>希伯来诗歌不靠押韵，而靠<b>思想的对仗</b>（平行）和<b>结构</b>。看懂这几种形式，读诗篇、箴言、约伯记就有了“地图”。</p>' +
             '<div class="hp-grid">'
-            f'<div class="hp-card"><h4>① 同义平行：第二句重述第一句</h4>{syn}</div>'
-            f'<div class="hp-card"><h4>② 反义平行：第二句从反面说</h4>{ant}</div>'
-            f'<div class="hp-card"><h4>③ 递进：一层比一层深</h4>{stair}</div>'
-            f'<div class="hp-card"><h4>④ 交错（chiasm）：A-B-C-B′-A′</h4>{chi}</div></div>'
-            f'<div class="hp-card wide"><h4>⑤ 离合诗（字母诗）：从 א 到 ת</h4>{acr}</div>')
+            f'<div class="hp-card"><div class="hp-h">① 同义平行：第二句重述第一句</div>{syn}</div>'
+            f'<div class="hp-card"><div class="hp-h">② 反义平行：第二句从反面说</div>{ant}</div>'
+            f'<div class="hp-card"><div class="hp-h">③ 递进：一层比一层深</div>{stair}</div>'
+            f'<div class="hp-card"><div class="hp-h">④ 交错（chiasm）：A-B-C-B′-A′</div>{chi}</div></div>'
+            f'<div class="hp-card wide"><div class="hp-h">⑤ 离合诗（字母诗）：从 א 到 ת</div>{acr}</div>')
 
 # ---------------- 故事播放器 ----------------
 def sp_job():

@@ -50,6 +50,7 @@ for pid, _, _, _ in shell.PAGES:
     import v5mods; main = v5mods.inject(pid, main)
     _html = shell.page(pid, hr, main, ACC[pid])
     if pid == 'psalms-devotional-read': _html = lz_weeks(_html)
+    _html = _html.replace('<h4>', '<h4 aria-level="3">')   # v5.0.0：卡片小标题在无障碍树中按第 3 级处理，标题层级连续
     open(f'{OUT}/{pid}.html', 'w').write(_html)
     print('built', pid, len(main))
 if not only:

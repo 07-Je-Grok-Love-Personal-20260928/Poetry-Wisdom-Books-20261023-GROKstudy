@@ -830,3 +830,7 @@ details .conf,details .cci,details .tbl-wrap,details .dcg,details .vz,details .h
 @media (max-width:359px){.top{gap:6px;padding:0 8px}.tools{gap:4px}.ib{min-width:32px;height:32px;border-radius:10px;font-size:14px}.brand b{font-size:15px;letter-spacing:.02em}}
 .dcg[data-lzwk]{min-height:calc(var(--n,7) * 78px)}
 @media (min-width:900px){.dcg[data-lzwk]{min-height:calc(var(--n,7) * 40px)}}
+a.src{display:inline-flex;align-items:center;min-height:26px;padding:2px 8px;margin-top:4px;border-radius:8px}
+.sref{padding:3px 1px;margin:-3px 0}
+.hp-h{margin:0 0 .5em;font-size:.98em;font-weight:700;color:var(--ink)}
+.conf a.src,.cci a.src{display:inline-flex;min-height:28px;min-width:44px;padding:4px 10px;margin:6px 4px 0 0}

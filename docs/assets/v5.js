@@ -193,8 +193,11 @@
   window.addEventListener('beforeprint', window.__lzAll);
   if (!('IntersectionObserver' in window)) { window.__lzAll(); return; }
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); var el = e.target; (window.requestIdleCallback || setTimeout)(function () { stamp(el); }, { timeout: 300 }); } });
-  }, { rootMargin: '1500px 0px' });
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); q.push(e.target); } });
+    pump();
+  }, { rootMargin: '1200px 0px' });
+  var q = [], busy = false, ric = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 8; }, didTimeout: false }); }, 32); };
+  function pump() { if (busy || !q.length) return; busy = true; ric(function (dl) { do { stamp(q.shift()); } while (q.length && dl.timeRemaining() > 6); busy = false; if (q.length) pump(); }, { timeout: 600 }); }
   ph.forEach(function (el) { io.observe(el); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
