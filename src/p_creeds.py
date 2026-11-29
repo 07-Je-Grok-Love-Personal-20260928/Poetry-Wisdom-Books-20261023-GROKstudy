@@ -53,7 +53,7 @@ def build():
         m.append(S(sid, ic, c['title'],
             facts([('时间', date), ('用途', use), ('结构', struct), ('来源', f'<a href="{c["url"]}" target="_blank" rel="noopener">CCI《赞美手册》信经</a>')]) +
             creed_box(key) +
-            f'<div class="conf cci"><div class="ch">📘 CCI 页面的介绍（原文）</div>{intro}<div class="cs"><a href="{c["url"]}" target="_blank" rel="noopener">— {c["url"]}</a></div></div>'))
+            f'<div class="conf cci"><div class="ch">📘 CCI 页面的介绍（原文）</div>{intro}<div class="cs"><a href="{c["url"]}" target="_blank" rel="noopener" title="{c["url"]}">— CCI 原文 ↗</a></div></div>'))
     m.append(S('c-bc9', '📜', '为什么改革宗教会接受三大信经？',
         BCA(9, ('此外，我们必须清楚地看到三个位格', '且受到教父们一致认可的信经。'), refs=False) +
         '<p>海德堡要理问答第 22–23 问则直接把《使徒信经》作为“基督徒必须相信”的内容总结：</p>' + HCQ(22, refs=True) + HCQ(23) +

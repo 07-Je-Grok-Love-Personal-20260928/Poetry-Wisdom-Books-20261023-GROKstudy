@@ -64,7 +64,8 @@ with sync_playwright() as p:
                 if w <= 1100: pg.click('#tocbtn') if pg.locator('#tocbtn').is_visible() else pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
             pg.evaluate('document.documentElement.classList.remove("toc-open")')
             # 经文弹出卡：3 处（首、中、末）× 打开 → 检查 → 再点关闭；外点关闭；Esc
-            refs = pg.locator('main .sref'); k = refs.count(); picks = sorted({0, k // 2, k - 1}) if k else []
+            refs = pg.locator('main .sref'); vis = pg.evaluate('[...document.querySelectorAll("main .sref")].map((e,i)=>[i,e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden"&&!e.closest("details:not([open]),[hidden],.sp-caps li:not(.act)")]).filter(x=>x[1]).map(x=>x[0])')
+            k = len(vis); picks = sorted({vis[0], vis[k // 2], vis[-1]}) if k else []
             for j, ix in enumerate(picks):
                 r = refs.nth(ix)
                 try:

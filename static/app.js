@@ -53,13 +53,13 @@ var fb=$('#fabt');function fab(on){h.classList.toggle('fab-open',on);fb.setAttri
 fb.onclick=function(e){e.stopPropagation();fab(!h.classList.contains('fab-open'))};
 d.addEventListener('click',function(e){if(h.classList.contains('fab-open')&&!e.target.closest('#fab'))fab(false)});
 function go(y,bot){var c=scrollY,v=innerHeight;if(Math.abs(y-c)>v*2)scrollTo({top:bot?y-v*1.5:v*1.5,behavior:'instant'});scrollTo({top:bot?h.scrollHeight:0,behavior:sm});
- var n=0,t=setInterval(function(){n++;var dy=bot?h.scrollHeight-v-scrollY:scrollY;if(Math.abs(dy)<3||n>20){clearInterval(t);return}if(n%4===0)scrollTo({top:bot?h.scrollHeight:0,behavior:'instant'})},120)}
+ var n=0,t=setInterval(function(){n++;var dy=bot?h.scrollHeight-v-scrollY:scrollY;if(Math.abs(dy)<3||n>20){clearInterval(t);return}if((bot&&n>1)||n%4===0)scrollTo({top:bot?h.scrollHeight:0,behavior:'instant'})},120)}
 var sm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 $$('#fab [data-go]').forEach(function(b){b.addEventListener('click',function(e){var g=b.dataset.go;
  if(g==='back'){e.preventDefault();if(history.length>1)history.back();else location.href='index.html'}
  else if(g==='fwd'){e.preventDefault();history.forward()}
  else if(g==='top')go(0,0);
- else if(g==='bot')go(h.scrollHeight,1);
+ else if(g==='bot'){if(window.__lzAll)window.__lzAll();go(h.scrollHeight,1)}
  else if(g==='toc'){e.stopPropagation();tocToggle()}
  if(g!=='home')fab(false)})});
 // 滚动高亮：当前位置及其上级都高亮，上级自动展开（不改变保存的状态），目录自动滚到当前项
