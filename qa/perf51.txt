@@ -1,0 +1,18 @@
+v5.1.0 vs v5.0.0 — local, mobile emulation (390x844, DPR3, CPU 4x), box load avg ~14 (shared box; numbers noisy)
+
+Lighthouse (mobile): page | v5.0 perf/a11y/bp/seo LCP TBT | v5.1 ...
+index | 99/100/100/100 LCP 2.0 s TBT 0 ms | 99/100/96/100 LCP 2.0 s TBT 0 ms
+job | 93/97/100/100 LCP 2.9 s TBT 0 ms | 90/97/100/100 LCP 3.2 s TBT 10 ms
+psalms | 83/97/100/100 LCP 3.3 s TBT 230 ms | 78/97/100/100 LCP 3.5 s TBT 330 ms
+memory | 99/96/100/100 LCP 2.0 s TBT 0 ms | 96/97/96/100 LCP 2.3 s TBT 150 ms
+confessions | 82/96/100/100 LCP 3.8 s TBT 0 ms | 77/97/100/100 LCP 3.9 s TBT 190 ms
+
+perf50 (touch scroll x4 + 12 details expands): page version load_ms scroll_fps scroll_jank% expand_fps expand_jank%
+psalms v50 607 59.8 0.1 52.1 9.5
+psalms v51 589 59.8 0.1 43.1 14.4
+memory v50 548 60.0 0.0 52.8 9.1
+memory v51 476 59.7 0.3 50.8 13.6
+job v50 726 60.0 0.0 52.4 7.2
+job v51 590 59.2 0.6 49.2 9.4
+confessions v50 799 60.0 0.0 40.6 14.9
+confessions v51 507 58.9 0.6 42.5 17.5
