@@ -51,7 +51,7 @@ def cnum(n):
     return CN[n//10-1] + '十' + (CN[n%10-1] if n % 10 else '')
 # 书卷页：把各节分成五个部分（一级目录）
 BOOK_PARTS = [('核心与总览', '💎', ('core', 'ess', 'glance', 'bible', 'cov')),
-              ('历史 · 地理 · 文化', '🧭', ('time', 'sol', 'geo', 'solmap', 'trade', 'zion', 'temple', 'kingdom', 'dmap', 'dstory', 'pilgrim', 'anemap', 'auth', 'ctx')),
+              ('历史 · 地理 · 文化', '🧭', ('time', 'sol', 'geo', 'edom', 'img', 'solmap', 'trade', 'zion', 'temple', 'kingdom', 'dmap', 'dstory', 'pilgrim', 'anemap', 'auth', 'ctx')),
               ('结构与神学', '🧱', ('why', 'struct', 'arc', 'jour', 'theo', 'prov', 'hard', 'mis')),
               ('信条与多角度', '📜', ('conf', 'wm', 'views')),
               ('应用与记忆', '🌱', ('app', 'pdf', 'cci2', 'mem', 'pmem'))]
@@ -59,7 +59,7 @@ PAGE_PARTS = {
   'psalms-love': [('导读与总览', '💎', ('core', 'viz', 'intro')), ('五卷书逐章', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('结论 · 对照 · 记忆', '🎆', ('final', 'notes', 'mem'))],
   'psalms-devotional': [('总览', '💎', ('core', 'viz')), ('五卷 · 310 天', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('附录 · 56 天', '✝️', ('a1', 'a2', 'a3')), ('对照与记忆', '🧠', ('notes', 'mem'))],
   'bible': [('核心与正典', '💎', ('core', 'canon')), ('圣经神学与圣约', '🤝', ('bt', 'cov')), ('历史与地理', '🧭', ('time', 'geo')),
-            ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry', 'hpoem', 'ane')), ('贯穿五卷的主线', '🧵', ('thread', 'wf', 'christ', 'covp')), ('学习路径', '🧭', ('path',))],
+            ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry', 'hpoem', 'ane', 'anew')), ('贯穿五卷的主线', '🧵', ('thread', 'wf', 'christ', 'covp')), ('学习路径', '🧭', ('path',))],
   'compare': [('总览与对照', '⚖️', ('over', 'side', 'same', 'diff')), ('历史：异端与会议', '🏛️', ('here', 'map')), ('为什么三份 · 记忆', '🧠', ('why', 'wis', 'mem'))],
 }
 for _p in ('job', 'psalms', 'proverbs', 'eccl', 'song'): PAGE_PARTS[_p] = BOOK_PARTS
