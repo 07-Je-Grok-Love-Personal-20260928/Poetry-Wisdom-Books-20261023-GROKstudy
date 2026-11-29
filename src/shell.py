@@ -149,7 +149,7 @@ def page(pid, hero, main, accent='#f5b83d'):
 <meta name="theme-color" content="#090d21"><link rel="icon" href="assets/icon.svg"><meta name="color-scheme" content="dark light">
 <script>try{{var t=localStorage.getItem('pw-theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('pw-fs');if(f)document.documentElement.style.setProperty('--fs',f+'px');if(localStorage.getItem('pw-toc')==='0')document.documentElement.classList.add('toc-off');var w=+localStorage.getItem('pw-tocw');if(w>=220)document.documentElement.style.setProperty('--tocw',Math.min(w,innerWidth*.96)+'px')}}catch(e){{}}</script>
 <link rel="preconnect" href="https://bible.fhl.net" crossorigin><link rel="stylesheet" href="assets/app.css?v={VERSION}">
-<script src="assets/app.js?v={VERSION}" defer></script><script src="assets/v5.js?v={VERSION}" defer></script>{'<script src="assets/map.js?v=' + VERSION + '" defer></script>' if 'class="mapfig"' in main else ''}</head>
+<script src="assets/app.js?v={VERSION}" defer></script><script src="assets/v5.js?v={VERSION}" defer></script>{'<script src="assets/mm51.js?v=' + VERSION + '" defer></script>' if 'class="imap ' in main else ''}{'<script src="assets/map.js?v=' + VERSION + '" defer></script>' if 'class="mapfig"' in main else ''}</head>
 <body class="p-{pid}" style="--accent:{accent}">
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="prog" aria-hidden="true"></div>
