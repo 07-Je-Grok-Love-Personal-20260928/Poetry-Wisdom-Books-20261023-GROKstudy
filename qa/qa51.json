@@ -1,0 +1,434 @@
+{
+ "stats": {
+  "states": 2430,
+  "issues": 0,
+  "maps": 270,
+  "modes": 3240,
+  "quiz": 270,
+  "picks": 540,
+  "jserr": 0
+ },
+ "fit": {
+  "390/bible/bible": {
+   "grid": 299,
+   "block": 428,
+   "map": 388,
+   "avail": 786,
+   "n": 26
+  },
+  "390/compare/creeds-x": {
+   "grid": 397,
+   "block": 527,
+   "map": 487,
+   "avail": 786,
+   "n": 38
+  },
+  "390/confessions/hc": {
+   "grid": 523,
+   "block": 680,
+   "map": 612,
+   "avail": 786,
+   "n": 52
+  },
+  "390/confessions/bc": {
+   "grid": 392,
+   "block": 570,
+   "map": 502,
+   "avail": 786,
+   "n": 37
+  },
+  "390/confessions/cd": {
+   "grid": 529,
+   "block": 707,
+   "map": 639,
+   "avail": 786,
+   "n": 59
+  },
+  "390/creeds/creeds": {
+   "grid": 397,
+   "block": 527,
+   "map": 487,
+   "avail": 786,
+   "n": 38
+  },
+  "390/eccl/eccl": {
+   "grid": 143,
+   "block": 293,
+   "map": 253,
+   "avail": 786,
+   "n": 12
+  },
+  "390/index/nav": {
+   "grid": 145,
+   "block": 275,
+   "map": 235,
+   "avail": 786,
+   "n": 16
+  },
+  "390/job/job": {
+   "grid": 339,
+   "block": 468,
+   "map": 428,
+   "avail": 786,
+   "n": 42
+  },
+  "390/memory/bible": {
+   "grid": 299,
+   "block": 483,
+   "map": 388,
+   "avail": 786,
+   "n": 26
+  },
+  "390/memory/job": {
+   "grid": 339,
+   "block": 523,
+   "map": 428,
+   "avail": 786,
+   "n": 42
+  },
+  "390/memory/psalms": {
+   "grid": 595,
+   "block": 779,
+   "map": 684,
+   "avail": 786,
+   "n": 150
+  },
+  "390/memory/proverbs": {
+   "grid": 294,
+   "block": 498,
+   "map": 403,
+   "avail": 786,
+   "n": 31
+  },
+  "390/memory/eccl": {
+   "grid": 143,
+   "block": 348,
+   "map": 253,
+   "avail": 786,
+   "n": 12
+  },
+  "390/memory/song": {
+   "grid": 94,
+   "block": 279,
+   "map": 184,
+   "avail": 786,
+   "n": 8
+  },
+  "390/memory/love": {
+   "grid": 428,
+   "block": 633,
+   "map": 538,
+   "avail": 786,
+   "n": 52
+  },
+  "390/memory/weeks": {
+   "grid": 455,
+   "block": 640,
+   "map": 545,
+   "avail": 786,
+   "n": 53
+  },
+  "390/memory/creeds-m": {
+   "grid": 397,
+   "block": 582,
+   "map": 487,
+   "avail": 786,
+   "n": 38
+  },
+  "390/memory/hc": {
+   "grid": 523,
+   "block": 707,
+   "map": 612,
+   "avail": 786,
+   "n": 52
+  },
+  "390/memory/bc": {
+   "grid": 392,
+   "block": 597,
+   "map": 502,
+   "avail": 786,
+   "n": 37
+  },
+  "390/memory/cd": {
+   "grid": 529,
+   "block": 734,
+   "map": 639,
+   "avail": 786,
+   "n": 59
+  },
+  "390/memory/nav": {
+   "grid": 145,
+   "block": 330,
+   "map": 235,
+   "avail": 786,
+   "n": 16
+  },
+  "390/proverbs/proverbs": {
+   "grid": 294,
+   "block": 443,
+   "map": 403,
+   "avail": 786,
+   "n": 31
+  },
+  "390/psalms-devotional-read/weeks": {
+   "grid": 455,
+   "block": 613,
+   "map": 545,
+   "avail": 786,
+   "n": 53
+  },
+  "390/psalms-devotional-read/psalms-dr": {
+   "grid": 595,
+   "block": 752,
+   "map": 684,
+   "avail": 786,
+   "n": 150
+  },
+  "390/psalms-devotional/weeks": {
+   "grid": 455,
+   "block": 585,
+   "map": 545,
+   "avail": 786,
+   "n": 53
+  },
+  "390/psalms-love-read/love": {
+   "grid": 428,
+   "block": 578,
+   "map": 538,
+   "avail": 786,
+   "n": 52
+  },
+  "390/psalms-love/love": {
+   "grid": 428,
+   "block": 578,
+   "map": 538,
+   "avail": 786,
+   "n": 52
+  },
+  "390/psalms/psalms": {
+   "grid": 595,
+   "block": 724,
+   "map": 684,
+   "avail": 786,
+   "n": 150
+  },
+  "390/song/song": {
+   "grid": 94,
+   "block": 224,
+   "map": 184,
+   "avail": 786,
+   "n": 8
+  },
+  "1440/bible/bible": {
+   "grid": 147,
+   "block": 305,
+   "map": 247,
+   "avail": 842,
+   "n": 26
+  },
+  "1440/compare/creeds-x": {
+   "grid": 185,
+   "block": 342,
+   "map": 284,
+   "avail": 842,
+   "n": 38
+  },
+  "1440/confessions/hc": {
+   "grid": 246,
+   "block": 443,
+   "map": 345,
+   "avail": 842,
+   "n": 52
+  },
+  "1440/confessions/bc": {
+   "grid": 185,
+   "block": 382,
+   "map": 284,
+   "avail": 842,
+   "n": 37
+  },
+  "1440/confessions/cd": {
+   "grid": 299,
+   "block": 496,
+   "map": 398,
+   "avail": 842,
+   "n": 59
+  },
+  "1440/creeds/creeds": {
+   "grid": 185,
+   "block": 342,
+   "map": 284,
+   "avail": 842,
+   "n": 38
+  },
+  "1440/eccl/eccl": {
+   "grid": 100,
+   "block": 257,
+   "map": 199,
+   "avail": 842,
+   "n": 12
+  },
+  "1440/index/nav": {
+   "grid": 104,
+   "block": 262,
+   "map": 204,
+   "avail": 842,
+   "n": 16
+  },
+  "1440/job/job": {
+   "grid": 185,
+   "block": 342,
+   "map": 284,
+   "avail": 842,
+   "n": 42
+  },
+  "1440/memory/bible": {
+   "grid": 147,
+   "block": 345,
+   "map": 247,
+   "avail": 842,
+   "n": 26
+  },
+  "1440/memory/job": {
+   "grid": 185,
+   "block": 382,
+   "map": 284,
+   "avail": 842,
+   "n": 42
+  },
+  "1440/memory/psalms": {
+   "grid": 514,
+   "block": 711,
+   "map": 613,
+   "avail": 842,
+   "n": 150
+  },
+  "1440/memory/proverbs": {
+   "grid": 138,
+   "block": 335,
+   "map": 237,
+   "avail": 842,
+   "n": 31
+  },
+  "1440/memory/eccl": {
+   "grid": 100,
+   "block": 297,
+   "map": 199,
+   "avail": 842,
+   "n": 12
+  },
+  "1440/memory/song": {
+   "grid": 48,
+   "block": 245,
+   "map": 147,
+   "avail": 842,
+   "n": 8
+  },
+  "1440/memory/love": {
+   "grid": 232,
+   "block": 429,
+   "map": 331,
+   "avail": 842,
+   "n": 52
+  },
+  "1440/memory/weeks": {
+   "grid": 232,
+   "block": 429,
+   "map": 331,
+   "avail": 842,
+   "n": 53
+  },
+  "1440/memory/creeds-m": {
+   "grid": 185,
+   "block": 382,
+   "map": 284,
+   "avail": 842,
+   "n": 38
+  },
+  "1440/memory/hc": {
+   "grid": 246,
+   "block": 443,
+   "map": 345,
+   "avail": 842,
+   "n": 52
+  },
+  "1440/memory/bc": {
+   "grid": 185,
+   "block": 382,
+   "map": 284,
+   "avail": 842,
+   "n": 37
+  },
+  "1440/memory/cd": {
+   "grid": 299,
+   "block": 496,
+   "map": 398,
+   "avail": 842,
+   "n": 59
+  },
+  "1440/memory/nav": {
+   "grid": 104,
+   "block": 302,
+   "map": 204,
+   "avail": 842,
+   "n": 16
+  },
+  "1440/proverbs/proverbs": {
+   "grid": 138,
+   "block": 295,
+   "map": 237,
+   "avail": 842,
+   "n": 31
+  },
+  "1440/psalms-devotional-read/weeks": {
+   "grid": 279,
+   "block": 476,
+   "map": 378,
+   "avail": 842,
+   "n": 53
+  },
+  "1440/psalms-devotional-read/psalms-dr": {
+   "grid": 536,
+   "block": 734,
+   "map": 636,
+   "avail": 842,
+   "n": 150
+  },
+  "1440/psalms-devotional/weeks": {
+   "grid": 232,
+   "block": 389,
+   "map": 331,
+   "avail": 842,
+   "n": 53
+  },
+  "1440/psalms-love-read/love": {
+   "grid": 373,
+   "block": 531,
+   "map": 473,
+   "avail": 842,
+   "n": 52
+  },
+  "1440/psalms-love/love": {
+   "grid": 232,
+   "block": 389,
+   "map": 331,
+   "avail": 842,
+   "n": 52
+  },
+  "1440/psalms/psalms": {
+   "grid": 514,
+   "block": 671,
+   "map": 613,
+   "avail": 842,
+   "n": 150
+  },
+  "1440/song/song": {
+   "grid": 48,
+   "block": 205,
+   "map": 147,
+   "avail": 842,
+   "n": 8
+  }
+ },
+ "issues": {}
+}
