@@ -3,7 +3,16 @@
   var d = document, w = window;
   var RM = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function data(mm) { if (!mm.__d) { var s = mm.querySelector('script.mm-d'); mm.__d = s ? JSON.parse(s.textContent) : { I: [], P: [], S: [], K: [] }; } return mm.__d; }
+  var E = { I: [], P: [], S: [], K: [] }, C = {};
+  function data(mm) { if (!mm.__d) { var s = mm.querySelector('script.mm-d'); if (s) mm.__d = JSON.parse(s.textContent); } return mm.__d || E; }
+  function load(mm, cb) {                       // 地图数据放在 assets/mm/*.json，接近视口时才取
+    if (mm.__d || mm.querySelector('script.mm-d')) { data(mm); return cb(); }
+    var u = mm.getAttribute('data-src'); if (!u) { mm.__d = E; return cb(); }
+    (mm.__q = mm.__q || []).push(cb); if (mm.__q.length > 1) return;
+    var pr = C[u] || (C[u] = fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }));
+    pr.then(function (j) { mm.__d = j; }, function () { delete C[u]; mm.__d = null; })
+      .then(function () { var q = mm.__q; mm.__q = null; if (mm.__d) q.forEach(function (f) { f(); }); });
+  }
   function open(it, cls, i, extra) {          // 图块或词条的开始标签
     var a = ' style="--c:' + it.c + ';--i:' + i + '" title="' + esc(it.t || it.f || it.l) + '"';
     if (it.r) return '<button type="button" class="' + cls + ' sref" data-r="' + esc(it.r) + '" aria-haspopup="dialog" aria-expanded="false"' + a + '>';
@@ -37,7 +46,9 @@
   }
   function stamp(p) {
     if (!p || p.__ok) return;
-    var mm = p.closest('.imap'), D = data(mm), k = +p.getAttribute('data-k');
+    var mm = p.closest('.imap');
+    if (!mm.__d && !mm.querySelector('script.mm-d')) { if (mm.getAttribute('data-src')) return load(mm, function () { stamp(p); }); }
+    var D = data(mm), k = +p.getAttribute('data-k');
     p.innerHTML = k === 0 ? grid(D.I) : k === 1 ? grid(D.I, true) : k === 2 ? bands(D, D.P, 'p') : k === 3 ? bands(D, D.S, 's', true) : spec(D);
     p.__ok = 1;
   }
