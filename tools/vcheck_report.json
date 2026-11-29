@@ -1,9 +1,9 @@
 {
 "summary": {
 "ok": 250,
-"term": 212,
+"term": 210,
 "bible-found": 101,
-"cci-found": 74
+"cci-found": 72
 },
 "items": [
 [
@@ -810,15 +810,6 @@ null,
 [
 "confessions",
 "quote",
-"脚注",
-null,
-"noref",
-"",
-"term"
-],
-[
-"confessions",
-"quote",
 "行为之约",
 null,
 "noref",
@@ -869,24 +860,6 @@ null,
 "noref",
 "",
 "term"
-],
-[
-"creeds",
-"quote",
-"亚他拿修",
-null,
-"noref",
-"",
-"cci-found"
-],
-[
-"creeds",
-"quote",
-"亚他那修",
-null,
-"noref",
-"",
-"cci-found"
 ],
 [
 "creeds",
@@ -1715,15 +1688,6 @@ null,
 "noref",
 "",
 "cci-found"
-],
-[
-"eccl",
-"quote",
-"这就是是",
-null,
-"noref",
-"",
-"term"
 ],
 [
 "eccl",

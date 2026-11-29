@@ -163,7 +163,7 @@ def externalize(html, name):
     arr = []
     out = []; pos = 0
     for m in re.finditer(r'<template>(.*?)</template>', html, re.S):
-        out.append(html[pos:m.start()]); out.append(f'<template data-lz="{len(arr)}" data-src="assets/{name}"></template>'); arr.append(m.group(1)); pos = m.end()
+        out.append(html[pos:m.start()]); out.append(f'<template data-lz="{len(arr)}" data-src="assets/{name}"></template>'); import sref; arr.append(sref.tag_html(m.group(1))); pos = m.end()
     out.append(html[pos:])
     d = os.path.join(ROOT, 'docs', 'assets'); os.makedirs(d, exist_ok=True)
     json.dump(arr, open(os.path.join(d, name), 'w'), ensure_ascii=False, separators=(',', ':'))

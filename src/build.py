@@ -8,6 +8,21 @@ MOD = dict(index='p_index', bible='p_bible', job='p_job', psalms='p_psalms', **{
 only = sys.argv[1:]
 os.makedirs(OUT + '/assets', exist_ok=True)
 shutil.copytree(os.path.join(os.path.dirname(__file__), '..', 'static'), OUT + '/assets', dirs_exist_ok=True)
+
+# v5.0.0：离线备用经文（1919 和合本，公版）：诗篇全卷 + 本站已引用经节；仅在线取 RCUV 失败时才下载
+def _cuv_fb():
+    import re, sref
+    root = os.path.join(os.path.dirname(__file__), '..', 'data')
+    fb = {'诗': {}}
+    for c, vs in json.load(open(os.path.join(root, 'psalms_cuv.json'))).items():
+        fb['诗'][int(c)] = {i + 1: t for i, t in enumerate(vs)}
+    for k, vs in json.load(open(os.path.join(root, 'cuv.json'))).items():
+        m = re.match(r'(\D+?)\s?(\d+)[:：]', k)
+        if not m or m.group(1) not in sref.NAME: continue
+        ab = sref.NAME[m.group(1)][0]; ch = int(m.group(2))
+        for v, t in vs: fb.setdefault(ab, {}).setdefault(ch, {}).setdefault(int(v), t)
+    json.dump(fb, open(OUT + '/assets/cuv-fb.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+_cuv_fb()
 for pid, _, _, _ in shell.PAGES:
     if only and pid not in only: continue
     try: mod = importlib.import_module(MOD[pid])

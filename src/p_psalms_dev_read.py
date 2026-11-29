@@ -65,5 +65,7 @@ def build():
     m.append(S('dr-end', '➡️', '继续', '<p class="back-l">➡️ <a href="psalms-devotional.html">家庭灵修篇目页</a> · <a href="psalms-love-read.html">爱上诗篇阅读版</a> · <a href="psalms.html">返回诗篇主页</a></p>'))
     shell.PAGE_PARTS['psalms-devotional-read'] = parts
     out = os.path.join(os.path.dirname(__file__), '..', 'docs', 'assets'); os.makedirs(out, exist_ok=True)
-    json.dump([extra(i, D[i]) for i in idx], open(os.path.join(out, 'devread.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    import sref
+    _t = lambda x: sref.tag_html(x) if isinstance(x, str) else ({k: _t(v) for k, v in x.items()} if isinstance(x, dict) else ([_t(v) for v in x] if isinstance(x, list) else x))
+    json.dump([_t(extra(i, D[i])) for i in idx], open(os.path.join(out, 'devread.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     return hr, VDZ.V.externalize(''.join(m), 'vz-dev-read.json')

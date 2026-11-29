@@ -127,6 +127,7 @@ def page(pid, hero, main, accent='#f5b83d'):
     hero = re.sub(r'<aside class="srcn" data-t="[^"]*">.*?</aside>', '', hero, flags=re.S)
     main = re.sub(r'<aside class="srcn" data-t="[^"]*">.*?</aside>', '', main, flags=re.S)
     main = automark(main, MK_EXTRA.get(pid, ()))
+    import sref; main = sref.tag_html(main); hero = sref.tag_html(hero)
     def _cls(m):
         sid, cl = m.group(1), m.group(2)
         if re.search(r'-(core|theo|app|christ)$', sid) and 'key' not in cl: cl += ' key'
@@ -147,8 +148,8 @@ def page(pid, hero, main, accent='#f5b83d'):
 <title>{title}</title><meta name="description" content="约伯记·诗篇·箴言·传道书·雅歌 —— 欧陆改革宗、圣经神学与圣约神学深度解读（{TAG}）">
 <meta name="theme-color" content="#090d21"><link rel="icon" href="assets/icon.svg"><meta name="color-scheme" content="dark light">
 <script>try{{var t=localStorage.getItem('pw-theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('pw-fs');if(f)document.documentElement.style.setProperty('--fs',f+'px');if(localStorage.getItem('pw-toc')==='0')document.documentElement.classList.add('toc-off');var w=+localStorage.getItem('pw-tocw');if(w>=220)document.documentElement.style.setProperty('--tocw',Math.min(w,innerWidth*.96)+'px')}}catch(e){{}}</script>
-<link rel="stylesheet" href="assets/app.css?v={VERSION}">
-<script src="assets/app.js?v={VERSION}" defer></script>{'<script src="assets/map.js?v=' + VERSION + '" defer></script>' if 'class="mapfig"' in main else ''}</head>
+<link rel="preconnect" href="https://bible.fhl.net" crossorigin><link rel="stylesheet" href="assets/app.css?v={VERSION}">
+<script src="assets/app.js?v={VERSION}" defer></script><script src="assets/v5.js?v={VERSION}" defer></script>{'<script src="assets/map.js?v=' + VERSION + '" defer></script>' if 'class="mapfig"' in main else ''}</head>
 <body class="p-{pid}" style="--accent:{accent}">
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="prog" aria-hidden="true"></div>
