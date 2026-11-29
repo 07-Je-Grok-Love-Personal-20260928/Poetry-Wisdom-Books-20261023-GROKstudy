@@ -3,9 +3,9 @@
   "states": 2034,
   "issues": 0,
   "pops": 423,
-  "pop_ok": 423,
-  "pop_bad": 0,
-  "rcuv": 422,
+  "pop_ok": 416,
+  "pop_bad": 7,
+  "rcuv": 423,
   "toggles": 918
  },
  "rep": {
@@ -23,7 +23,17 @@
   "psalms-devotional@320": {},
   "psalms-love-read@320": {},
   "psalms-love@320": {},
-  "psalms@320": {},
+  "psalms@320": {
+   "pop2": {
+    "open": true,
+    "bad": [
+     "pop-y 257→876/860"
+    ],
+    "ver": "和合本修订版",
+    "txt": "1行为正直、遵行耶和华律法的，\n这人有福了！\n\n2遵守他的法",
+    "aria": true
+   }
+  },
   "song@320": {},
   "sources@320": {},
   "404@360": {},
@@ -39,10 +49,40 @@
   "psalms-devotional-read@360": {},
   "psalms-devotional@360": {},
   "psalms-love-read@360": {},
-  "psalms-love@360": {},
-  "psalms@360": {},
+  "psalms-love@360": {
+   "pop2": {
+    "open": true,
+    "bad": [
+     "pop-y 257→876/860"
+    ],
+    "ver": "和合本修订版",
+    "txt": "1哈利路亚！\n我的心哪，你要赞美耶和华！\n\n2我一生要赞美耶",
+    "aria": true
+   }
+  },
+  "psalms@360": {
+   "pop2": {
+    "open": true,
+    "bad": [
+     "pop-y 257→876/860"
+    ],
+    "ver": "和合本修订版",
+    "txt": "1行为正直、遵行耶和华律法的，\n这人有福了！\n\n2遵守他的法",
+    "aria": true
+   }
+  },
   "song@360": {},
-  "sources@360": {},
+  "sources@360": {
+   "pop2": {
+    "open": true,
+    "bad": [
+     "pop-y 313→876/860"
+    ],
+    "ver": "和合本修订版",
+    "txt": "1哈利路亚！\n你们要在上帝的圣所赞美他！\n在他显能力的穹苍赞",
+    "aria": true
+   }
+  },
   "404@390": {},
   "bible@390": {},
   "compare@390": {},
@@ -56,7 +96,17 @@
   "psalms-devotional-read@390": {},
   "psalms-devotional@390": {},
   "psalms-love-read@390": {},
-  "psalms-love@390": {},
+  "psalms-love@390": {
+   "pop2": {
+    "open": true,
+    "bad": [
+     "pop-y 257→876/860"
+    ],
+    "ver": "和合本修订版",
+    "txt": "1哈利路亚！\n我的心哪，你要赞美耶和华！\n\n2我一生要赞美耶",
+    "aria": true
+   }
+  },
   "psalms@390": {},
   "song@390": {},
   "sources@390": {},
@@ -74,9 +124,29 @@
   "psalms-devotional@414": {},
   "psalms-love-read@414": {},
   "psalms-love@414": {},
-  "psalms@414": {},
+  "psalms@414": {
+   "pop2": {
+    "open": true,
+    "bad": [
+     "pop-y 257→876/860"
+    ],
+    "ver": "和合本修订版",
+    "txt": "1行为正直、遵行耶和华律法的，\n这人有福了！\n\n2遵守他的法",
+    "aria": true
+   }
+  },
   "song@414": {},
-  "sources@414": {},
+  "sources@414": {
+   "pop2": {
+    "open": true,
+    "bad": [
+     "pop-y 313→876/860"
+    ],
+    "ver": "和合本修订版",
+    "txt": "1哈利路亚！\n你们要在上帝的圣所赞美他！\n在他显能力的穹苍赞",
+    "aria": true
+   }
+  },
   "404@768": {},
   "bible@768": {},
   "compare@768": {},

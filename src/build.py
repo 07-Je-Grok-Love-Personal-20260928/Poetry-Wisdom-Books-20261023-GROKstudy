@@ -47,7 +47,7 @@ for pid, _, _, _ in shell.PAGES:
     except ModuleNotFoundError as e:
         print('skip', pid, e); continue
     hr, main = mod.build()
-    import v5mods; main = v5mods.inject(pid, main)
+    import v5mods, mm51; main = v5mods.inject(pid, main); main = mm51.inject(pid, main)
     _html = shell.page(pid, hr, main, ACC[pid])
     if pid == 'psalms-devotional-read': _html = lz_weeks(_html)
     _html = _html.replace('<h4>', '<h4 aria-level="3">')   # v5.0.0：卡片小标题在无障碍树中按第 3 级处理，标题层级连续
