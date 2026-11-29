@@ -84,10 +84,9 @@ def mmap(mid, its, legend, stats, data, modes=None, size=None, note=''):
         I.append(o)
     dj = _j({'I': I, 'P': [list(g[:4]) for g in parts], 'S': [list(g[:4]) for g in story], 'K': [list(g[:3]) for g in kw]})
     return (f'<div class="imap mz-{size}" id="mm-{mid}" data-mm="{mid}" style="--n:{n}">'
-            f'<div class="mm-top"><div class="mm-st">{stt}</div><div class="mm-leg">{leg}</div></div>'
-            f'<div class="mm-bar"><div class="mm-ms" role="tablist" aria-label="记忆地图模式">{tabs}</div>'
-            f'<div class="mm-tools"><button type="button" class="mm-x" data-a="quiz" aria-pressed="false" title="遮住标题，点一下图块再显示" aria-label="遮盖标题自测">🙈<span> 遮盖</span></button>'
-            f'<button type="button" class="mm-x" data-a="pick" title="随机抽一格来背" aria-label="随机抽一格">🎲<span> 抽一格</span></button></div></div>{pp}'
+            f'<div class="mm-top"><div class="mm-st">{stt}</div><div class="mm-tools"><button type="button" class="mm-x" data-a="quiz" aria-pressed="false" title="遮住标题，点一下图块再显示" aria-label="遮盖标题自测">🙈<span> 遮盖</span></button>'
+            f'<button type="button" class="mm-x" data-a="pick" title="随机抽一格来背" aria-label="随机抽一格">🎲<span> 抽一格</span></button></div><div class="mm-leg">{leg}</div></div>'
+            f'<div class="mm-bar"><div class="mm-ms" role="tablist" aria-label="记忆地图模式">{tabs}</div></div>{pp}'
             f'<script type="application/json" class="mm-d">{dj}</script></div>'
             + (NOTE('图标记忆地图 · ' + mid, note) if note else ''))
 def five(its, parts, story, kw, kwkey='kw', kwtxt=None, partkey='part'):

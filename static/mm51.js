@@ -11,8 +11,7 @@
   }
   function tile(it, i, full) {
     var cls = 'mm-t' + (full ? ' mm-tf' : '') + (it.d ? ' dim' : '');
-    return open(it, cls, i) + '<span class="e" aria-hidden="true">' + it.i + '</span><span class="n">' + esc(it.n) + '</span><span class="l">' + esc(full ? (it.f || it.l) : it.l) + '</span>' +
-      (it.b ? '<span class="bd">×' + it.b + '</span>' : '') + (it.w ? '<span class="v" style="--w:' + it.w + '"></span>' : '') + (it.r ? '</button>' : '</a>');
+    return open(it, cls, i) + '<span class="e" aria-hidden="true">' + it.i + '</span><span class="n">' + esc(it.n) + (it.b ? '<em class="bd">×' + it.b + '</em>' : '') + '</span><span class="l">' + esc(full ? (it.f || it.l) : it.l) + '</span>' + (it.w ? '<span class="v" style="--w:' + it.w + '"></span>' : '') + (it.r ? '</button>' : '</a>');
   }
   function grid(xs, full, k0) { var h = '<div class="mm-g' + (full ? ' mm-gf' : '') + '">'; for (var i = 0; i < xs.length; i++) h += tile(xs[i], (k0 || 0) + i, full); return h + '</div>'; }
   function bands(D, G, key, story) {
@@ -63,7 +62,7 @@
     if (cur === k) return;
     var keep = mm.getBoundingClientRect().top;
     var go = function () { swap(mm, k); };
-    if (!RM.matches && mm.startViewTransition) { mm.startViewTransition(go); }      // 元素级视图过渡（支持的浏览器）
+    if (!RM.matches && mm.startViewTransition) { var vt = mm.startViewTransition(go); ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { vt[k] && vt[k].catch(function () {}); }); }      // 元素级视图过渡（支持的浏览器）
     else {
       go();
       if (!RM.matches) { var p = mm.querySelector('.mm-p:not([hidden])'); p.classList.remove('mm-sw'); void p.offsetWidth; p.classList.add('mm-sw'); }
