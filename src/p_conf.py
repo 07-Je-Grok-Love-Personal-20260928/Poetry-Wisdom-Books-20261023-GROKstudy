@@ -18,11 +18,11 @@ def item(e):
         ld, q = HCQ_[num]
         return (f'<div class="conf hc"><div class="conf-h">📘 HC 主日{ld} · 第{num}问 <span class="tag">脚注 {fn}：{esc(ref)}</span></div>'
                 f'<p class="q">{sup(q["question"])}</p><p class="a">{mark(sup(q["answer"]), fn)}</p>'
-                f'<a class="src" href="https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism" target="_blank" rel="noopener">原文 · ccifellowship.org</a></div>')
+                f'<a class="src" href="https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism" target="_blank" rel="noopener" title="ccifellowship.org">原文 ↗</a></div>')
     if kind == 'BC':
         a = BCA_[num]; s_ = sent(a['text'], fn)
         return (f'<div class="conf bc"><div class="conf-h">📗 BC {esc(a["title"])} <span class="tag">脚注 {fn}：{esc(ref)}</span></div><p>{mark(sup(s_), fn)}</p>'
-                f'<a class="src" href="{a["url"]}" target="_blank" rel="noopener">原文 · ccifellowship.org</a></div>')
+                f'<a class="src" href="{a["url"]}" target="_blank" rel="noopener" title="ccifellowship.org">原文 ↗</a></div>')
     h, n = map(int, str(num).split('-')); hd = CD['heads'][h]; a = [x for x in hd['articles'] if x['number'] == n][0]
     t = a['text'].split('\n\n- ')[0]
     if fn: s_ = sent(t, fn)
@@ -30,7 +30,7 @@ def item(e):
         i = t.find(ref.strip('（）')); assert i >= 0, ref
         a0 = max(0, i - 90); s_ = ('……' if a0 else '') + t[a0:i + len(ref)] + '……'
     return (f'<div class="conf cd"><div class="conf-h">📕 CD {esc(hd["title"])} · {esc(a["title"])} <span class="tag">{("脚注 " + str(fn) + "：") if fn else "正文引用："}{esc(ref)}</span></div><p>{mark(sup(s_), fn)}</p>'
-            f'<a class="src" href="{a["url"]}" target="_blank" rel="noopener">原文 · ccifellowship.org</a></div>')
+            f'<a class="src" href="{a["url"]}" target="_blank" rel="noopener" title="ccifellowship.org">原文 ↗</a></div>')
 def build():
     tot = {k: len(v) for k, v in W.items()}
     hr = hero('📜', '信条对照：五卷书在三项联合信条中', '海德堡要理问答 · 比利时信条 · 多特信经（CCI 中文原文）',

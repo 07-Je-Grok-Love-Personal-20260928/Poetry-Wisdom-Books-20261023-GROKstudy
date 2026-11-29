@@ -29,6 +29,7 @@ for pid, _, _, _ in shell.PAGES:
     except ModuleNotFoundError as e:
         print('skip', pid, e); continue
     hr, main = mod.build()
+    import v5mods; main = v5mods.inject(pid, main)
     open(f'{OUT}/{pid}.html', 'w').write(shell.page(pid, hr, main, ACC[pid]))
     print('built', pid, len(main))
 if not only:

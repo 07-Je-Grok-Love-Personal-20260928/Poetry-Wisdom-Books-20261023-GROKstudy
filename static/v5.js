@@ -133,3 +133,48 @@
   window.addEventListener('hashchange', openNotes); openNotes();
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#srcnotes"]'); if (a) { var d = document.getElementById('srcnotes'); if (d) d.open = true; } });
 })();
+/* v5.0.0 · 故事播放器（SVG/CSS，无视频）+ 进入视口动画 */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function initSP(f) {
+    if (f.__sp) return; f.__sp = 1;
+    var pts = f.getAttribute('data-sp').split(';').map(function (p) { return p.split(',').map(Number); });
+    var n = pts.length, i = 0, timer = 0;
+    var nodes = f.querySelectorAll('.sp-node'), segs = f.querySelectorAll('.sp-seg'), chips = f.querySelectorAll('.sp-chip'), caps = f.querySelectorAll('.sp-caps li');
+    var dot = f.querySelector('.sp-dot'), bar = f.querySelector('.sp-prog i'), num = f.querySelector('.sp-n'), play = f.querySelector('.sp-play');
+    function go(k, fromUser) {
+      i = Math.max(0, Math.min(n - 1, k));
+      for (var a = 0; a < n; a++) { nodes[a].classList.toggle('on', a <= i); nodes[a].classList.toggle('act', a === i); caps[a].classList.toggle('act', a === i); if (a === i) chips[a].setAttribute('aria-current', 'step'); else chips[a].removeAttribute('aria-current'); }
+      for (var b = 0; b < segs.length; b++) segs[b].classList.toggle('on', b < i);
+      dot.style.transform = 'translate(' + pts[i][0] + 'px,' + pts[i][1] + 'px)';
+      bar.style.transform = 'scaleX(' + (n > 1 ? i / (n - 1) : 1) + ')';
+      num.textContent = (i + 1) + ' / ' + n;
+      if (fromUser && chips[i].scrollIntoView) { var c = chips[i].parentNode; c.scrollTo({ left: chips[i].offsetLeft - c.clientWidth / 2 + chips[i].offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+    }
+    function stop() { clearInterval(timer); timer = 0; play.textContent = '▶ 播放'; play.setAttribute('aria-pressed', 'false'); }
+    function start() { if (i >= n - 1) go(0); play.textContent = '⏸ 暂停'; play.setAttribute('aria-pressed', 'true'); timer = setInterval(function () { if (i >= n - 1) stop(); else go(i + 1, true); }, 3600); }
+    f.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-a],.sp-chip,.sp-node'); if (!t) return;
+      var a = t.getAttribute('data-a');
+      if (a === 'play') { timer ? stop() : start(); return; }
+      stop();
+      if (a === 'prev') go(i - 1, true); else if (a === 'next') go(i + 1, true); else go(+t.getAttribute('data-i'), true);
+    });
+    f.__stop = stop;
+    go(0);
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var t = e.target;
+      if (e.isIntersecting) { if (t.matches('.sp')) initSP(t); else { t.classList.add('v5in'); io.unobserve(t); } }
+      else if (t.__stop) t.__stop();
+    });
+  }, { rootMargin: '200px 0px' }) : null;
+  function boot() {
+    var els = document.querySelectorAll('.sp,.hp-card,.v5-hand');
+    for (var k = 0; k < els.length; k++) { if (io) io.observe(els[k]); else if (els[k].matches('.sp')) initSP(els[k]); else els[k].classList.add('v5in'); }
+  }
+  window.__spAll = function () { document.querySelectorAll('.sp').forEach(initSP); document.querySelectorAll('.hp-card,.v5-hand').forEach(function (e) { e.classList.add('v5in'); }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
