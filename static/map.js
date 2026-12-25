@@ -70,10 +70,41 @@ $$('.mapfig').forEach(function(f){
  // 图例联动（情景图 + 地形图）
  bindPts(f)});
 function bindPts(f){
- function on(i){$$('.m-pt,.sc-pt',f).forEach(function(p){p.classList.toggle('on',p.dataset.i===i)});$$('.map-legend li,.st-steps li',f).forEach(function(l){l.classList.toggle('on',l.dataset.i===i)})}
+ var tip=$('.map-tip',f);
+ if(!tip){tip=d.createElement('div');tip.className='map-tip';tip.setAttribute('aria-live','polite');var tb=$('.mbar',f);if(tb&&tb.parentNode)tb.parentNode.insertBefore(tip,tb.nextSibling)}
+ function on(i){
+  $$('.m-pt,.sc-pt',f).forEach(function(p){p.classList.toggle('on',p.dataset.i===i)});
+  $$('.map-legend li,.st-steps li',f).forEach(function(l){l.classList.toggle('on',l.dataset.i===i)});
+  var li=$('.map-legend li[data-i="'+i+'"]',f)||$('.st-steps li[data-i="'+i+'"]',f);
+  if(li&&tip){tip.innerHTML='<b>#'+i+'</b> '+li.innerText.replace(/^\s*\d+\s*/,'');tip.classList.add('show')}
+ }
  $$('.map-legend li',f).forEach(function(l){l.onclick=function(){on(l.dataset.i)}});
  $$('.m-pt,.sc-pt',f).forEach(function(p){p.onclick=function(){on(p.dataset.i)}});
  f._on=on}
+// v6.0.0：手机与窄屏一键放大地图（modal 全宽查看 SVG 标注）
+(function(){
+ var modal=null;
+ function openZoom(f){
+  mountScene(f);
+  var svg=$('.mview.on svg',f)||$('svg',f); if(!svg)return;
+  if(!modal){
+   modal=d.createElement('div');modal.className='map-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','放大查看地图');
+   modal.innerHTML='<div class="mm-in"><div class="mm-hd"><b>🗺️ 放大查看（可双指缩放或拖动）</b><button type="button" class="mm-cls" aria-label="关闭">✕ 关闭</button></div><div class="mm-bd"></div></div>';
+   d.body.appendChild(modal);
+   modal.addEventListener('click',function(e){if(e.target===modal||e.target.closest('.mm-cls'))modal.classList.remove('open')});
+   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))modal.classList.remove('open')});
+  }
+  var bd=$('.mm-bd',modal); bd.innerHTML='';
+  var cl=svg.cloneNode(true); cl.classList.add('zoomed'); bd.appendChild(cl);
+  modal.classList.add('open');
+ }
+ $$('.mapfig').forEach(function(f){
+  var mb=$('.mbar',f); if(!mb||$('.map-zoom-btn',mb))return;
+  var zb=d.createElement('button'); zb.type='button'; zb.className='map-zoom-btn'; zb.textContent='🔍 放大'; zb.title='放大查看高清标注地图';
+  zb.onclick=function(){openZoom(f)};
+  mb.appendChild(zb);
+ });
+})();
 $$('.mapfig').forEach(function(f){var on=function(i){f._on(i)};
  // 情景讲解播放器
  var steps=$$('.st-steps li',f),k=-1,tm=null,play=$('.st-play',f),cnt=$('.st-n',f);
