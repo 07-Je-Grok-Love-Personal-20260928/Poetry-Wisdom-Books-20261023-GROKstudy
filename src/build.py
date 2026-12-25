@@ -54,9 +54,52 @@ for pid, _, _, _ in shell.PAGES:
     open(f'{OUT}/{pid}.html', 'w').write(_html)
     print('built', pid, len(main))
 if not only:
-    open(OUT + '/assets/search.js', 'w').write('window.PW_IDX=' + json.dumps(shell.S_IDX, ensure_ascii=False) + ';')
+    open(OUT + '/assets/search.js', 'w').write('window.PW_IDX=' + json.dumps(shell.S_IDX, ensure_ascii=False, separators=(',', ':')) + ';')
     json.dump(sorted(set(lib.CUV_USED)), open(os.path.join(OUT, '..', 'data', 'cuv_used.json'), 'w'), ensure_ascii=False, indent=0)
 open(OUT + '/.nojekyll', 'w').write('')
 
 open(os.path.join(OUT,'404.html'),'w').write("""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · 诗歌智慧书</title><link rel="stylesheet" href="assets/app.css"></head><body><main style="max-width:640px;margin:15vh auto;padding:24px;text-align:center"><div style="font-size:64px">📖</div><h1>找不到此页</h1><p>“你的话是我脚前的灯，是我路上的光。”（诗119:105）</p><p><a href="index.html">← 回到首页</a></p></main></body></html>""")
 open(os.path.join(OUT,'netlify.toml'),'w').write("""[[headers]]\n  for = "/assets/*"\n  [headers.values]\n    Cache-Control = "public, max-age=3600"\n""")
+
+def _min_css(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{}:;,>~])\s*', r'\1', css)
+    css = css.replace(';}', '}')
+    return css.strip()
+
+def _min_js(js):
+    # Safe JS minifier: strip /* */ comments and full-line // comments + leading/trailing whitespace per line
+    out = []
+    i = 0; n = len(js)
+    while i < n:
+        c = js[i]
+        if c in ('"', "'", '`'):
+            q = c; j = i + 1
+            while j < n:
+                if js[j] == '\\': j += 2; continue
+                if js[j] == q: j += 1; break
+                j += 1
+            out.append(js[i:j]); i = j; continue
+        if c == '/' and i + 1 < n and js[i+1] == '*':
+            j = js.find('*/', i + 2)
+            i = (j + 2) if j >= 0 else n
+            continue
+        out.append(c); i += 1
+    lines = []
+    for ln in ''.join(out).splitlines():
+        st = ln.strip()
+        if not st or st.startswith('//'): continue
+        lines.append(st)
+    return '\n'.join(lines) + '\n'
+
+for _fn in ('app.css',):
+    _fp = os.path.join(OUT, 'assets', _fn)
+    if os.path.exists(_fp):
+        _raw = open(_fp).read()
+        open(_fp, 'w').write(_min_css(_raw))
+for _fn in ('app.js', 'v5.js', 'mm51.js', 'map.js'):
+    _fp = os.path.join(OUT, 'assets', _fn)
+    if os.path.exists(_fp):
+        _raw = open(_fp).read()
+        open(_fp, 'w').write(_min_js(_raw))

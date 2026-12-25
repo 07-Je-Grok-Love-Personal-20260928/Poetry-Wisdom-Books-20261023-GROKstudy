@@ -7,9 +7,9 @@ PAGES = [
  ('bible', '🌍', '整本圣经', '圣经神学 · 圣约神学'),
  ('job', '🌪️', '约伯记', '苦难中的信靠'),
  ('psalms', '🎼', '诗篇', '圣约子民的祷告与敬拜'),
- ('psalms-love', '💗', '爱上诗篇', '戈弗雷导读 · 49 章'),
+ ('psalms-love', '💗', '爱上诗篇', '戈弗雷导读 · 49 章（共 52 单元）'),
  ('psalms-devotional', '🏡', '家庭灵修', '诗篇 366 天'),
- ('psalms-love-read', '📗', '爱上诗篇·阅读版', '52 章卡片 · 核心与要点'),
+ ('psalms-love-read', '📗', '爱上诗篇·阅读版', '49 章（52 单元）卡片 · 核心与要点'),
  ('psalms-devotional-read', '📘', '家庭灵修·阅读版', '366 天卡片 · 一句核心'),
  ('proverbs', '🦉', '箴言', '敬畏耶和华的日常智慧'),
  ('eccl', '🌫️', '传道书', '日光之下的虚空与敬畏'),
@@ -59,7 +59,7 @@ PAGE_PARTS = {
   'psalms-love': [('导读与总览', '💎', ('core', 'viz', 'intro')), ('五卷书逐章', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('结论 · 对照 · 记忆', '🎆', ('final', 'notes', 'mem'))],
   'psalms-devotional': [('总览', '💎', ('core', 'viz')), ('五卷 · 310 天', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('附录 · 56 天', '✝️', ('a1', 'a2', 'a3')), ('对照与记忆', '🧠', ('notes', 'mem'))],
   'bible': [('核心与正典', '💎', ('core', 'canon')), ('圣经神学与圣约', '🤝', ('bt', 'cov')), ('历史与地理', '🧭', ('time', 'geo')),
-            ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry', 'hpoem', 'ane', 'anew')), ('贯穿五卷的主线', '🧵', ('thread', 'wf', 'christ', 'covp')), ('学习路径', '🧭', ('path',))],
+            ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry', 'hpoem', 'ane', 'anew')), ('贯穿五卷的主线', '🧵', ('thread', 'wf', 'christ', 'covp', 'mat')), ('学习路径', '🧭', ('path',))],
   'compare': [('总览与对照', '⚖️', ('over', 'side', 'same', 'diff')), ('历史：异端与会议', '🏛️', ('here', 'map')), ('为什么三份 · 记忆', '🧠', ('why', 'wis', 'mem'))],
 }
 for _p in ('job', 'psalms', 'proverbs', 'eccl', 'song'): PAGE_PARTS[_p] = BOOK_PARTS
@@ -73,6 +73,7 @@ def structure(pid, main):
             for x in pt_[2]: part_of[x] = k
     n1 = n2 = n3 = 0; ccount = {}
     sec_n = 0
+    secs_with_h3 = {m_.group(1) for m_ in re.finditer(r'<section id="([^"]+)"[^>]*>.*?</section>', main, re.S) if '<h3 id="' in m_.group(0)}
     def node(lv, id, num, title, icon=''):
         return dict(lv=lv, id=id, num=num, t=re.sub(r'<[^>]+>', '', title).strip(), ic=icon, ch=[])
     for m in tok.finditer(main):
@@ -98,6 +99,10 @@ def structure(pid, main):
             if not tree: out.append(m.group(0)); continue
             is_h3 = bool(m.group(5))
             title = m.group(6) if is_h3 else m.group(7)
+            if not is_h3 and cur_sec in secs_with_h3:
+                ccount[cur_sec] = ccount.get(cur_sec, 0) + 1; hid = f'{cur_sec}-c{ccount[cur_sec]}'
+                out.append(f'<div class="call-h" id="{hid}">{title}</div>')
+                continue
             if parts:
                 parent = tree[-1]['ch'][-1] if tree[-1]['ch'] else tree[-1]
                 n3 += 1; num = f'{n1}.{n2}.{n3}'; lv = 3
@@ -136,7 +141,20 @@ def page(pid, hero, main, accent='#f5b83d'):
     main = re.sub(r'<section id="([^"]+)" class="([^"]*)">', _cls, main)
     main = re.sub(r'<section id="([^"]+)" class="([^"]*)"><h2>', lambda m: f'<section id="{m.group(1)}" class="{m.group(2)}"><h2 id="{m.group(1)}-h">', main)
     main, toc, _tree = structure(pid, main)
-    S_IDX.extend({'p': pid + '.html', 'pt': me[2], 'id': id, 't': re.sub(r'<span class="hn">.*?</span>|<[^>]+>', '', t)} for lv, id, t in re.findall(r'<(h2|h3) id="([^"]+)">(.*?)</\1>', main))
+    _hre = re.compile(r'<(h2|h3) id="([^"]+)">(.*?)</\1>|<div class="call-h" id="([^"]+)">(.*?)</div>', re.S)
+    _ms = list(_hre.finditer(main))
+    for _i, _m in enumerate(_ms):
+        _hid = _m.group(2) or _m.group(4)
+        _rawt = _m.group(3) if _m.group(2) else _m.group(5)
+        _t = re.sub(r'<span class="hn">.*?</span>|<[^>]+>', '', _rawt).strip()
+        _end = _ms[_i + 1].start() if _i + 1 < len(_ms) else len(main)
+        _seg = main[_m.end():min(_end, _m.end() + 8000)]
+        _seg = re.sub(r'<svg\b.*?</svg>|<script\b.*?</script>|<style\b.*?</style>', ' ', _seg, flags=re.S)
+        _txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', _seg)).strip()
+        if len(_txt) > 120:
+            _kws = ' '.join(dict.fromkeys(re.sub(r'<[^>]+>', '', _x).strip() for _x in re.findall(r'<(?:th[^>]*|b)>(.*?)</(?:th|b)>', _seg, re.S) if len(re.sub(r'<[^>]+>', '', _x).strip()) <= 24))
+            _txt = (_txt[:120] + (' ' + _kws if _kws else ''))[:380]
+        S_IDX.append({'p': pid + '.html', 'pt': me[2], 'id': _hid, 't': _t, 'k': _txt})
     nav = ''.join(f'<a class="pg{" on" if p[0]==pid else ""}" href="{p[0]}.html"><i>{p[1]}</i><span>{p[2]}</span></a>' for p in PAGES if '-' not in p[0] or p[0] == pid)
     pnav = ''.join(f'<li><a class="{"on" if p[0]==pid else ""}" href="{p[0]}.html"><i>{p[1]}</i>{p[2]}<small>{p[3]}</small></a></li>' for p in PAGES)
     i = [p[0] for p in PAGES].index(pid)

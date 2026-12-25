@@ -2,7 +2,7 @@
 import json, re, html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import cuv
-VERSION = "v5.1.0"; DATE = "2026-11-29"; TAG = "poetry-wisdom-20261129-v5.1.0-GROKstudy"
+VERSION = "v6.0.0"; DATE = "2026-12-25"; TAG = "poetry-wisdom-20261225-v6.0.0-GROKstudy"
 CCI = '/workspace/cci/'
 HC = json.load(open(CCI + 'heidelberg.json')); BC = json.load(open(CCI + 'belgic.json')); CD = json.load(open(CCI + 'dort.json'))
 CR = json.load(open(CCI + 'creeds.json'))
@@ -81,9 +81,23 @@ def card(title, body, icon='', color='', cls=''):
     st = f' style="--c:{color}"' if color else ''
     return f'<div class="card {cls}"{st}><h4>{icon} {title}</h4><div>{body}</div></div>'
 def table(head, rows, cls=''):
-    h = ''.join(f'<th>{x}</th>' for x in head)
-    b = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
-    return f'<div class="tbl-wrap"><table class="tbl {cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+    head2 = [x if (x or i) else '项目' for i, x in enumerate(head)]
+    clean = [html.escape(re.sub(r'<[^>]+>', '', str(x)).strip(), quote=True) for x in head2]
+    h = ''.join(f'<th scope="col">{x}</th>' for x in head2)
+    is_mat = any(k in cls.split() for k in ('sum', 'matrix'))
+    b_rows = []
+    for r in rows:
+        cells = []
+        for i, c in enumerate(r):
+            lb = clean[i] if i < len(clean) else ''
+            if is_mat and i == 0:
+                cells.append(f'<th scope="row" data-th="{lb}">{c}</th>')
+            else:
+                cells.append(f'<td data-th="{lb}">{c}</td>')
+        b_rows.append('<tr>' + ''.join(cells) + '</tr>')
+    b = ''.join(b_rows)
+    wcls = 'tbl-wrap' + (' tbl-wrap-mat' if is_mat else '')
+    return f'<div class="{wcls}"><table class="tbl {cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 def flow(steps, cls=''):
     """steps: (icon,title,text,color)"""
     return f'<div class="flow {cls}">' + ''.join(f'<div class="step" style="--c:{c}"><div class="si">{i}</div><b>{t}</b><span>{x}</span></div>' for i, t, x, c in steps) + '</div>'
@@ -101,10 +115,13 @@ def cards_flip(items):
     return '<div class="flips">' + ''.join(f'<button class="flip" title="翻转卡片"><span class="ff">{a}</span><span class="fb">{b}</span></button>' for a, b in items) + '</div>'
 def quiz(qid, items):
     """items: (题, [选项], 正确索引, 解析)"""
-    s = f'<div class="quiz" id="quiz-{qid}">'
+    s = f'<div class="quiz" id="quiz-{qid}" data-qid="{qid}">'
     for k, (q, opts, ok, ex) in enumerate(items):
-        s += f'<div class="qz" data-ok="{ok}"><p class="qq">{k+1}. {q}</p><div class="qo">' + ''.join(f'<button data-i="{i}">{o}</button>' for i, o in enumerate(opts)) + f'</div><p class="qx">{ex}</p></div>'
-    return s + f'<div class="qscore">得分：<b>0</b> / {len(items)}</div></div>'
+        s += f'<div class="qz" data-k="{k}" data-ok="{ok}"><p class="qq">{k+1}. {q}</p><div class="qo">' + ''.join(f'<button type="button" data-i="{i}">{o}</button>' for i, o in enumerate(opts)) + f'</div><p class="qx">{ex}</p></div>'
+    return (s + f'<div class="qbar"><div class="qscore">得分：<b>0</b> / {len(items)}</div>'
+            f'<div class="qacts"><button type="button" class="qbtn" data-qa="retry" hidden>🔄 错题重做（<span class="qwn">0</span>）</button>'
+            f'<button type="button" class="qbtn" data-qa="all" hidden>📋 显示全部</button>'
+            f'<button type="button" class="qbtn" data-qa="reset">↺ 重置</button></div></div></div>')
 def stat(items):
     return '<div class="stats">' + ''.join(f'<div class="st" style="--c:{c}"><b data-count="{n}">{n}</b><span>{l}</span></div>' for n, l, c in items) + '</div>'
 def facts(rows):

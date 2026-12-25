@@ -14,7 +14,7 @@
       .then(function () { var q = mm.__q; mm.__q = null; if (mm.__d) q.forEach(function (f) { f(); }); });
   }
   function open(it, cls, i, extra) {          // 图块或词条的开始标签
-    var a = ' style="--c:' + it.c + ';--i:' + i + '" title="' + esc(it.t || it.f || it.l) + '"';
+    var a = ' data-num="' + esc(it.n) + '" style="--c:' + it.c + ';--i:' + i + '" title="' + esc(it.t || it.f || it.l) + '"';
     if (it.r) return '<button type="button" class="' + cls + ' sref" data-r="' + esc(it.r) + '" aria-haspopup="dialog" aria-expanded="false"' + a + '>';
     return '<a class="' + cls + '" href="' + esc(it.h) + '"' + (/^http/.test(it.h) ? ' target="_blank" rel="noopener"' : '') + a + '>';
   }
@@ -51,17 +51,56 @@
     var D = data(mm), k = +p.getAttribute('data-k');
     p.innerHTML = k === 0 ? grid(D.I) : k === 1 ? grid(D.I, true) : k === 2 ? bands(D, D.P, 'p') : k === 3 ? bands(D, D.S, 's', true) : spec(D);
     p.__ok = 1;
+    if (mm.__flt) applyFlt(mm, mm.__flt);
   }
-  function boot(mm) {
+  function applyFlt(mm, fk) {
+    mm.__flt = fk || null;
+    var D = data(mm), set = null;
+    if (fk && D.F) {
+      for (var i = 0; i < D.F.length; i++) if (D.F[i][0] === fk) { set = {}; D.F[i][3].forEach(function (n) { set[String(n)] = 1; }); break; }
+    }
+    mm.classList.toggle('mm-f-on', !!set);
+    mm.querySelectorAll('.mm-t,.mm-c').forEach(function (el) {
+      var hit = set && !!set[el.getAttribute('data-num')];
+      el.classList.toggle('mm-hi', hit);
+      el.classList.toggle('mm-out', !!set && !hit);
+    });
+    mm.querySelectorAll('.mm-fc').forEach(function (b) {
+      var on = (b.getAttribute('data-fk') || '') === (fk || '');
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function toggleFlts(mm, btn) {
+    load(mm, function () {
+      var D = data(mm); if (!D.F || !D.F.length) return;
+      var bar = mm.querySelector('.mm-flts');
+      if (!bar) {
+        bar = d.createElement('div'); bar.className = 'mm-flts';
+        var h = '<button type="button" class="mm-fc on" data-fk="" aria-pressed="true">全部 (' + D.I.length + ')</button>';
+        D.F.forEach(function (f) { h += '<button type="button" class="mm-fc" data-fk="' + esc(f[0]) + '" style="--c:' + esc(f[2]) + '" aria-pressed="false">' + esc(f[1]) + '</button>'; });
+        bar.innerHTML = h;
+        var mb = mm.querySelector('.mm-bar'); mb.parentNode.insertBefore(bar, mb.nextSibling);
+        btn.setAttribute('aria-pressed', 'true');
+        return;
+      }
+      var show = bar.hidden; bar.hidden = !show; btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      if (!show) applyFlt(mm, null);
+    });
+  }
+  var rIC = w.requestIdleCallback || function (cb) { return setTimeout(cb, 60); };
+  function boot(mm, sync) {
     if (mm.__boot) return; mm.__boot = 1;
-    stamp(mm.querySelector('.mm-p:not([hidden])'));
-    requestAnimationFrame(function () { mm.classList.add('mm-in'); });
+    var run = function () {
+      stamp(mm.querySelector('.mm-p:not([hidden])'));
+      requestAnimationFrame(function () { mm.classList.add('mm-in'); });
+    };
+    if (sync) run(); else rIC(run, { timeout: 140 });
   }
   var io = 'IntersectionObserver' in w ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); boot(x.target); } });
   }, { rootMargin: '700px 0px' }) : null;
   function watch(root) { (root || d).querySelectorAll('.imap').forEach(function (mm) { if (mm.closest('[hidden]')) return; io ? io.observe(mm) : boot(mm); }); }
-  w.__mmAll = function () { d.querySelectorAll('.imap').forEach(function (mm) { boot(mm); mm.querySelectorAll('.mm-p').forEach(stamp); }); };
+  w.__mmAll = function () { d.querySelectorAll('.imap').forEach(function (mm) { boot(mm, 1); mm.querySelectorAll('.mm-p').forEach(stamp); }); };
 
   function swap(mm, k) {
     var tabs = mm.querySelectorAll('.mm-m'), ps = mm.querySelectorAll('.mm-p');
@@ -104,7 +143,7 @@
     if (el.tagName === 'A') jump(el, e);
   }, true);
   d.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.mm-m,.mm-x,.mm-pk') : null;
+    var b = e.target.closest ? e.target.closest('.mm-m,.mm-x,.mm-pk,.mm-fc') : null;
     if (!b) return;
     if (b.classList.contains('mm-pk')) {
       var pk = b.closest('.mm-pick'), k = b.getAttribute('data-w');
@@ -128,6 +167,10 @@
       var r = t.getBoundingClientRect();
       if (r.top < 70 || r.bottom > innerHeight) t.scrollIntoView({ block: 'center', behavior: RM.matches ? 'auto' : 'smooth' });
       t.focus({ preventScroll: true });
+    } else if (a === 'flt') {
+      toggleFlts(mm, b);
+    } else if (b.classList.contains('mm-fc')) {
+      applyFlt(mm, b.getAttribute('data-fk') || null);
     }
   });
   // 方向键在模式钮之间移动（tablist）

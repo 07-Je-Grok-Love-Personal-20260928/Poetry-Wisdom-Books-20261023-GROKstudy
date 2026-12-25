@@ -58,7 +58,7 @@ def spectrum(groups, its, key, txt=None):
 
 MODES = ['一屏图块', '完整标题', '三部结构', '圣约脉络', '关键词谱']
 def _j(x): return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-def mmap(mid, its, legend, stats, data, modes=None, size=None, note=''):
+def mmap(mid, its, legend, stats, data, modes=None, size=None, note='', filters=None):
     """data: (parts, story, kw, kwkey, kwtxt, partkey)；五个模式的 HTML 由 mm51.js 从内嵌 JSON 现场生成（懒加载）。"""
     modes = modes or MODES
     parts, story, kw, kwkey, kwtxt, partkey = data
@@ -82,7 +82,9 @@ def mmap(mid, its, legend, stats, data, modes=None, size=None, note=''):
         if x.get('dim'): o['d'] = 1
         if kwtxt: o['x'] = kwtxt(x)
         I.append(o)
-    dj = _j({'I': I, 'P': [list(g[:4]) for g in parts], 'S': [list(g[:4]) for g in story], 'K': [list(g[:3]) for g in kw]})
+    payload = {'I': I, 'P': [list(g[:4]) for g in parts], 'S': [list(g[:4]) for g in story], 'K': [list(g[:3]) for g in kw]}
+    if filters: payload['F'] = filters
+    dj = _j(payload)
     import hashlib
     from lib import VERSION
     hx = hashlib.sha1(dj.encode()).hexdigest()[:12]
@@ -90,7 +92,9 @@ def mmap(mid, its, legend, stats, data, modes=None, size=None, note=''):
     with open(os.path.join(od, hx + '.json'), 'w') as fh: fh.write(dj)
     return (f'<div class="imap mz-{size}" id="mm-{mid}" data-mm="{mid}" data-src="assets/mm/{hx}.json" style="--n:{n}">'
             f'<div class="mm-top"><div class="mm-st">{stt}</div><div class="mm-tools"><button type="button" class="mm-x" data-a="quiz" aria-pressed="false" title="遮住标题，点一下图块再显示" aria-label="遮盖标题自测">🙈<span> 遮盖</span></button>'
-            f'<button type="button" class="mm-x" data-a="pick" title="随机抽一格来背" aria-label="随机抽一格">🎲<span> 抽一格</span></button></div><div class="mm-leg">{leg}</div></div>'
+            f'<button type="button" class="mm-x" data-a="pick" title="随机抽一格来背" aria-label="随机抽一格">🎲<span> 抽一格</span></button>'
+            + (f'<button type="button" class="mm-x" data-a="flt" aria-pressed="false" title="按题注、弥赛亚诗篇、新约引用高亮筛选" aria-label="筛选高亮">🏷️<span> 筛选</span></button>' if filters else '')
+            + f'</div><div class="mm-leg">{leg}</div></div>'
             f'<div class="mm-bar"><div class="mm-ms" role="tablist" aria-label="记忆地图模式">{tabs}</div></div>{pp}'
             f'</div>'
             + (NOTE('图标记忆地图 · ' + mid, note) if note else ''))
@@ -130,6 +134,16 @@ PSA_SUP = None
 def _core():
     from dev_core import CORE
     return CORE
+PSA_DAVID = [3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,41,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,68,69,70,86,101,103,108,109,110,122,124,131,133,138,139,140,141,142,143,144,145]
+PSA_FILTERS = [
+    ['mess', '👑 弥赛亚诗篇', '#b48cff', [2,8,16,22,24,31,40,41,45,48,69,72,87,102,109,110,118,132]],
+    ['nt', '📖 新约高频引用', '#3ddc97', [2,8,16,22,34,40,69,95,110,118]],
+    ['dav', '🎵 大卫标题 (73)', '#f5b83d', PSA_DAVID],
+    ['hist', '📍 大卫生平标题 (13)', '#ff6b6b', [3,7,18,34,51,52,54,56,57,59,60,63,142]],
+    ['ak', '🏛️ 亚萨·可拉 (23)', '#5ab0ff', [42,44,45,46,47,48,49,50,73,74,75,76,77,78,79,80,81,82,83,84,85,87,88]],
+    ['asc', '🚶 上行之诗 (15)', '#2fd3d3', list(range(120, 135))],
+    ['pen', '💔 七篇忏悔诗 (7)', '#ff7eb6', [6,32,38,51,102,130,143]],
+]
 def psalms(href=None):
     core = _core()
     its, pg = _book('诗', D.PSA, lambda n: core[n], [(p[0], p[1], p[2], p[3], f'{p[1]}–{p[2]} · {p[4]}') for p in D.PSA_PARTS], D.PSA_STORY, D.PSA_GEN, href=href)
@@ -137,12 +151,13 @@ def psalms(href=None):
     pane = five(its, pg, D.PSA_STORY, D.PSA_GEN)
     return mmap('psalms' + ('-dr' if href else ''), its, [(p[0] + '·' + p[4][0], p[3]) for p in D.PSA_PARTS], [('150', '篇'), ('2461', '节'), ('5', '卷'), ('11', '类体裁')], pane,
                 ['一屏图块', '完整标题', '五卷结构', '圣约脉络', '体裁谱'],
-                note=STD_NOTE + ' 诗篇：完整标题模式用本站为每篇写的一句话核心；体裁与脉络分类只取一个主类，许多诗篇兼有几类。图块下方的细条＝该篇节数（开方比例）。')
+                note=STD_NOTE + ' 诗篇：完整标题模式用本站为每篇写的一句话核心；体裁与脉络分类只取一个主类，许多诗篇兼有几类。点击右上角「🏷️ 筛选」可按题注分类、弥赛亚诗篇、新约高频引用叠加高亮。图块下方的细条＝该篇节数（开方比例）。',
+                filters=PSA_FILTERS)
 def proverbs(href=None):
     its, pg = _book('箴', D.PRO, D.PRO_FULL, D.PRO_PARTS, D.PRO_STORY, D.PRO_KW, href=href)
     pane = five(its, pg, D.PRO_STORY, D.PRO_KW)
-    return mmap('proverbs', its, [(p[0].split('（')[0], p[3]) for p in D.PRO_PARTS], [('31', '章'), ('915', '节'), ('6', '个集子'), ('7', '类主题')], pane,
-                ['一屏图块', '完整标题', '六个集子', '圣约脉络', '主题谱'], note=STD_NOTE + ' 箴言：22 章跨两个集子（22:17 起为「智慧人的言语」），本图按章首归入所罗门的箴言；主题只取每章最显著的一类。')
+    return mmap('proverbs', its, [(p[0].split('（')[0], p[3]) for p in D.PRO_PARTS], [('31', '章'), ('915', '节'), ('7', '段·序+六集'), ('7', '类主题')], pane,
+                ['一屏图块', '完整标题', '序言+六集', '圣约脉络', '主题谱'], note=STD_NOTE + ' 箴言：22 章跨两个集子（22:17 起为「智慧人的言语」），本图按章首归入所罗门的箴言；主题只取每章最显著的一类。')
 def eccl(href=None):
     its, pg = _book('传', D.ECC, D.ECC_FULL, D.ECC_PARTS, D.ECC_STORY, D.ECC_KW, href=href)
     pane = five(its, pg, D.ECC_STORY, D.ECC_KW)

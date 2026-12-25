@@ -79,11 +79,85 @@ if('IntersectionObserver' in window){
 var q=$('#q'),qr=$('#qres'),sl=false;
 function loadIdx(cb){if(window.PW_IDX)return cb();if(sl)return;sl=true;var s=d.createElement('script');s.src='assets/search.js';s.onload=function(){sl=false;cb();if(q.value)doQ()};d.head.appendChild(s)}
 if(q){q.addEventListener('focus',function(){loadIdx(function(){})});q.addEventListener('input',function(){loadIdx(doQ)})}
-function doQ(){var v=q.value.trim();qr.innerHTML='';if(!v)return;var n=0;PW_IDX.forEach(function(x){if(n<30&&(x.t.indexOf(v)>=0||x.pt.indexOf(v)>=0)){n++;var li=d.createElement('li');li.innerHTML='<a href="'+x.p+'#'+x.id+'"><small>'+x.pt+'</small>'+x.t.replace(/</g,'&lt;')+'</a>';qr.appendChild(li)}});if(!n)qr.innerHTML='<li style="font-size:13px;color:var(--mute);padding:4px 10px">无匹配标题</li>'}
+function escH(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function doQ(){var v=q.value.trim();qr.innerHTML='';if(!v)return;var vl=v.toLowerCase(),hits=[];
+ PW_IDX.forEach(function(x){
+  var t=x.t||'',pt=x.pt||'',k=x.k||'';
+  var it=t.toLowerCase().indexOf(vl),ip=pt.toLowerCase().indexOf(vl),ik=k.toLowerCase().indexOf(vl);
+  if(it>=0||ip>=0||ik>=0){
+   var sc=(it>=0?3:0)+(ip>=0?2:0)+(ik>=0?1:0);
+   var snip='';
+   if(ik>=0){var a=Math.max(0,ik-18),b=Math.min(k.length,ik+v.length+34);snip=(a>0?'…':'')+escH(k.slice(a,ik))+'<mark>'+escH(k.slice(ik,ik+v.length))+'</mark>'+escH(k.slice(ik+v.length,b))+(b<k.length?'…':'')}
+   hits.push({sc:sc,x:x,snip:snip});
+  }
+ });
+ hits.sort(function(a,b){return b.sc-a.sc});
+ hits.slice(0,30).forEach(function(o){var x=o.x,li=d.createElement('li');
+  li.innerHTML='<a href="'+x.p+'#'+x.id+'"><small>'+escH(x.pt)+'</small><b>'+escH(x.t)+'</b>'+(o.snip?'<span class="qsnip">'+o.snip+'</span>':'')+'</a>';
+  qr.appendChild(li)});
+ if(!hits.length)qr.innerHTML='<li style="font-size:13px;color:var(--mute);padding:4px 10px">无匹配结果（可尝试搜人名、经文或关键词）</li>'}
 // 翻转卡片
 d.addEventListener('click',function(e){var f=e.target.closest('.flip');if(f)f.classList.toggle('on')});
 // 测验
-$$('.quiz').forEach(function(z){var sc=0;$$('.qz',z).forEach(function(qq){var ok=+qq.dataset.ok;$$('.qo button',qq).forEach(function(b){b.onclick=function(){if(qq.classList.contains('done'))return;qq.classList.add('done');var i=+b.dataset.i;if(i===ok){b.classList.add('ok');sc++}else{b.classList.add('no');$$('.qo button',qq)[ok].classList.add('ok')}$('.qscore b',z).textContent=sc}})})});
+$$('.quiz').forEach(function(z){
+ var qid=z.dataset.qid||'q',QK='pw-qz-v6:'+qid,wrong={};
+ try{wrong=JSON.parse(store(QK)||'{}')}catch(_){wrong={}}
+ var qzs=$$('.qz',z),sc=0,retryBtn=$('[data-qa="retry"]',z),allBtn=$('[data-qa="all"]',z),rstBtn=$('[data-qa="reset"]',z);
+ function saveW(){store(QK,JSON.stringify(wrong));var wn=Object.keys(wrong).length;if(retryBtn){retryBtn.textContent='🔄 错题重做（'+wn+'）';retryBtn.disabled=!wn;retryBtn.hidden=!wn}}
+ function resetOne(qq){qq.classList.remove('done');$$('.qo button',qq).forEach(function(b){b.classList.remove('ok','no')})}
+ qzs.forEach(function(qq){
+  var ok=+qq.dataset.ok,k=qq.dataset.k;
+  $$('.qo button',qq).forEach(function(b){b.onclick=function(){
+   if(qq.classList.contains('done'))return;
+   qq.classList.add('done');var i=+b.dataset.i;
+   if(i===ok){b.classList.add('ok');sc++;delete wrong[k]}
+   else{b.classList.add('no');$$('.qo button',qq)[ok].classList.add('ok');wrong[k]=1}
+   $('.qscore b',z).textContent=sc;saveW();
+  }});
+ });
+ if(retryBtn)retryBtn.onclick=function(){
+  var wn=Object.keys(wrong).length;if(!wn)return;
+  sc=0;$('.qscore b',z).textContent=0;
+  qzs.forEach(function(qq){var isW=!!wrong[qq.dataset.k];qq.hidden=!isW;if(isW)resetOne(qq)});
+  if(allBtn)allBtn.hidden=false;
+ };
+ if(allBtn)allBtn.onclick=function(){qzs.forEach(function(qq){qq.hidden=false});allBtn.hidden=true};
+ if(rstBtn)rstBtn.onclick=function(){sc=0;wrong={};$('.qscore b',z).textContent=0;qzs.forEach(function(qq){qq.hidden=false;resetOne(qq)});if(allBtn)allBtn.hidden=true;saveW()};
+ saveW();
+});
+// v6.0.0：诗篇题注分类筛选
+$$('[data-supf]').forEach(function(b){b.onclick=function(){
+ var f=b.dataset.supf,wrap=b.closest('.v6-chips');
+ $$('[data-supf]',wrap).forEach(function(x){x.classList.toggle('on',x===b)});
+ $$('#sup-tbl tbody tr').forEach(function(tr){tr.hidden=(f!=='all'&&tr.dataset.cat!==f)});
+}});
+// v6.0.0：五卷每日读经计划（localStorage 进度）
+(function(){
+ var rp=$('#readplan');if(!rp)return;
+ var RK='pw-rp-v6',st={};try{st=JSON.parse(store(RK)||'{}')}catch(_){st={}}
+ function upd(){
+  var tot=0,done=0;
+  $$('.rp-pane',rp).forEach(function(pn){
+   var cbs=$$('input[data-rpk]',pn),d1=0;
+   cbs.forEach(function(c){c.checked=!!st[c.dataset.rpk];if(c.checked)d1++});
+   tot+=cbs.length;done+=d1;
+   var cnt=$('.rp-cnt',pn),bar=$('.rp-bar i',pn);
+   if(cnt)cnt.textContent=d1+' / '+cbs.length;
+   if(bar)bar.style.width=(cbs.length?(d1*100/cbs.length).toFixed(1):0)+'%';
+  });
+  var a=$('#rp-all'),ab=$('#rp-allb');
+  if(a)a.textContent=done+' / '+tot;
+  if(ab)ab.style.width=(tot?(done*100/tot).toFixed(1):0)+'%';
+ }
+ $$('.rp-tab',rp).forEach(function(b){b.onclick=function(){
+  var k=b.dataset.rp;
+  $$('.rp-tab',rp).forEach(function(x){x.classList.toggle('on',x===b)});
+  $$('.rp-pane',rp).forEach(function(pn){pn.hidden=pn.dataset.rp!==k});
+ }});
+ rp.addEventListener('change',function(e){var c=e.target;if(!c.dataset||!c.dataset.rpk)return;if(c.checked)st[c.dataset.rpk]=1;else delete st[c.dataset.rpk];store(RK,JSON.stringify(st));upd()});
+ $$('[data-rpclr]',rp).forEach(function(b){b.onclick=function(){var pre=b.dataset.rpclr+'-';Object.keys(st).forEach(function(k){if(k.indexOf(pre)===0)delete st[k]});store(RK,JSON.stringify(st));upd()}});
+ upd();
+})();
 // 地图图例联动
 $$('.mapfig').forEach(function(f){function on(i){$$('.m-pt',f).forEach(function(p){p.classList.toggle('on',p.dataset.i===i)});$$('.map-legend li',f).forEach(function(l){l.classList.toggle('on',l.dataset.i===i)})}
  $$('.map-legend li',f).forEach(function(l){l.onclick=function(){on(l.dataset.i)}});$$('.m-pt',f).forEach(function(p){p.onclick=function(){on(p.dataset.i);var l=$('.map-legend li[data-i="'+p.dataset.i+'"]',f);if(l)l.scrollIntoView({block:'nearest',behavior:'smooth'})}})});
