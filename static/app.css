@@ -990,7 +990,7 @@ a.src{display:inline-flex;align-items:center;min-height:26px;padding:2px 8px;mar
 .rp-cnt{font-weight:800;color:var(--c,var(--accent))}
 .rp-clr{min-height:26px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:.82em;cursor:pointer}
 .rp-clr:hover{color:var(--fg);border-color:var(--fg)}
-.rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:6px;margin-top:10px;max-height:320px;overflow-y:auto;padding-right:2px}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:6px;margin-top:10px}
 .rp-d{display:flex;align-items:flex-start;gap:6px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:.82em;line-height:1.35;background:rgba(255,255,255,.02)}
 .rp-d input{margin-top:2px;accent-color:var(--c,var(--accent));width:16px;height:16px;flex:0 0 auto}
 .rp-d span{display:flex;flex-direction:column;min-width:0}
@@ -1033,7 +1033,7 @@ a.src{display:inline-flex;align-items:center;min-height:26px;padding:2px 8px;mar
 .map-modal svg.zoomed{min-width:720px;width:100%;height:auto;display:block}
 
 /* 无障碍：点击目标 ≥24px + 页脚留白避开右下角 #fab */
-.sref{min-height:24px;padding:2px 4px;display:inline-flex;align-items:center}
+.sref:not(.mm-t):not(.mm-c){min-height:24px;padding:2px 4px;display:inline-flex;align-items:center}
 .pn a{min-height:40px;display:inline-flex;align-items:center}
 .qo button{min-height:36px}
 .flip{min-height:64px}
@@ -1043,13 +1043,13 @@ footer.foot{padding-bottom:4.6rem}
 
 /* ============ 手机端表格优化（≤640px）：普通表→堆叠卡片；五卷矩阵表→冻结首列＋滑动提示 ============ */
 @media (max-width:640px){
-  .v6-eh,.v6-er{grid-template-columns:1fr;gap:4px}
+  .v6-eh,.v6-er{grid-template-columns:1fr;gap:6px}
   .v6-eh span:nth-child(2){display:none}
-  .v6-em{transform:rotate(90deg);font-size:.9em;line-height:1}
+  .v6-em{font-size:.85em;line-height:1.2;padding:2px 0}
   /* 普通表格转为无截断、无挤字的全宽堆叠卡片 */
   .tbl-wrap:not(.tbl-wrap-mat){overflow:visible;border:0;background:transparent;padding:0}
   .tbl-wrap:not(.tbl-wrap-mat) > table.tbl:not(.sum):not(.matrix){display:block;width:100%;min-width:0;border:0}
-  .tbl-wrap:not(.tbl-wrap-mat) > table.tbl:not(.sum):not(.matrix) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .tbl-wrap:not(.tbl-wrap-mat) > table.tbl:not(.sum):not(.matrix) thead{display:none}
   .tbl-wrap:not(.tbl-wrap-mat) > table.tbl:not(.sum):not(.matrix) tbody{display:flex;flex-direction:column;gap:8px}
   .tbl-wrap:not(.tbl-wrap-mat) > table.tbl:not(.sum):not(.matrix) tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
   .tbl-wrap:not(.tbl-wrap-mat) > table.tbl:not(.sum):not(.matrix) tr[hidden]{display:none}

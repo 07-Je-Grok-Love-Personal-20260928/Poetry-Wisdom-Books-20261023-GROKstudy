@@ -148,10 +148,12 @@ def page(pid, hero, main, accent='#f5b83d'):
         _rawt = _m.group(3) if _m.group(2) else _m.group(5)
         _t = re.sub(r'<span class="hn">.*?</span>|<[^>]+>', '', _rawt).strip()
         _end = _ms[_i + 1].start() if _i + 1 < len(_ms) else len(main)
-        _seg = main[_m.end():min(_end, _m.end() + 2600)]
+        _seg = main[_m.end():min(_end, _m.end() + 8000)]
         _seg = re.sub(r'<svg\b.*?</svg>|<script\b.*?</script>|<style\b.*?</style>', ' ', _seg, flags=re.S)
         _txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', _seg)).strip()
-        if len(_txt) > 120: _txt = _txt[:120]
+        if len(_txt) > 120:
+            _kws = ' '.join(dict.fromkeys(re.sub(r'<[^>]+>', '', _x).strip() for _x in re.findall(r'<(?:th[^>]*|b)>(.*?)</(?:th|b)>', _seg, re.S) if len(re.sub(r'<[^>]+>', '', _x).strip()) <= 24))
+            _txt = (_txt[:120] + (' ' + _kws if _kws else ''))[:380]
         S_IDX.append({'p': pid + '.html', 'pt': me[2], 'id': _hid, 't': _t, 'k': _txt})
     nav = ''.join(f'<a class="pg{" on" if p[0]==pid else ""}" href="{p[0]}.html"><i>{p[1]}</i><span>{p[2]}</span></a>' for p in PAGES if '-' not in p[0] or p[0] == pid)
     pnav = ''.join(f'<li><a class="{"on" if p[0]==pid else ""}" href="{p[0]}.html"><i>{p[1]}</i>{p[2]}<small>{p[3]}</small></a></li>' for p in PAGES)

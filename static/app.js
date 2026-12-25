@@ -103,7 +103,7 @@ $$('.quiz').forEach(function(z){
  var qid=z.dataset.qid||'q',QK='pw-qz-v6:'+qid,wrong={};
  try{wrong=JSON.parse(store(QK)||'{}')}catch(_){wrong={}}
  var qzs=$$('.qz',z),sc=0,retryBtn=$('[data-qa="retry"]',z),allBtn=$('[data-qa="all"]',z),rstBtn=$('[data-qa="reset"]',z);
- function saveW(){store(QK,JSON.stringify(wrong));var wn=Object.keys(wrong).length;if(retryBtn){retryBtn.textContent='🔄 错题重做（'+wn+'）';retryBtn.disabled=!wn}}
+ function saveW(){store(QK,JSON.stringify(wrong));var wn=Object.keys(wrong).length;if(retryBtn){retryBtn.textContent='🔄 错题重做（'+wn+'）';retryBtn.disabled=!wn;retryBtn.hidden=!wn}}
  function resetOne(qq){qq.classList.remove('done');$$('.qo button',qq).forEach(function(b){b.classList.remove('ok','no')})}
  qzs.forEach(function(qq){
   var ok=+qq.dataset.ok,k=qq.dataset.k;

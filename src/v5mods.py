@@ -3,6 +3,7 @@
 import re, math
 from lib import C, table, esc, V, VI, HCQ, BCA, NOTE, vtext
 from shell import S, H3
+import v6mods
 
 # ---------------- 通用组件 ----------------
 def kw(items):
@@ -374,7 +375,8 @@ def inject(pid, main):
                       S('b-thread', '🧵', '金线：“敬畏耶和华”贯穿五卷', thread()) +
                       S('b-wf', '⚖️', '智慧与愚昧：两条路', wisdom_folly()) +
                       S('b-christ', '✝️', '基督是真智慧（西2:3；林前1:24, 30）', christ_wisdom()) +
-                      S('b-covp', '🤝', '五卷书在圣约神学中的位置', cov_place()))
+                      S('b-covp', '🤝', '五卷书在圣约神学中的位置', cov_place()) +
+                      v6mods.bible_theme_matrix())
     if pid == 'song':
         main = _after(main, 's-geo', S('s-img', '🌹', '雅歌的意象地图：地名 × 比喻', map_song_img()))
     if pid == 'memory':

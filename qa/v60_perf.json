@@ -1,0 +1,187 @@
+{
+ "index": {
+  "load_ms": 859,
+  "dom": 751,
+  "load_longtasks": 1,
+  "load_lt_ms": 462,
+  "scroll": {
+   "frames": 671,
+   "avg_ms": 16.9,
+   "p95_ms": 16.7,
+   "max_ms": 66.7,
+   "jank_pct": 1.0,
+   "fps": 59.0
+  },
+  "scroll_longtasks": 1,
+  "scroll_lt_ms": 59,
+  "expand_n": 1,
+  "expand": {
+   "frames": 18,
+   "avg_ms": 24.1,
+   "p95_ms": 66.6,
+   "max_ms": 66.6,
+   "jank_pct": 16.7,
+   "fps": 41.5
+  },
+  "expand_longtasks": 3,
+  "expand_lt_ms": 175,
+  "trace_ms": {
+   "Commit": 1088,
+   "FireAnimationFrame": 468,
+   "UpdateLayoutTree": 384,
+   "FunctionCall": 380,
+   "PrePaint": 218,
+   "RasterTask": 190,
+   "Layout": 96,
+   "EventDispatch": 61
+  }
+ },
+ "job": {
+  "load_ms": 675,
+  "dom": 3041,
+  "load_longtasks": 1,
+  "load_lt_ms": 65,
+  "scroll": {
+   "frames": 679,
+   "avg_ms": 16.7,
+   "p95_ms": 16.7,
+   "max_ms": 33.4,
+   "jank_pct": 0.4,
+   "fps": 59.7
+  },
+  "scroll_longtasks": 0,
+  "scroll_lt_ms": 0,
+  "expand_n": 7,
+  "expand": {
+   "frames": 59,
+   "avg_ms": 29.7,
+   "p95_ms": 66.6,
+   "max_ms": 233.4,
+   "jank_pct": 27.1,
+   "fps": 33.7
+  },
+  "expand_longtasks": 7,
+  "expand_lt_ms": 857,
+  "trace_ms": {
+   "RasterTask": 1203,
+   "Commit": 1042,
+   "Layout": 759,
+   "FunctionCall": 718,
+   "FireAnimationFrame": 693,
+   "UpdateLayoutTree": 557,
+   "PrePaint": 358,
+   "Paint": 197
+  }
+ },
+ "psalms": {
+  "load_ms": 433,
+  "dom": 4574,
+  "load_longtasks": 1,
+  "load_lt_ms": 88,
+  "scroll": {
+   "frames": 679,
+   "avg_ms": 16.7,
+   "p95_ms": 16.8,
+   "max_ms": 33.4,
+   "jank_pct": 0.1,
+   "fps": 59.9
+  },
+  "scroll_longtasks": 0,
+  "scroll_lt_ms": 0,
+  "expand_n": 12,
+  "expand": {
+   "frames": 93,
+   "avg_ms": 23.8,
+   "p95_ms": 50,
+   "max_ms": 200,
+   "jank_pct": 12.9,
+   "fps": 42.0
+  },
+  "expand_longtasks": 6,
+  "expand_lt_ms": 566,
+  "trace_ms": {
+   "RasterTask": 1146,
+   "Commit": 756,
+   "Layout": 639,
+   "FunctionCall": 575,
+   "UpdateLayoutTree": 553,
+   "FireAnimationFrame": 516,
+   "PrePaint": 391,
+   "Paint": 233
+  }
+ },
+ "memory": {
+  "load_ms": 353,
+  "dom": 2416,
+  "load_longtasks": 0,
+  "load_lt_ms": 0,
+  "scroll": {
+   "frames": 680,
+   "avg_ms": 16.7,
+   "p95_ms": 16.8,
+   "max_ms": 50,
+   "jank_pct": 0.1,
+   "fps": 59.8
+  },
+  "scroll_longtasks": 0,
+  "scroll_lt_ms": 0,
+  "expand_n": 1,
+  "expand": {
+   "frames": 22,
+   "avg_ms": 18.2,
+   "p95_ms": 16.8,
+   "max_ms": 33.4,
+   "jank_pct": 9.1,
+   "fps": 55.0
+  },
+  "expand_longtasks": 0,
+  "expand_lt_ms": 0,
+  "trace_ms": {
+   "Commit": 454,
+   "UpdateLayoutTree": 268,
+   "FireAnimationFrame": 220,
+   "FunctionCall": 217,
+   "RasterTask": 194,
+   "PrePaint": 165,
+   "Layout": 75,
+   "EventDispatch": 36
+  }
+ },
+ "confessions": {
+  "load_ms": 504,
+  "dom": 5597,
+  "load_longtasks": 1,
+  "load_lt_ms": 52,
+  "scroll": {
+   "frames": 681,
+   "avg_ms": 16.7,
+   "p95_ms": 16.7,
+   "max_ms": 16.8,
+   "jank_pct": 0.0,
+   "fps": 60.0
+  },
+  "scroll_longtasks": 0,
+  "scroll_lt_ms": 0,
+  "expand_n": 9,
+  "expand": {
+   "frames": 55,
+   "avg_ms": 34.5,
+   "p95_ms": 116.7,
+   "max_ms": 316.7,
+   "jank_pct": 21.8,
+   "fps": 28.9
+  },
+  "expand_longtasks": 9,
+  "expand_lt_ms": 938,
+  "trace_ms": {
+   "RasterTask": 1860,
+   "UpdateLayoutTree": 546,
+   "Layout": 529,
+   "FireAnimationFrame": 509,
+   "Commit": 508,
+   "FunctionCall": 508,
+   "PrePaint": 305,
+   "Paint": 98
+  }
+ }
+}

@@ -71,7 +71,7 @@ $$('.mapfig').forEach(function(f){
  bindPts(f)});
 function bindPts(f){
  var tip=$('.map-tip',f);
- if(!tip){tip=d.createElement('div');tip.className='map-tip';tip.setAttribute('aria-live','polite');var tb=$('.mbar',f);if(tb&&tb.parentNode)tb.parentNode.insertBefore(tip,tb.nextSibling)}
+ if(!tip){tip=d.createElement('div');tip.className='map-tip';tip.setAttribute('aria-live','polite');var tb=$('.mtabs',f);if(tb&&tb.parentNode)tb.parentNode.insertBefore(tip,tb.nextSibling)}
  function on(i){
   $$('.m-pt,.sc-pt',f).forEach(function(p){p.classList.toggle('on',p.dataset.i===i)});
   $$('.map-legend li,.st-steps li',f).forEach(function(l){l.classList.toggle('on',l.dataset.i===i)});
@@ -99,7 +99,7 @@ function bindPts(f){
   modal.classList.add('open');
  }
  $$('.mapfig').forEach(function(f){
-  var mb=$('.mbar',f); if(!mb||$('.map-zoom-btn',mb))return;
+  var mb=$('.mtabs',f); if(!mb||$('.map-zoom-btn',mb))return;
   var zb=d.createElement('button'); zb.type='button'; zb.className='map-zoom-btn'; zb.textContent='🔍 放大'; zb.title='放大查看高清标注地图';
   zb.onclick=function(){openZoom(f)};
   mb.appendChild(zb);
