@@ -141,8 +141,8 @@ def psalms(href=None):
 def proverbs(href=None):
     its, pg = _book('箴', D.PRO, D.PRO_FULL, D.PRO_PARTS, D.PRO_STORY, D.PRO_KW, href=href)
     pane = five(its, pg, D.PRO_STORY, D.PRO_KW)
-    return mmap('proverbs', its, [(p[0].split('（')[0], p[3]) for p in D.PRO_PARTS], [('31', '章'), ('915', '节'), ('6', '个集子'), ('7', '类主题')], pane,
-                ['一屏图块', '完整标题', '六个集子', '圣约脉络', '主题谱'], note=STD_NOTE + ' 箴言：22 章跨两个集子（22:17 起为「智慧人的言语」），本图按章首归入所罗门的箴言；主题只取每章最显著的一类。')
+    return mmap('proverbs', its, [(p[0].split('（')[0], p[3]) for p in D.PRO_PARTS], [('31', '章'), ('915', '节'), ('7', '段·序+六集'), ('7', '类主题')], pane,
+                ['一屏图块', '完整标题', '序言+六集', '圣约脉络', '主题谱'], note=STD_NOTE + ' 箴言：22 章跨两个集子（22:17 起为「智慧人的言语」），本图按章首归入所罗门的箴言；主题只取每章最显著的一类。')
 def eccl(href=None):
     its, pg = _book('传', D.ECC, D.ECC_FULL, D.ECC_PARTS, D.ECC_STORY, D.ECC_KW, href=href)
     pane = five(its, pg, D.ECC_STORY, D.ECC_KW)

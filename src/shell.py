@@ -7,9 +7,9 @@ PAGES = [
  ('bible', '🌍', '整本圣经', '圣经神学 · 圣约神学'),
  ('job', '🌪️', '约伯记', '苦难中的信靠'),
  ('psalms', '🎼', '诗篇', '圣约子民的祷告与敬拜'),
- ('psalms-love', '💗', '爱上诗篇', '戈弗雷导读 · 49 章'),
+ ('psalms-love', '💗', '爱上诗篇', '戈弗雷导读 · 49 章（共 52 单元）'),
  ('psalms-devotional', '🏡', '家庭灵修', '诗篇 366 天'),
- ('psalms-love-read', '📗', '爱上诗篇·阅读版', '52 章卡片 · 核心与要点'),
+ ('psalms-love-read', '📗', '爱上诗篇·阅读版', '49 章（52 单元）卡片 · 核心与要点'),
  ('psalms-devotional-read', '📘', '家庭灵修·阅读版', '366 天卡片 · 一句核心'),
  ('proverbs', '🦉', '箴言', '敬畏耶和华的日常智慧'),
  ('eccl', '🌫️', '传道书', '日光之下的虚空与敬畏'),
@@ -73,6 +73,7 @@ def structure(pid, main):
             for x in pt_[2]: part_of[x] = k
     n1 = n2 = n3 = 0; ccount = {}
     sec_n = 0
+    secs_with_h3 = {m_.group(1) for m_ in re.finditer(r'<section id="([^"]+)"[^>]*>.*?</section>', main, re.S) if '<h3 id="' in m_.group(0)}
     def node(lv, id, num, title, icon=''):
         return dict(lv=lv, id=id, num=num, t=re.sub(r'<[^>]+>', '', title).strip(), ic=icon, ch=[])
     for m in tok.finditer(main):
@@ -98,6 +99,10 @@ def structure(pid, main):
             if not tree: out.append(m.group(0)); continue
             is_h3 = bool(m.group(5))
             title = m.group(6) if is_h3 else m.group(7)
+            if not is_h3 and cur_sec in secs_with_h3:
+                ccount[cur_sec] = ccount.get(cur_sec, 0) + 1; hid = f'{cur_sec}-c{ccount[cur_sec]}'
+                out.append(f'<div class="call-h" id="{hid}">{title}</div>')
+                continue
             if parts:
                 parent = tree[-1]['ch'][-1] if tree[-1]['ch'] else tree[-1]
                 n3 += 1; num = f'{n1}.{n2}.{n3}'; lv = 3
