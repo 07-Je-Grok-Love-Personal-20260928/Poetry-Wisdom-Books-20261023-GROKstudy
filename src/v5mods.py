@@ -354,10 +354,15 @@ def inject(pid, main):
         main = _after(main, 'j-struct', S('j-arc', '🎬', '故事播放器：约伯记的弧线', sp_job()))
         main = _after(main, 'j-theo', S('j-prov', '🛡️', '苦难与护理：HC 26–28 · BC 13（逐字）', job_prov()))
     if pid == 'psalms':
-        main = _after(main, 'p-kingdom', S('p-dmap', '🗺️', '大卫生平地图：诗篇标题的现场', map_dlife()) +
-                      S('p-dstory', '🎬', '故事播放器：大卫的一生与诗篇', sp_david()))
-        main = _after(main, 'p-zion', S('p-temple', '🛕', '圣殿与敬拜：诗篇的敬拜地理', sp_temple()))
-        main = _after(main, 'p-struct', S('p-jour', '🎬', '故事播放器：诗篇五卷的旅程', sp_psalter()))
+        main = _after(main, 'p-kingdom',
+            S('p-dmap', '🗺️', '大卫生平地图与诗篇标题现场',
+              '<p class="v5-tip">承接上节 <a href="#p-kingdom">王国与流亡地图</a>：下方把 13 篇大卫生平标题落到地图上，并紧接 <a href="#p-dstory">大卫生平故事播放器</a> 与 <a href="#p-sup">诗篇题注词汇表</a>。</p>'
+              + map_dlife()
+              + H3('p-dstory', '🎬 故事播放器：大卫的一生与诗篇', sp_david())))
+        main = _after(main, 'p-zion', S('p-temple', '🛕', '圣殿与敬拜：诗篇的敬拜地理',
+              '<p class="v5-tip">搭配上节 <a href="#p-zion">锡安与上行之诗地图</a>，沿着朝圣者的脚步走进圣殿院宇。</p>' + sp_temple()))
+        main = _after(main, 'p-struct', S('p-jour', '🎬', '故事播放器：诗篇五卷的旅程',
+              '<p class="v5-tip">配合上节 <a href="#p-struct">五卷结构图</a>，五步走完从哀歌到哈利路亚的旅程。</p>' + sp_psalter()))
     if pid == 'proverbs':
         main = _after(main, 'r-geo', S('r-solmap', '⛵', '所罗门的世界：贸易路线地图', map_solomon()))
     if pid == 'eccl':

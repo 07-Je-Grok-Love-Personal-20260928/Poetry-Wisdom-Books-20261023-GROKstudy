@@ -2,6 +2,7 @@
 from lib import *
 from wm import W
 from shell import S, H3, hero
+import v6mods
 from maps import mapfig
 import v2content as v2
 def M(k, n, lon, lat, t, c='gold', **kw): d = dict(k=k, n=n, ll=(lon, lat), t=t, c=c); d.update(kw); return d
@@ -38,6 +39,7 @@ def build():
                ('🌫️ 传道书', '#2fd3d3', ['进入虚空的世界（罗8:20）', '“一个牧者”（12:11）', '复活使劳苦不徒然']),
                ('🌹 雅歌', '#ff7eb6', ['新郎（约3:29）', '爱教会、为她舍己（弗5:25）', '羔羊婚筵（启19:7）'])])) +
         C('christ', '主耶稣自己的读法', '复活的主“从摩西和众先知起，凡经上所指着自己的话，都给他们讲解明白了”（路24:27），接着又提到“诗篇”（24:44）。所以，以基督为中心读诗歌智慧书不是后人强加的，而是主自己教导教会的读法。HC 18 说中保就是基督，“神使他成为我们的智慧、公义、圣洁、救赎”。' + HCQ(18))))
+    m.append(v6mods.bible_theme_matrix())
     m.append(S('b-cov', '🤝', '圣约神学：诗歌智慧书的圣约框架',
         '<p>改革宗神学用“圣约”来贯穿整本圣经。诗歌智慧书虽然不是“历史书”，却处处预设圣约：耶和华（立约之神的名字）、慈爱（hesed，圣约之爱）、律法、圣殿、大卫之约。</p>' +
         table(['约', '内容', '诗歌智慧书中的体现'], [

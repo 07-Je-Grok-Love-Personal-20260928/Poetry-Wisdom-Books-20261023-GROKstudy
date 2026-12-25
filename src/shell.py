@@ -59,7 +59,7 @@ PAGE_PARTS = {
   'psalms-love': [('导读与总览', '💎', ('core', 'viz', 'intro')), ('五卷书逐章', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('结论 · 对照 · 记忆', '🎆', ('final', 'notes', 'mem'))],
   'psalms-devotional': [('总览', '💎', ('core', 'viz')), ('五卷 · 310 天', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('附录 · 56 天', '✝️', ('a1', 'a2', 'a3')), ('对照与记忆', '🧠', ('notes', 'mem'))],
   'bible': [('核心与正典', '💎', ('core', 'canon')), ('圣经神学与圣约', '🤝', ('bt', 'cov')), ('历史与地理', '🧭', ('time', 'geo')),
-            ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry', 'hpoem', 'ane', 'anew')), ('贯穿五卷的主线', '🧵', ('thread', 'wf', 'christ', 'covp')), ('学习路径', '🧭', ('path',))],
+            ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry', 'hpoem', 'ane', 'anew')), ('贯穿五卷的主线', '🧵', ('thread', 'wf', 'christ', 'covp', 'mat')), ('学习路径', '🧭', ('path',))],
   'compare': [('总览与对照', '⚖️', ('over', 'side', 'same', 'diff')), ('历史：异端与会议', '🏛️', ('here', 'map')), ('为什么三份 · 记忆', '🧠', ('why', 'wis', 'mem'))],
 }
 for _p in ('job', 'psalms', 'proverbs', 'eccl', 'song'): PAGE_PARTS[_p] = BOOK_PARTS

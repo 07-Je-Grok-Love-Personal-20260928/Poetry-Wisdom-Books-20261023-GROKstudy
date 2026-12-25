@@ -3,6 +3,7 @@ import html
 import json, os, re
 from lib import *
 from shell import S, H3, hero
+import v6mods
 W = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'wref.json')))
 BK = [('job', 'j', '🌪️ 约伯记', '#ff9f43'), ('psa', 'p', '🎼 诗篇', '#3ddc97'), ('pro', 'r', '🦉 箴言', '#f5b83d'), ('ecc', 'e', '🌫️ 传道书', '#2fd3d3'), ('song', 's', '🌹 雅歌', '#ff7eb6')]
 def sent(t, n):
@@ -44,6 +45,7 @@ def build():
                  ['多特信经（CD）', '1618–1619', '多特大会（驳斥抗辩派五点）', '五项教义（第三、四项合并）', f'<a href="{CD["url"]}" target="_blank" rel="noopener">链接</a>']]) +
              C('ctx', 'CCI 对多特信经的介绍（原文）', esc(CD['intro'].split('\n\n')[0])) +
              stat([(tot['job'], '约伯记', '#ff9f43'), (tot['psa'], '诗篇', '#3ddc97'), (tot['pro'], '箴言', '#f5b83d'), (tot['ecc'], '传道书', '#2fd3d3'), (tot['song'], '雅歌', '#ff7eb6')]) +
+             v6mods.conf_cite_chart(tot) +
              '<p class="note">统计方法：逐条扫描 CCI 网站 HC 129 问、BC 37 条、CD 全部条文的经文脚注（以及正文中的括号经文），匹配“伯／诗／箴／传／歌”书卷缩写。黄色高亮的上标即为引用该书卷的脚注位置。</p>')
     m.append(S('f-intro', '📘', '三项联合信条简介', intro + BCA(4, ('旧约圣经包括', '撒迦利亚书和玛拉基书。'))))
     for key, p, name, col in BK:
