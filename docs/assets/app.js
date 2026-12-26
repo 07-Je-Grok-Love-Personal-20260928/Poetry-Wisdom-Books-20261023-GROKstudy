@@ -26,7 +26,18 @@ b.onclick=function(e){e.preventDefault();var sub=[li].concat($$('li',li).filter(
 var auto=[];(function(){var f=$('#toc .toc-list>li');if(f&&$('ol',f)&&!(f.dataset.k in ost)){setOpen(f,true,false);auto.push(f)}})();
 function upd(){$$('#toc .txa').forEach(function(b){var li=b.closest('li');var all=[li].concat($$('li',li).filter(function(x){return $('ol',x)})).every(function(x){return x.classList.contains('open')});b.classList.toggle('on',all)})}upd();
 $$('#toc .toc-list .tx').forEach(function(b){b.onclick=function(e){e.preventDefault();var li=b.closest('li');setOpen(li,!li.classList.contains('open'),true);upd()}});
-$$('#toc .toc-lv button').forEach(function(b){b.onclick=function(){var lv=+b.dataset.lv;$$('#toc .toc-list li').forEach(function(li){if(!$('ol',li))return;var l=+li.className.match(/tl(\d)/)[1];setOpen(li,l<lv,true)});$$('#toc .toc-lv button').forEach(function(x){x.classList.toggle('on',x===b)});upd()}});
+$$('#toc .toclv button,#toc .toc-lv button').forEach(function(b){b.onclick=function(){var lv=+b.dataset.lv;$$('#toc .toc-list li').forEach(function(li){if(!$('ol',li))return;var l=+li.className.match(/tl(\d)/)[1];setOpen(li,l<lv,true)});$$('#toc .toclv button,#toc .toc-lv button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});upd()}});
+(function(){
+function closeAll(){$$('.ng.open').forEach(function(g){g.classList.remove('open');var b=$('.ngb',g);if(b)b.setAttribute('aria-expanded','false')})}
+$$('.ng > button.ngb').forEach(function(b){b.onclick=function(e){
+e.stopPropagation();var g=b.closest('.ng'),was=g.classList.contains('open');closeAll();
+if(!was){g.classList.add('open');b.setAttribute('aria-expanded','true');
+var dd=$('.ndd',g);if(dd){var r=b.getBoundingClientRect(),mw=Math.min(330,innerWidth*0.94);var x=Math.max(8,Math.min(r.left,innerWidth-mw-8));dd.style.setProperty('--ddx',Math.round(x)+'px')}}
+}});
+d.addEventListener('click',function(e){if(!e.target.closest('.ng'))closeAll()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+addEventListener('resize',closeAll,{passive:true});
+})();
 d.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='t'||e.key==='T')$('#tocbtn').click();if(e.key==='l'||e.key==='L')h.classList.toggle('leg-on');if(e.key==='Escape'){h.classList.remove('toc-open');h.classList.remove('leg-on')}});
 $('#legbtn').onclick=function(e){e.stopPropagation();h.classList.toggle('leg-on')};$('#legx').onclick=function(){h.classList.remove('leg-on')};
 d.addEventListener('click',function(e){if(h.classList.contains('leg-on')&&!e.target.closest('#legpop,#legbtn'))h.classList.remove('leg-on')});

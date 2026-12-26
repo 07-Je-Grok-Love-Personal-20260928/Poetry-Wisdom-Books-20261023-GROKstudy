@@ -96,7 +96,7 @@ def build():
                                              ['HC 54；BC 27', '教会', '新妇：“真信徒的圣会”'], ['BC 37', '末日审判', '新妇等候新郎：“阿们！主耶稣啊，我愿你来！”（启22:17, 20）']]) +
         BCA(4, ('约伯记、诗篇、箴言、传道书、雅歌', '约伯记、诗篇、箴言、传道书、雅歌')) +
         C('note', 'CCI 中的雅歌', 'CCI 讲章《【主日45-II】神确实回应祷告》（Clarence Stam）的阅读经文包括雅歌1:1–8：<a href="https://ccifellowship.org/sermons/heidelberg-catechism/lord-day-45-2" target="_blank" rel="noopener">ccifellowship.org/sermons/heidelberg-catechism/lord-day-45-2</a>；创世记第 3 章讲章讨论雅歌7:10（见上文摘录）。')))
-    m.append(S('s-wm', '🏛️', '威斯敏斯特标准中的雅歌（逐字引文）',
+    m.append(S('s-wm', '🏛️', '威斯敏斯特标准中的雅歌',
         '<p>三项联合信条没有引用雅歌，但西敏三份文件有 6 条经文脚注引用雅歌（WCF 10.1；17.3；18.4；WLC 81；175）。下面几段是逐字原文，引用雅歌的脚注已突出显示。</p>' +
         H3('s-wm1', '“愿你吸引我，我们就快跑跟随你”：有效的呼召（WCF 10.1 → 歌1:4）', W('WCF', 10, '一', book='雅歌', hi=('心甘情愿',))) +
         H3('s-wm2', '“我的良人却已转身走了”：确据的动摇（WCF 18.4 → 歌5:2–3, 6）', W('WCF', 18, '四', book='雅歌')) +
