@@ -1,0 +1,81 @@
+{
+ "stats": {
+  "states": 243,
+  "issues": 4,
+  "maps": 27,
+  "modes": 324,
+  "quiz": 27,
+  "picks": 54,
+  "jserr": 0
+ },
+ "fit": {
+  "390/index/bible": {
+   "grid": 299,
+   "block": 428,
+   "map": 388,
+   "avail": 786,
+   "n": 26
+  },
+  "390/topics/topics": {
+   "grid": 143,
+   "block": 272,
+   "map": 232,
+   "avail": 786,
+   "n": 12
+  },
+  "390/guide/nav": {
+   "grid": 159,
+   "block": 288,
+   "map": 248,
+   "avail": 786,
+   "n": 17
+  },
+  "1440/index/bible": {
+   "grid": 147,
+   "block": 304,
+   "map": 246,
+   "avail": 842,
+   "n": 26
+  },
+  "1440/topics/topics": {
+   "grid": 100,
+   "block": 256,
+   "map": 198,
+   "avail": 842,
+   "n": 12
+  },
+  "1440/guide/nav": {
+   "grid": 119,
+   "block": 275,
+   "map": 217,
+   "avail": 842,
+   "n": 17
+  }
+ },
+ "issues": {
+  "360/index/bible": {
+   "c0m1": {
+    "trunc": [
+     "trunc 约伯的哀叹与三轮对话（含 103/100"
+    ]
+   },
+   "c1m1": {
+    "trunc": [
+     "trunc 约伯的哀叹与三轮对话（含 103/100"
+    ]
+   }
+  },
+  "1024/index/bible": {
+   "c0m1": {
+    "trunc": [
+     "trunc 约伯的哀叹与三轮对话（含 160/158"
+    ]
+   },
+   "c1m1": {
+    "trunc": [
+     "trunc 约伯的哀叹与三轮对话（含 160/158"
+    ]
+   }
+  }
+ }
+}
