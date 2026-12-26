@@ -64,7 +64,7 @@ def tag_text(t):
         b = m.group('b'); ab, kind = NAME[b]
         pre = t[m.start() - 1] if m.start() else ''
         if kind == 'S' and pre and pre in BADPRE.get(b, ''): continue
-        if kind != 'F' and m.group('sp'): continue          # “诗 23” only for full names
+        if not m.group('mch') and kind != 'F' and m.group('sp'): continue  # chapter-only space only for full names
         if m.group('mch'):                                   # chapter:verse
             ch = int(m.group('mch')); sec = _norm(m.group('mv'))
             if m.group('mc2'): sec = sec.split(',')[0].split('-')[0] + '-'     # crosses chapters: first chapter onwards

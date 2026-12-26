@@ -194,7 +194,7 @@ def nav():
     pg = [(k, k, '', c) for k, _, c in D.NAV_PARTS]
     sg = [(g[0], g[1], '', g[3]) for g in D.NAV_STORY]
     pane = five(its, pg, sg, [(k, k, c) for k, _, c in D.NAV_PARTS], kwtxt=lambda x: x['full'].split(' · ', 1)[1])
-    return mmap('nav', its, [(k, c) for k, _, c in D.NAV_PARTS], [('16', '页'), ('5', '卷'), ('4', '本诗篇读本'), ('3', '篇信经')], pane,
+    return mmap('nav', its, [(k, c) for k, _, c in D.NAV_PARTS], [('17', '页'), ('5', '卷'), ('4', '本诗篇读本'), ('3', '篇信经')], pane,
                 ['一屏图块', '完整标题', '五组页面', '学习路径', '内容谱'], size='m', note=STD_NOTE + ' 全站导航图：编号＝建议的学习顺序。')
 
 # ---------- 三大信经（逐句） ----------
@@ -433,16 +433,44 @@ def _parts(pid):
     if not pp or 'mm' in pp[0][2]: return
     a = list(pp[0]); a[2] = tuple(a[2]) + ('mm',); pp = [tuple(a)] + list(pp[1:])
     shell.PAGE_PARTS[pid] = pp
+
+def topics_map():
+    its = [
+        dict(num='1.1', lab='日内瓦诗篇', ic='⛪', part='wors', col='#3ddc97', st='grace', kw='wors', href='#t-w1', full='1562 年《日内瓦诗篇集》与欧陆改革宗教会秩序'),
+        dict(num='1.2', lab='敬拜三节奏', ic='🎶', part='wors', col='#3ddc97', st='grace', kw='wors', href='#t-w2', full='罪（诗51/130）—救赎（诗22/110）—感恩（诗116/150）'),
+        dict(num='1.3', lab='信条与祷告', ic='📜', part='wors', col='#3ddc97', st='grace', kw='conf', href='#t-w3', full='HC 116 祷告感恩 · WCF 21.5 以感恩的心吟唱诗篇'),
+        dict(num='2.1', lab='忠心不偶像', ic='⚖️', part='voc', col='#f5b83d', st='walk', kw='voc', href='#t-v1', full='箴言的殷勤忠心 × 传道书拆毁成功偶像'),
+        dict(num='2.2', lab='家庭与教养', ic='👨‍👩‍👧', part='voc', col='#f5b83d', st='walk', kw='voc', href='#t-v2', full='箴1:8；22:6；歌8:6–7 · HC 104 / HC 108–109'),
+        dict(num='2.3', lab='工作与理财', ic='💼', part='voc', col='#f5b83d', st='walk', kw='voc', href='#t-v2', full='箴3:9；22:29；传5:10 · HC 110–111（第八诫）'),
+        dict(num='2.4', lab='言语与公义', ic='💬', part='voc', col='#f5b83d', st='walk', kw='conf', href='#t-v2', full='箴12:18；15:1；18:21 · HC 112（第九诫）'),
+        dict(num='3.1', lab='哀歌四步', ic='🕊️', part='lam', col='#b48cff', st='hope', kw='lam', href='#t-l1', full='呼求神 → 诚实倾诉 → 抓住应许 → 归回赞美（诗13；88）'),
+        dict(num='3.2', lab='牧养对照', ic='🤝', part='lam', col='#b48cff', st='hope', kw='lam', href='#t-l2', full='拒绝机械报应论，先同哭倾听，指向天父护理'),
+        dict(num='3.3', lab='唯一安慰', ic='🛡️', part='lam', col='#b48cff', st='hope', kw='conf', href='#t-l3', full='HC 1 唯一安慰 · HC 27–28 护理 · BC 13 护理与受限的恶'),
+        dict(num='4.1', lab='专题翻卡', ic='🃏', part='mem', col='#5ab0ff', st='hope', kw='mem', href='#t-mem', full='6 张核心专题记忆翻卡'),
+        dict(num='4.2', lab='10题自测', ic='📝', part='mem', col='#5ab0ff', st='hope', kw='mem', href='#t-mem', full='10 题专题自测＋错题重做'),
+    ]
+    pg = [('wors', '专题一：公共敬拜', '唱诗篇与三节奏', '#3ddc97'), ('voc', '专题二：日常呼召', '家庭·工作·理财·言语', '#f5b83d'),
+          ('lam', '专题三：哀歌与牧养', '苦难神学与唯一安慰', '#b48cff'), ('mem', '速记与自测', '翻卡·10题自测', '#5ab0ff')]
+    st = [('grace', '敬拜与恩典', '在圣约会众中唱诗篇', '#3ddc97'), ('walk', '感恩与圣召', '十诫与日常忠心', '#f5b83d'), ('hope', '苦难与盼望', '哀歌中的天父护理', '#b48cff')]
+    kw = [('wors', '公共敬拜', '#3ddc97'), ('voc', '日常呼召', '#f5b83d'), ('lam', '哀歌牧养', '#b48cff'), ('conf', '信条依据', '#5ab0ff'), ('mem', '速记自测', '#ff7eb6')]
+    pane = five(its, pg, st, kw)
+    return mmap('topics', its, [('敬拜', '#3ddc97'), ('呼召', '#f5b83d'), ('哀歌', '#b48cff'), ('自测', '#5ab0ff')],
+                [('3', '大专题'), ('12', '个要点'), ('7', '条信条'), ('10', '道自测')], pane,
+                ['一屏图块', '完整标题', '三大专题', '救赎脉络', '主题谱'], size='s',
+                note=STD_NOTE + ' 专题深读地图：点任意图块直达对应小节。')
+
 def inject(pid, main):
     global CREED_LINES
     B = dict(job=('j', job, '约伯记 42 章'), psalms=('p', psalms, '诗篇 150 篇'), proverbs=('r', proverbs, '箴言 31 章'), eccl=('e', eccl, '传道书 12 章'), song=('s', song, '雅歌 8 章'))
     if pid in B:
         p, fn, t = B[pid]; _parts(pid)
         main = _after(main, f'{p}-core', sec(f'{p}-mm', f'图标记忆地图 · {t}', fn()))
-    elif pid == 'bible':
-        _parts(pid); main = _after(main, 'b-core', sec('b-mm', '图标记忆地图 · 五卷 26 段', bible()))
     elif pid == 'index':
-        main = _after(main, 'i-five', sec('i-mm', '图标记忆地图 · 全站 16 页', nav()))
+        _parts(pid); main = _after(main, 'b-core', sec('b-mm', '图标记忆地图 · 五卷 26 段', bible()))
+    elif pid == 'guide':
+        main = _after(main, 'i-five', sec('i-mm', '图标记忆地图 · 全站 17 页', nav()))
+    elif pid == 'topics':
+        _parts(pid); main = _after(main, 't-wors', sec('t-mm', '图标记忆地图 · 三大专题', topics_map()))
     elif pid == 'creeds':
         CREED_LINES = _creed_lines(main); main = _add_creed_ids(main)
         main = _after(main, 'c-how', sec('c-mm', '图标记忆地图 · 三大信经 38 格', creeds_map('', 'creeds', CREED_LINES)))
@@ -465,10 +493,10 @@ def inject(pid, main):
         maps = [('bible', '五卷总图', bible()), ('job', '约伯记', job()), ('psalms', '诗篇', psalms()), ('proverbs', '箴言', proverbs()), ('eccl', '传道书', eccl()),
                 ('song', '雅歌', song()), ('love', '爱上诗篇', love(set())), ('weeks', '家庭灵修', weeks('psalms-devotional-read.html')),
                 ('creeds', '三大信经', creeds_map('creeds.html', 'creeds-m', _cl())), ('hc', '海德堡', hc_map(False, c)), ('bc', '比利时', bc_map(False, c)), ('cd', '多特', cd_map(False, c)),
-                ('nav', '全站导航', nav())]
+                ('topics', '专题深读', topics_map()), ('nav', '全站导航', nav())]
         # 速记中心里的地图 id 与各页不同，避免重复 id
         maps = [(k, n, h.replace('id="mm-', 'id="mmm-').replace('aria-controls="mm-', 'aria-controls="mmm-').replace('aria-labelledby="mm-', 'aria-labelledby="mmm-')) for k, n, h in maps]
-        main = _after(main, 'm-table', sec('m-mm', '图标记忆地图 · 全部 13 张', picker(maps, pid)))
+        main = _after(main, 'm-table', sec('m-mm', '图标记忆地图 · 全部 14 张', picker(maps, pid)))
     return main
 def _cl():
     global CREED_LINES

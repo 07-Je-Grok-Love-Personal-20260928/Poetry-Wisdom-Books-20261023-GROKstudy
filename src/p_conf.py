@@ -35,7 +35,7 @@ def item(e):
 def build():
     tot = {k: len(v) for k, v in W.items()}
     hr = hero('📜', '信条对照：五卷书在三项联合信条中', '海德堡要理问答 · 比利时信条 · 多特信经（CCI 中文原文）',
-        '三项联合信条怎样用五卷诗歌智慧书作证据：每一处经文脚注，连同它所支持的信条原文，按书卷排开。' + NOTE('本页做法', '本页由程序检索 CCI 网站三项联合信条的全部经文脚注，列出每一处引用诗歌智慧书的地方，并附上对应的信条原文（逐字）。'),
+        '三项联合信条怎样用五卷诗歌智慧书作证据：每一处经文脚注，连同它所支持的信条原文，按书卷排开。' + NOTE('本页做法', '本页由程序检索 CCI 网站三项联合信条的全部经文脚注，列出每一处引用诗歌智慧书的地方，并附上对应的信条原文。'),
         [(f'约伯记 {tot["job"]} 处', '#ff9f43'), (f'诗篇 {tot["psa"]} 处', '#3ddc97'), (f'箴言 {tot["pro"]} 处', '#f5b83d'), (f'传道书 {tot["ecc"]} 处', '#2fd3d3'), (f'雅歌 {tot["song"]} 处', '#ff7eb6')])
     m = []
     intro = ('<p class="lead">三项联合信条（Three Forms of Unity）是欧陆改革宗教会的信仰告白：<b>比利时信条</b>（1561，德·布雷斯）、<b>海德堡要理问答</b>（1563，乌尔西努与奥利维亚努）、<b>多特信经</b>（1618–1619，多特大会）。</p>' +
@@ -46,7 +46,7 @@ def build():
              C('ctx', 'CCI 对多特信经的介绍（原文）', esc(CD['intro'].split('\n\n')[0])) +
              stat([(tot['job'], '约伯记', '#ff9f43'), (tot['psa'], '诗篇', '#3ddc97'), (tot['pro'], '箴言', '#f5b83d'), (tot['ecc'], '传道书', '#2fd3d3'), (tot['song'], '雅歌', '#ff7eb6')]) +
              v6mods.conf_cite_chart(tot) +
-             '<p class="note">统计方法：逐条扫描 CCI 网站 HC 129 问、BC 37 条、CD 全部条文的经文脚注（以及正文中的括号经文），匹配“伯／诗／箴／传／歌”书卷缩写。黄色高亮的上标即为引用该书卷的脚注位置。</p>')
+             NOTE('补充说明', '统计方法：逐条扫描 CCI 网站 HC 129 问、BC 37 条、CD 全部条文的经文脚注（以及正文中的括号经文），匹配“伯／诗／箴／传／歌”书卷缩写。黄色高亮的上标即为引用该书卷的脚注位置。'))
     m.append(S('f-intro', '📘', '三项联合信条简介', intro + BCA(4, ('旧约圣经包括', '撒迦利亚书和玛拉基书。'))))
     for key, p, name, col in BK:
         es = W[key]
@@ -80,8 +80,8 @@ def build():
         rows = ''.join(f'<li><span class="chip">{tag(e[0], e[1], e[2])} · 脚注 {e[3]}</span> <q class="cq">{snip(e[0], e[1], e[2], e[3])}</q> <span class="muted">→ {html.escape(e[4])}</span></li>' for e in ix[b])
         body += f'<details class="acc"{" open" if len(ix[b]) < 10 else ""}><summary>{b}（{len(ix[b])} 条脚注）</summary><ul class="tight">{rows}</ul></details>'
     body += H3('f-west-t', '主题对照（条目位置）', table(['主题', '三项联合信条', '威斯敏斯特标准（条目位置）'], [
-            ['圣经正典', 'BC 4–7', 'WCF 1.2–1.3'], ['以经解经', 'BC 7', '<a href="bible.html#b-wm1">WCF 1.9</a>'], ['神的护理', 'HC 27–28；BC 13', '<a href="job.html#j-wm1">WCF 5.1</a>；<a href="proverbs.html#r-wm2">WSC 11</a>'],
-            ['神的预旨', 'CD 第一项教义', '<a href="proverbs.html#r-wm1">WCF 3.1</a>'], ['行为之约与恩典之约', '（HC 6–11 隐含）；BC 14', '<a href="bible.html#b-wm2">WCF 7.2–7.3</a>（明确称“行为之约”）'],
+            ['圣经正典', 'BC 4–7', 'WCF 1.2–1.3'], ['以经解经', 'BC 7', '<a href="index.html#b-wm1">WCF 1.9</a>'], ['神的护理', 'HC 27–28；BC 13', '<a href="job.html#j-wm1">WCF 5.1</a>；<a href="proverbs.html#r-wm2">WSC 11</a>'],
+            ['神的预旨', 'CD 第一项教义', '<a href="proverbs.html#r-wm1">WCF 3.1</a>'], ['行为之约与恩典之约', '（HC 6–11 隐含）；BC 14', '<a href="index.html#b-wm2">WCF 7.2–7.3</a>（明确称“行为之约”）'],
             ['敬拜中唱诗篇', '多特教会法规第 69 条', '<a href="psalms.html#p-wm1">WCF 21.5</a>（“以感恩的心吟唱诗篇”）'], ['祷告', 'HC 116–129', '<a href="psalms.html#p-wm2">WSC 98</a>；<a href="psalms.html#p-wm3">WLC 186</a>'],
             ['人生的目的', 'HC 1', '<a href="eccl.html#e-wm1">WSC 1；WLC 1</a>'], ['基督三职', 'HC 31', 'WSC 23–26；WLC 42–45'], ['十诫', 'HC 92–115', 'WSC 41–81；WLC 91–148']]))
     body += NOTE('来源与引用规则', f'威斯敏斯特标准的中文引文一律逐字采用 <a href="{wm.RTF_URL}" target="_blank" rel="noopener">{wm.RTF_NAME}</a>（© 2024 RTF-USA，允许免费传播），每段引文都注明 PDF 页码。少数无法与 PDF 逐字核对的段落（WSC 4、WLC 109）本站没有引用。英文原文可参阅 <a href="https://www.opc.org/confessions.html" target="_blank" rel="noopener">opc.org</a>。')

@@ -3,8 +3,8 @@ import os, sys, json, shutil, importlib, re
 sys.path.insert(0, os.path.dirname(__file__))
 import lib, shell
 OUT = os.path.join(os.path.dirname(__file__), '..', 'docs')
-ACC = dict(index='#f5b83d', bible='#5ab0ff', job='#ff9f43', psalms='#3ddc97', **{'psalms-love': '#ff7eb6', 'psalms-devotional': '#3ddc97', 'psalms-love-read': '#ff7eb6', 'psalms-devotional-read': '#3ddc97'}, proverbs='#f5b83d', eccl='#2fd3d3', song='#ff7eb6', confessions='#5ab0ff', creeds='#b48cff', compare='#ff6b6b', memory='#ff7eb6', sources='#a9b4c6')
-MOD = dict(index='p_index', bible='p_bible', job='p_job', psalms='p_psalms', **{'psalms-love': 'p_psalms_love', 'psalms-devotional': 'p_psalms_dev', 'psalms-love-read': 'p_psalms_love_read', 'psalms-devotional-read': 'p_psalms_dev_read'}, proverbs='p_proverbs', eccl='p_eccl', song='p_song', confessions='p_conf', creeds='p_creeds', compare='p_compare', memory='p_memory', sources='p_sources')
+ACC = dict(index='#5ab0ff', job='#ff9f43', psalms='#3ddc97', **{'psalms-love': '#ff7eb6', 'psalms-devotional': '#3ddc97', 'psalms-love-read': '#ff7eb6', 'psalms-devotional-read': '#3ddc97'}, proverbs='#f5b83d', eccl='#2fd3d3', song='#ff7eb6', topics='#3ddc97', confessions='#5ab0ff', creeds='#b48cff', compare='#ff6b6b', memory='#ff7eb6', guide='#f5b83d', sources='#a9b4c6')
+MOD = dict(index='p_bible', job='p_job', psalms='p_psalms', **{'psalms-love': 'p_psalms_love', 'psalms-devotional': 'p_psalms_dev', 'psalms-love-read': 'p_psalms_love_read', 'psalms-devotional-read': 'p_psalms_dev_read'}, proverbs='p_proverbs', eccl='p_eccl', song='p_song', topics='p_topics', confessions='p_conf', creeds='p_creeds', compare='p_compare', memory='p_memory', guide='p_guide', sources='p_sources')
 only = sys.argv[1:]
 os.makedirs(OUT + '/assets', exist_ok=True)
 shutil.copytree(os.path.join(os.path.dirname(__file__), '..', 'static'), OUT + '/assets', dirs_exist_ok=True)
@@ -103,3 +103,5 @@ for _fn in ('app.js', 'v5.js', 'mm51.js', 'map.js'):
     if os.path.exists(_fp):
         _raw = open(_fp).read()
         open(_fp, 'w').write(_min_js(_raw))
+
+open(os.path.join(OUT,'bible.html'),'w').write('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>圣经 · 诗歌智慧书</title><script>location.replace("index.html"+location.hash);</script></head><body><p>正在跳转到 <a href="index.html">圣经 · 诗歌智慧书</a>…</p></body></html>')

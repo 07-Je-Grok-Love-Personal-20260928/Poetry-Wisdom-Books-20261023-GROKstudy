@@ -1080,3 +1080,67 @@ footer.foot{padding-bottom:4.6rem}
   .mapfig .st-steps{display:flex!important;flex-direction:column!important;overflow-x:visible!important;gap:6px!important;scroll-snap-type:none!important}
   .mapfig .st-steps li{flex:none!important;width:100%!important;min-width:0!important;max-width:none!important}
 }
+
+/* ============ v7.0.0 参考站 ①–⑥ 分组下拉导航 · 目录层级条 · 排版留白 · 明暗双主题高对比 ============ */
+/* 顶栏分组下拉导航（参考 whole-bible-study-continental-GROKstudy） */
+header.top .nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:0 4px}
+header.top .nav::-webkit-scrollbar{display:none}
+.ng{position:relative;flex:none}
+.ngb{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-height:32px;padding:5px 11px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--fg);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.ngb .gn{color:var(--gold,#f5b83d);font-weight:900}
+.ngb .gi{font-size:13px}
+.ngb i{font-style:normal;font-size:10px;opacity:.72;transition:transform .18s}
+.ng.open .ngb i{transform:rotate(180deg)}
+.ngb:hover,.ng.open .ngb{background:rgba(255,255,255,.08)}
+.ng.on .ngb{background:linear-gradient(135deg,rgba(245,184,61,.24),rgba(90,176,255,.18));border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--fg)}
+.ndd{display:none;position:fixed;top:calc(var(--top,54px) + 4px);left:var(--ddx,12px);z-index:120;min-width:255px;max-width:min(330px,94vw);max-height:min(72vh,calc(100dvh - 74px));overflow-y:auto;padding:8px;border-radius:16px;background:rgba(13,18,40,.94);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 48px rgba(0,0,0,.48)}
+.ng.open .ndd{display:grid;gap:3px;animation:v7dd .16s ease both}
+@keyframes v7dd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ndh{display:block;font-size:11.5px;letter-spacing:.04em;color:var(--mute);padding:4px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:3px}
+.ndd a{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;padding:7px 10px;border-radius:11px;color:var(--fg);font-size:13.5px;font-weight:700;text-decoration:none;min-height:36px}
+.ndd a small{grid-column:2;font-weight:500;font-size:11.5px;color:var(--mute);line-height:1.35}
+.ndd a:hover{background:rgba(255,255,255,.08)}
+.ndd a.on{background:color-mix(in srgb,var(--accent) 20%,transparent);outline:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.pno{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1;color:#14120a;background:var(--gold,#f5b83d);border-radius:6px;padding:3px 6px;min-width:26px;flex:none}
+@media (max-width:760px){header.top .nav{display:none}}
+
+/* 侧栏目录层级条（1级 / 2级 / 3级 / 全部）与分组全站页面 */
+.toclv{display:flex;align-items:center;gap:4px;margin:0 0 8px;padding:3px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.toclv span{font-size:11.5px;color:var(--mute);padding:0 4px 0 6px;white-space:nowrap}
+.toclv button{flex:1 1 0;min-width:0;min-height:26px;font:inherit;font-size:12px;padding:3px 4px;border-radius:8px;border:0;background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.toclv button:hover{background:rgba(245,184,61,.16)}
+.toclv button[aria-pressed="true"],.toclv button.on{background:var(--gold,#f5b83d);color:#14120a;font-weight:800}
+.toc-pages li.pg-hd{font-size:11.5px;font-weight:800;color:var(--accent);padding:9px 8px 3px;letter-spacing:.03em;list-style:none}
+.toc-pages li a{display:flex;align-items:flex-start;gap:7px}
+.toc-pages li a span{display:flex;flex-direction:column;min-width:0}
+
+/* 排版呼吸感与卡片节奏微调 */
+.sec{margin-bottom:22px}
+.sec > p{line-height:1.82;margin:10px 0}
+.call{margin:14px 0;padding:13px 16px;border-radius:13px}
+.two{gap:14px;margin:14px 0}
+
+/* ============ 明暗双主题（尤其是亮色日间主题）全站文字与 SVG 高对比度加固 ============ */
+[data-theme="day"] .ngb{color:#182032}
+[data-theme="day"] .ngb .gn{color:#9a5b00}
+[data-theme="day"] .ngb:hover,[data-theme="day"] .ng.open .ngb{background:rgba(15,23,42,.07)}
+[data-theme="day"] .ng.on .ngb{background:linear-gradient(135deg,rgba(217,119,6,.16),rgba(37,99,235,.13));border-color:rgba(217,119,6,.45);color:#0f172a}
+[data-theme="day"] .ndd{background:rgba(255,255,255,.96);border-color:rgba(15,23,42,.13);box-shadow:0 16px 42px rgba(15,23,42,.16)}
+[data-theme="day"] .ndd a{color:#0f172a}
+[data-theme="day"] .ndd a small{color:#475569}
+[data-theme="day"] .ndd a:hover{background:rgba(15,23,42,.05)}
+[data-theme="day"] .toclv{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.12)}
+[data-theme="day"] .toclv button{color:#1e293b}
+[data-theme="day"] .toclv button[aria-pressed="true"],[data-theme="day"] .toclv button.on{background:#b45309;color:#ffffff}
+[data-theme="day"] .pno{background:#b45309;color:#ffffff}
+[data-theme="day"] .v6-fstep,[data-theme="day"] .v6-echo,[data-theme="day"] .v6-br,[data-theme="day"] .v6-cchart,[data-theme="day"] .rp-wrap{background:#ffffff;border-color:rgba(15,23,42,.13);color:#0f172a}
+[data-theme="day"] .v6-el,[data-theme="day"] .v6-er2,[data-theme="day"] .rp-d{background:#f5f7fb;border-color:rgba(15,23,42,.1);color:#0f172a}
+[data-theme="day"] .v6-el small,[data-theme="day"] .v6-er2 small,[data-theme="day"] .v6-bl small,[data-theme="day"] .rp-d small,[data-theme="day"] .rp-head small{color:#475569}
+[data-theme="day"] .v6-ft,[data-theme="day"] .v6-bt span,[data-theme="day"] .v6-cv,[data-theme="day"] .rp-d em{filter:brightness(.68) saturate(1.25)}
+[data-theme="day"] .v6-chip,[data-theme="day"] .mm-fc,[data-theme="day"] .qa-b,[data-theme="day"] .rp-tab,[data-theme="day"] .map-zoom-btn{background:#ffffff;color:#0f172a;border-color:rgba(15,23,42,.18)}
+[data-theme="day"] .map-tip{background:#eef4ff;border-color:#2563eb;color:#0f172a}
+[data-theme="day"] .map-tip b{color:#1d4ed8}
+[data-theme="day"] .map-modal .mm-in{background:#ffffff;color:#0f172a}
+[data-theme="day"] .map-modal .mm-cls{color:#0f172a;border-color:rgba(15,23,42,.2)}
+[data-theme="day"] .anim svg text,[data-theme="day"] .dg svg text,[data-theme="day"] .story-dg svg text{fill:#0f172a}
+[data-theme="day"] #qres .qsnip mark{background:rgba(217,119,6,.25);color:#0f172a}

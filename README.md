@@ -1,36 +1,39 @@
-# 诗歌智慧书深度学习 · Poetry & Wisdom Books — 2026-12-25 · v6.0.0 · GROKstudy
+# 诗歌智慧书深度学习 · Poetry & Wisdom Books — 2026-12-26 · v7.0.0 · GROKstudy
 
 **主题**：约伯记 · 诗篇 · 箴言 · 传道书 · 雅歌 —— 从整本圣经（圣经神学、圣约神学、救赎历史、基督中心）出发，按欧陆改革宗正统立场（三项联合信条 + 三大信经）深度学习。
-**日期**：2026-12-25（UTC+8；首版 2026-10-23） · **版本**：v6.0.0 · **标签**：Poetry-Wisdom-Books-20261225-v6.0.0-GROKstudy
+**日期**：2026-12-26（UTC+8；首版 2026-10-23） · **版本**：v7.0.0 · **标签**：Poetry-Wisdom-Books-20261226-v7.0.0-GROKstudy
 
 ## 🔗 在线链接
 | 平台 | 链接 | 版本 |
 |---|---|---|
-| **Surge（v6.0.0 新域名）** | https://poetry-wisdom-20261225-v6-0-grokstudy.surge.sh/ | v6.0.0 |
-| **Netlify（v6.0.0 新站点）** | https://poetry-wisdom-20261225-v6-0-grokstudy.netlify.app/ | v6.0.0 |
-| **GitHub Pages** | https://07-je-grok-love-personal-20260928.github.io/Poetry-Wisdom-Books-20261023-GROKstudy/ | v6.0.0 |
+| **Surge（v7.0.0 新域名）** | https://poetry-wisdom-20261226-v7-0-grokstudy.surge.sh/ | v7.0.0 |
+| **Netlify（v7.0.0 新站点）** | https://poetry-wisdom-20261226-v7-0-grokstudy.netlify.app/ | v7.0.0 |
+| **GitHub Pages** | https://07-je-grok-love-personal-20260928.github.io/Poetry-Wisdom-Books-20261023-GROKstudy/ | v7.0.0 |
 | **仓库** | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy | |
-| Surge（v5.1.0 域名，已更新） | https://poetry-wisdom-20261129-v5-1-grokstudy.surge.sh/ | v6.0.0 |
-| Netlify（v5.1.0 站点，已更新） | https://poetry-wisdom-20261129-v5-1-grokstudy.netlify.app/ | v6.0.0 |
-| Surge（v5.0.0 域名，已更新） | https://poetry-wisdom-20261129-v5-0-grokstudy.surge.sh/ | v6.0.0 |
-| Netlify（v5.0.0 站点，已更新） | https://poetry-wisdom-20261129-v5-0-grokstudy.netlify.app/ | v6.0.0 |
-| Surge（v4.3.0 域名，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.surge.sh/ | v6.0.0 |
-| Netlify（v4.3.0 站点，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.netlify.app/ | v6.0.0 |
-| Surge（v4.2.0 域名，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.surge.sh/ | v6.0.0 |
-| Netlify（v4.2.0 站点，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.netlify.app/ | v6.0.0 |
-| Surge（v4.1.0 域名，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.surge.sh/ | v6.0.0 |
-| Netlify（v4.1.0 站点，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.netlify.app/ | v6.0.0 |
-| Surge（v4.0.0 域名，已更新） | https://poetry-wisdom-20261119-v4-0-grokstudy.surge.sh/ | v6.0.0 |
-| Netlify（v4.0.0 站点，已更新） | https://poetry-wisdom-20261119-v4-grokstudy.netlify.app/ | v6.0.0 |
-| Surge（v3.0.0 域名，已更新） | https://poetry-wisdom-20261114-v3-0-grokstudy.surge.sh/ | v6.0.0 |
-| Surge（v2.1.0 域名，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.surge.sh/ | v6.0.0 |
-| Surge（v2.0.0 域名，已更新） | https://poetry-wisdom-20261114-v2-0-grokstudy.surge.sh/ | v6.0.0 |
-| Surge（原域名，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.surge.sh/ | v6.0.0 |
-| Netlify（v3.0.0 站点，已更新） | https://poetry-wisdom-20261114-v3-grokstudy.netlify.app/ | v6.0.0 |
-| Netlify（v2.1.0 站点，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.netlify.app/ | v6.0.0 |
-| Netlify（v2.0.0 站点，已更新） | https://poetry-wisdom-20261114-v2-grokstudy.netlify.app/ | v6.0.0 |
-| Netlify（原站点，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.netlify.app/ | v6.0.0 |
+| Surge（v6.0.0 域名，已更新） | https://poetry-wisdom-20261225-v6-0-grokstudy.surge.sh/ | v7.0.0 |
+| Netlify（v6.0.0 站点，已更新） | https://poetry-wisdom-20261225-v6-0-grokstudy.netlify.app/ | v7.0.0 |
+| Surge（v5.1.0 域名，已更新） | https://poetry-wisdom-20261129-v5-1-grokstudy.surge.sh/ | v7.0.0 |
+| Netlify（v5.1.0 站点，已更新） | https://poetry-wisdom-20261129-v5-1-grokstudy.netlify.app/ | v7.0.0 |
+| Surge（v5.0.0 域名，已更新） | https://poetry-wisdom-20261129-v5-0-grokstudy.surge.sh/ | v7.0.0 |
+| Netlify（v5.0.0 站点，已更新） | https://poetry-wisdom-20261129-v5-0-grokstudy.netlify.app/ | v7.0.0 |
+| Surge（v4.3.0 域名，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.surge.sh/ | v7.0.0 |
+| Netlify（v4.3.0 站点，已更新） | https://poetry-wisdom-20261122-v4-3-grokstudy.netlify.app/ | v7.0.0 |
+| Surge（v4.2.0 域名，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.surge.sh/ | v7.0.0 |
+| Netlify（v4.2.0 站点，已更新） | https://poetry-wisdom-20261122-v4-2-grokstudy.netlify.app/ | v7.0.0 |
+| Surge（v4.1.0 域名，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.surge.sh/ | v7.0.0 |
+| Netlify（v4.1.0 站点，已更新） | https://poetry-wisdom-20261121-v4-1-grokstudy.netlify.app/ | v7.0.0 |
+| Surge（v4.0.0 域名，已更新） | https://poetry-wisdom-20261119-v4-0-grokstudy.surge.sh/ | v7.0.0 |
+| Netlify（v4.0.0 站点，已更新） | https://poetry-wisdom-20261119-v4-grokstudy.netlify.app/ | v7.0.0 |
+| Surge（v3.0.0 域名，已更新） | https://poetry-wisdom-20261114-v3-0-grokstudy.surge.sh/ | v7.0.0 |
+| Surge（v2.1.0 域名，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.surge.sh/ | v7.0.0 |
+| Surge（v2.0.0 域名，已更新） | https://poetry-wisdom-20261114-v2-0-grokstudy.surge.sh/ | v7.0.0 |
+| Surge（原域名，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.surge.sh/ | v7.0.0 |
+| Netlify（v3.0.0 站点，已更新） | https://poetry-wisdom-20261114-v3-grokstudy.netlify.app/ | v7.0.0 |
+| Netlify（v2.1.0 站点，已更新） | https://poetry-wisdom-20261114-v2-1-grokstudy.netlify.app/ | v7.0.0 |
+| Netlify（v2.0.0 站点，已更新） | https://poetry-wisdom-20261114-v2-grokstudy.netlify.app/ | v7.0.0 |
+| Netlify（原站点，已更新） | https://poetry-wisdom-20261023-v1-grokstudy.netlify.app/ | v7.0.0 |
 | Surge（v1.1.0 存档别名） | https://poetry-wisdom-20261024-v1-1-grokstudy.surge.sh/ | v1.1.0 |
+| 发布 v7.0.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v7.0.0 | |
 | 发布 v6.0.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v6.0.0 | |
 | 发布 v5.1.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v5.1.0 | |
 | 发布 v5.0.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/Poetry-Wisdom-Books-20261023-GROKstudy/releases/tag/v5.0.0 | |
@@ -170,6 +173,14 @@
 | v2.0.0 | 2026-11-14 | 全面优化：本质核心；三视图地图（情景讲解图、离线地形图、14 个来源并自动切换的实时地图），新增 4 幅地图；统一标注系统与图例；新配色；性能优化；新增 5 段 CCI 摘录；8 种宽度多轮检查；新增 Surge 与 Netlify v2 域名 |
 | v1.1.0 | 2026-10-24 | 经文逐字核对：全站 241 处带出处的短引语与和合本核对一致（另有 92 处无出处引语在五卷全书中检索到），修正约 76 处用字或标点差异，转述改为「」或标注意译／概括；新增 26 段威斯敏斯特标准逐字引文（RTF-USA 译本，注明 PDF 页码），信条页新增逐字的威斯敏斯特经文脚注索引；在 390/768/1440 px 下重新检查版面；新增 Surge 版本别名 |
 | v1.0.0 | 2026-10-23 | 首次发布：12 页完整内容，三平台部署 |
+
+## 🆕 v7.0.0 更新（2026-12-26）
+1. **参考站导航与目录重构**：深入学习 `whole-bible-study-continental-GROKstudy` 的目录与导航架构，将全站 17 页重组为 **①–⑥ 分组编号下拉导航（1.1–6.3）**，侧栏目录升级为「展开到 1级 / 2级 / 3级 / 全部」层级条＋分组页面列表，保持可折叠、可拖动调宽、与正文标题 100% 同步且零跳号。
+2. **首页重构与导览后置**：`index.html` 直接进入核心 **「圣经 · 诗歌智慧书」** 总览（去掉冗余「全本」字样）；原站内导航说明移至倒数第二项 `guide.html`（`6.2 🧭 导航与使用指南`）；`bible.html` 保留无损重定向（含 `#hash`），全站内部链接零死链。
+3. **正文净化与页脚统一注释**：全站审计删除打断阅读的括号元说明（如「（逐字引文）」「（CCI 原页）」「（意译）」等），并将全部注释、说明与标注图例统一归入每页底部 `<footer class="foot">` 的「📚 来源与说明」区块。
+4. **排版与明暗双主题对比度优化**：优化段落与卡片呼吸感；全面加固亮色日间主题（`data-theme="day"`）与暗色主题的文字、下拉菜单、卡片及 SVG 图表标签对比度。
+5. **全站经文弹窗覆盖升级（RCUV 2010）**：修复 `sref.py` 对带空格经文出处（如 `申 30:15-20`、`太 12:33-42`）的识别，全站正文经文均可点击弹出和合本修订版（2010，信望爱站按需读取，不收录版权文本），再次点击／点空白／按 Esc 关闭。
+6. **新增「专题深读」（`topics.html`）**：新增三大欧陆改革宗核心专题——① **改革宗公共敬拜与唱诗传统**（日内瓦诗篇集、罪—救赎—感恩礼仪流程图、HC 116 / WCF 21.5）；② **智慧书与基督徒的日常呼召（家庭、工作与理财）**（箴言 × 传道书圣召对照图、HC 104 / 108–112）；③ **哀歌、苦难神学与改革宗牧养关怀**（哀歌四步弧线、约伯三友 vs 改革宗牧养表、HC 1 / 27–28 / BC 13）；配 5 模式图标记忆地图、翻卡与 10 题错题重做自测。
 
 ## 🆕 v6.0.0 更新（2026-12-25）
 1. **内容修正与全站一致**：修正速记中心五卷总表雅歌「神的答案」引文为 `爱情如死之坚强（歌8:6–7）`；消除全站 16 页所有小节编号跳号并保持正文与侧边目录 100% 同步；统一箴言结构表述为「七段：序言加六个集子」、戈弗雷《爱上诗篇》为「49 章（共 52 个单元）」。

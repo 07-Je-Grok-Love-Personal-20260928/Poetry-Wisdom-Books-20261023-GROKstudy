@@ -3,22 +3,31 @@ import re, html
 from lib import VERSION, DATE, TAG, automark
 MK_EXTRA = {}
 PAGES = [
- ('index', '🏛️', '首页', '总览与学习路径'),
- ('bible', '🌍', '整本圣经', '圣经神学 · 圣约神学'),
+ ('index', '📖', '圣经', '诗歌智慧书总览 · 圣经神学 · 圣约神学'),
  ('job', '🌪️', '约伯记', '苦难中的信靠'),
  ('psalms', '🎼', '诗篇', '圣约子民的祷告与敬拜'),
- ('psalms-love', '💗', '爱上诗篇', '戈弗雷导读 · 49 章（共 52 单元）'),
- ('psalms-devotional', '🏡', '家庭灵修', '诗篇 366 天'),
- ('psalms-love-read', '📗', '爱上诗篇·阅读版', '49 章（52 单元）卡片 · 核心与要点'),
- ('psalms-devotional-read', '📘', '家庭灵修·阅读版', '366 天卡片 · 一句核心'),
  ('proverbs', '🦉', '箴言', '敬畏耶和华的日常智慧'),
  ('eccl', '🌫️', '传道书', '日光之下的虚空与敬畏'),
  ('song', '🌹', '雅歌', '盟约之爱的歌'),
+ ('psalms-love', '💗', '爱上诗篇', '戈弗雷导读 · 49 章（共 52 单元）'),
+ ('psalms-love-read', '📗', '爱上诗篇·阅读版', '49 章（52 单元）卡片 · 核心与要点'),
+ ('psalms-devotional', '🏡', '家庭灵修', '诗篇 366 天'),
+ ('psalms-devotional-read', '📘', '家庭灵修·阅读版', '366 天卡片 · 一句核心'),
+ ('topics', '🔍', '专题深读', '公共敬拜 · 日常呼召 · 哀歌与牧养'),
  ('confessions', '📜', '信条对照', '三项联合信条 × 智慧书'),
  ('creeds', '🕯️', '三大信经', '干净诵读版 · 背诵'),
  ('compare', '⚖️', '信经对比', '异同 · 异端 · 为何三份'),
- ('memory', '🧠', '速记中心', '口诀 · 卡片 · 自测'),
- ('sources', '🔗', '来源', '出处与核对'),
+ ('memory', '🧠', '速记中心', '口诀 · 卡片 · 读经计划 · 自测'),
+ ('guide', '🧭', '导航与使用指南', '五卷一览 · 学习路径'),
+ ('sources', '🔗', '来源与版本', '出处 · 方法 · 版本记录'),
+]
+NAV_GROUPS = [
+ ('①', '📖', '圣经', ['index']),
+ ('②', '🎼', '五卷书', ['job', 'psalms', 'proverbs', 'eccl', 'song']),
+ ('③', '📚', '诗篇读本', ['psalms-love', 'psalms-love-read', 'psalms-devotional', 'psalms-devotional-read']),
+ ('④', '🔍', '专题', ['topics']),
+ ('⑤', '🕊️', '信条与信经', ['confessions', 'creeds', 'compare']),
+ ('⑥', '🧠', '速记·导览', ['memory', 'guide', 'sources']),
 ]
 S_IDX = []
 def S(id, icon, title, body, cls=''):
@@ -58,9 +67,10 @@ BOOK_PARTS = [('核心与总览', '💎', ('core', 'ess', 'glance', 'bible', 'co
 PAGE_PARTS = {
   'psalms-love': [('导读与总览', '💎', ('core', 'viz', 'intro')), ('五卷书逐章', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('结论 · 对照 · 记忆', '🎆', ('final', 'notes', 'mem'))],
   'psalms-devotional': [('总览', '💎', ('core', 'viz')), ('五卷 · 310 天', '📚', ('b1', 'b2', 'b3', 'b4', 'b5')), ('附录 · 56 天', '✝️', ('a1', 'a2', 'a3')), ('对照与记忆', '🧠', ('notes', 'mem'))],
-  'bible': [('核心与正典', '💎', ('core', 'canon')), ('圣经神学与圣约', '🤝', ('bt', 'cov')), ('历史与地理', '🧭', ('time', 'geo')),
+  'index': [('核心与正典', '💎', ('core', 'canon')), ('圣经神学与圣约', '🤝', ('bt', 'cov')), ('历史与地理', '🧭', ('time', 'geo')),
             ('智慧、诗歌与信条', '🦉', ('wm', 'wis', 'poetry', 'hpoem', 'ane', 'anew')), ('贯穿五卷的主线', '🧵', ('thread', 'wf', 'christ', 'covp', 'mat')), ('学习路径', '🧭', ('path',))],
   'compare': [('总览与对照', '⚖️', ('over', 'side', 'same', 'diff')), ('历史：异端与会议', '🏛️', ('here', 'map')), ('为什么三份 · 记忆', '🧠', ('why', 'wis', 'mem'))],
+  'topics': [('公共敬拜与唱诗', '⛪', ('wors',)), ('日常呼召与工作家庭', '🏡', ('voc',)), ('哀歌、苦难与牧养', '🕊️', ('lam',)), ('专题速记与自测', '🧠', ('mem',))],
 }
 for _p in ('job', 'psalms', 'proverbs', 'eccl', 'song'): PAGE_PARTS[_p] = BOOK_PARTS
 def structure(pid, main):
@@ -155,8 +165,26 @@ def page(pid, hero, main, accent='#f5b83d'):
             _kws = ' '.join(dict.fromkeys(re.sub(r'<[^>]+>', '', _x).strip() for _x in re.findall(r'<(?:th[^>]*|b)>(.*?)</(?:th|b)>', _seg, re.S) if len(re.sub(r'<[^>]+>', '', _x).strip()) <= 24))
             _txt = (_txt[:120] + (' ' + _kws if _kws else ''))[:380]
         S_IDX.append({'p': pid + '.html', 'pt': me[2], 'id': _hid, 't': _t, 'k': _txt})
-    nav = ''.join(f'<a class="pg{" on" if p[0]==pid else ""}" href="{p[0]}.html"><i>{p[1]}</i><span>{p[2]}</span></a>' for p in PAGES if '-' not in p[0] or p[0] == pid)
-    pnav = ''.join(f'<li><a class="{"on" if p[0]==pid else ""}" href="{p[0]}.html"><i>{p[1]}</i>{p[2]}<small>{p[3]}</small></a></li>' for p in PAGES)
+    pmap = {p[0]: p for p in PAGES}
+    nav_parts = []
+    pnav_parts = []
+    for gi, (gn, gic, gname, pids) in enumerate(NAV_GROUPS, 1):
+        gon = pid in pids
+        items = ''.join(
+            f'<a href="{x}.html" class="{"on" if x==pid else ""}"><span class="pno">{gi}.{pi}</span>{pmap[x][1]} {pmap[x][2]}<small>{pmap[x][3]}</small></a>'
+            for pi, x in enumerate(pids, 1)
+        )
+        if len(pids) == 1:
+            x = pids[0]
+            nav_parts.append(f'<div class="ng{" on" if gon else ""}"><a class="ngb" href="{x}.html"><span class="gn">{gn}</span><span class="gi">{gic}</span>{gname}</a></div>')
+        else:
+            nav_parts.append(f'<div class="ng{" on" if gon else ""}"><button type="button" class="ngb" aria-haspopup="true" aria-expanded="false"><span class="gn">{gn}</span><span class="gi">{gic}</span>{gname}<i>▾</i></button><div class="ndd" role="menu"><b class="ndh">{gn} {gname}</b>{items}</div></div>')
+        pnav_parts.append(f'<li class="pg-hd">{gn} {gic} {gname}</li>' + ''.join(
+            f'<li><a class="{"on" if x==pid else ""}" href="{x}.html"><span class="pno">{gi}.{pi}</span><i>{pmap[x][1]}</i><span>{pmap[x][2]}<small>{pmap[x][3]}</small></span></a></li>'
+            for pi, x in enumerate(pids, 1)
+        ))
+    nav = ''.join(nav_parts)
+    pnav = ''.join(pnav_parts)
     i = [p[0] for p in PAGES].index(pid)
     prev = PAGES[i-1] if i > 0 else None; nxt = PAGES[i+1] if i < len(PAGES)-1 else None
     pn = '<nav class="pn">' + (f'<a href="{prev[0]}.html">← {prev[1]} {prev[2]}</a>' if prev else '<span></span>') + (f'<a href="{nxt[0]}.html">{nxt[1]} {nxt[2]} →</a>' if nxt else '<span></span>') + '</nav>'
@@ -173,11 +201,12 @@ def page(pid, hero, main, accent='#f5b83d'):
 <div id="prog" aria-hidden="true"></div>
 <header class="top"><button id="tocbtn" class="ib" aria-label="显示/隐藏目录" title="目录（T）">☰</button>
 <a class="brand" href="index.html"><b>诗歌智慧书</b><small>GROKstudy · {VERSION}</small></a>
-<nav class="pages" aria-label="页面">{nav}</nav>
+<nav class="nav" aria-label="全站分组导航">{nav}</nav>
 <div class="tools"><button class="ib" id="legbtn" aria-label="标记图例" title="标记图例（L）">🖍️</button><button class="ib" id="fsm" aria-label="A- 缩小字号">A-</button><button class="ib" id="fsp" aria-label="A+ 放大字号">A+</button><button class="ib" id="themebtn" aria-label="切换主题">🌓</button></div></header>
 <aside id="toc" aria-label="目录"><div class="toc-bar"><b>📑 目录</b><span><button class="mini" id="tocfull" title="全宽／还原">⤢</button><button class="mini" id="tocx" title="隐藏目录">✕</button></span></div><div class="toc-in">
-<input id="q" type="search" placeholder="🔍 搜索全站标题…" aria-label="搜索"><ol id="qres"></ol>
-<div class="toc-h">本页目录<span class="toc-lv" role="group" aria-label="展开层级"><button class="mini" data-lv="1" title="只看一级">一级</button><button class="mini" data-lv="2" title="展开到二级">二级</button><button class="mini" data-lv="3" title="全部展开">三级</button></span></div><ol class="toc-list" data-pid="{pid}">{toc}</ol>
+<div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" title="只看一级" aria-pressed="false">1级</button><button type="button" data-lv="2" title="展开到二级" aria-pressed="false">2级</button><button type="button" data-lv="3" title="展开到三级" aria-pressed="false">3级</button><button type="button" data-lv="9" title="全部展开" aria-pressed="false">全部</button></div>
+<input id="q" type="search" placeholder="🔍 筛选目录 / 搜索全站…" aria-label="筛选目录或搜索全站"><ol id="qres"></ol>
+<div class="toc-h">本页目录</div><ol class="toc-list" data-pid="{pid}">{toc}</ol>
 <a class="toc-src" href="#srcnotes">📚 来源与说明</a><div class="toc-h">全站页面</div><ol class="toc-pages">{pnav}</ol></div><div id="tocgrip" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" aria-valuenow="300" aria-valuemin="220" aria-valuemax="820" tabindex="0" title="拖动调整宽度（双击还原）"></div></aside>
 <div id="scrim"></div>
 <div id="legpop" role="dialog" aria-label="笔记标记图例"><h4>🖍️ 笔记标记图例 <button class="mini" id="legx" aria-label="关闭图例">关闭</button></h4>{LEGEND}</div>
@@ -198,5 +227,5 @@ def footer_notes(notes):
     cards = ''.join(f'<div class="srcc"><b>{t}</b><div>{h}</div></div>' for t, h in notes)
     std = ''.join(f'<div class="srcc std"><b>{t}</b><div>{h}</div></div>' for t, h in STD_NOTES)
     return (f'<footer class="foot"><details class="srcfoot" id="srcnotes"><summary><span>📚 来源与说明</span><small>{len(notes) + len(STD_NOTES)} 条 · 出处 · 方法 · 版本</small></summary>'
-            f'<div class="srcgrid">{cards}{std}<div class="srcc std"><b>🏷️ 版本</b><div>{TAG} · {VERSION} · {DATE}（UTC+8） · <a href="sources.html#o-ver">版本记录</a> · <a href="sources.html">全部来源与方法</a></div></div></div></details>'
+            f'<div class="srcgrid">{cards}{std}<div class="srcc std"><b>🖍️ 标注与配色图例</b><div>{LEGEND}</div></div><div class="srcc std"><b>🏷️ 版本</b><div>{TAG} · {VERSION} · {DATE}（UTC+8） · <a href="sources.html#o-ver">版本记录</a> · <a href="sources.html">全部来源与方法</a></div></div></div></details>'
             f'<p class="foot-l">📚 诗歌智慧书深读 · GROKstudy · {VERSION}</p></footer>')

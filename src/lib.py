@@ -2,7 +2,7 @@
 import json, re, html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import cuv
-VERSION = "v6.0.0"; DATE = "2026-12-25"; TAG = "poetry-wisdom-20261225-v6.0.0-GROKstudy"
+VERSION = "v7.0.0"; DATE = "2026-12-26"; TAG = "Poetry-Wisdom-Books-20261226-v7.0.0-GROKstudy"
 CCI = '/workspace/cci/'
 HC = json.load(open(CCI + 'heidelberg.json')); BC = json.load(open(CCI + 'belgic.json')); CD = json.load(open(CCI + 'dort.json'))
 CR = json.load(open(CCI + 'creeds.json'))
