@@ -360,13 +360,20 @@ BIBLE_STORY = [('pat', '族长时代（故事背景）', '约伯的故事背景�
 BIBLE_KW = [('fear', '敬畏耶和华', G), ('wis', '智慧', B), ('suf', '苦难与护理', O), ('wor', '敬拜与祷告', N), ('van', '虚空与盼望', T), ('love', '立约之爱', K)]
 
 # ---------------- 首页：全站导航图 ----------------
-NAV_PARTS = [('入门', ('index', 'bible', 'sources'), G), ('五卷书', ('job', 'psalms', 'proverbs', 'eccl', 'song'), O),
-             ('诗篇读本', ('psalms-love', 'psalms-love-read', 'psalms-devotional', 'psalms-devotional-read'), N), ('信条与信经', ('confessions', 'creeds', 'compare'), P), ('记忆', ('memory',), K)]
-NAV_PATH = ['index', 'bible', 'job', 'psalms', 'psalms-love', 'psalms-devotional', 'proverbs', 'eccl', 'song', 'confessions', 'creeds', 'compare', 'memory',
-            'psalms-love-read', 'psalms-devotional-read', 'sources']
-NAV_STORY = [('a', '第一步：看整本圣经', ('index', 'bible'), G), ('b', '第二步：五卷书逐卷', ('job', 'psalms', 'proverbs', 'eccl', 'song'), O),
-             ('c', '第三步：诗篇读本', ('psalms-love', 'psalms-love-read', 'psalms-devotional', 'psalms-devotional-read'), N),
-             ('d', '第四步：信条与信经', ('confessions', 'creeds', 'compare'), P), ('e', '第五步：复习与核对', ('memory', 'sources'), K)]
+NAV_PARTS = [
+    ('圣经与五卷', ['index', 'job', 'psalms', 'proverbs', 'eccl', 'song'], 'var(--blue)'),
+    ('诗篇读本', ['psalms-love', 'psalms-love-read', 'psalms-devotional', 'psalms-devotional-read'], 'var(--green)'),
+    ('专题深读', ['topics'], 'var(--teal)'),
+    ('信条与信经', ['confessions', 'creeds', 'compare'], 'var(--purple)'),
+    ('速记与导览', ['memory', 'guide', 'sources'], 'var(--gold)'),
+]
+NAV_STORY = [
+    ('1', '第一步：圣经总览与五卷', ['index', 'job', 'psalms', 'proverbs', 'eccl', 'song'], 'var(--blue)'),
+    ('2', '第二步：诗篇读本与专题', ['psalms-love', 'psalms-love-read', 'psalms-devotional', 'psalms-devotional-read', 'topics'], 'var(--green)'),
+    ('3', '第三步：信条与信经', ['confessions', 'creeds', 'compare'], 'var(--purple)'),
+    ('4', '第四步：速记、导览与来源', ['memory', 'guide', 'sources'], 'var(--gold)'),
+]
+NAV_PATH = ['index', 'job', 'psalms', 'proverbs', 'eccl', 'song', 'psalms-love', 'psalms-love-read', 'psalms-devotional', 'psalms-devotional-read', 'topics', 'confessions', 'creeds', 'compare', 'memory', 'guide', 'sources']
 
 # ---------------- 信经：短标题（本站）；完整标题＝CCI 原文行 ----------------
 AP = [('父与创造', '🌍'), ('独生子主', '👑'), ('感孕降生', '👶'), ('受难受死', '✝️'), ('第三天复活', '🌅'), ('升天坐右', '☁️'),

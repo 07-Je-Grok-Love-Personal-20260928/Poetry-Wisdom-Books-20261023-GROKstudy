@@ -368,7 +368,7 @@ def inject(pid, main):
         main = _after(main, 'r-geo', S('r-solmap', '⛵', '所罗门的世界：贸易路线地图', map_solomon()))
     if pid == 'eccl':
         main = _after(main, 'e-time', S('e-sol', '🎬', '故事播放器：所罗门的兴衰 × 传道书', sp_solomon()))
-    if pid == 'bible':
+    if pid == 'index':
         main = _after(main, 'b-poetry', S('b-hpoem', '🎼', '希伯来诗歌图解：平行 · 交错 · 离合', hpoem()) +
                       S('b-ane', '🏺', '古代近东智慧文学比较', ane_panel()) +
                       S('b-anew', '🗺️', '智慧传统的时间地图', map_ane_time()) +

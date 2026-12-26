@@ -80,8 +80,8 @@ def build():
         rows = ''.join(f'<li><span class="chip">{tag(e[0], e[1], e[2])} · 脚注 {e[3]}</span> <q class="cq">{snip(e[0], e[1], e[2], e[3])}</q> <span class="muted">→ {html.escape(e[4])}</span></li>' for e in ix[b])
         body += f'<details class="acc"{" open" if len(ix[b]) < 10 else ""}><summary>{b}（{len(ix[b])} 条脚注）</summary><ul class="tight">{rows}</ul></details>'
     body += H3('f-west-t', '主题对照（条目位置）', table(['主题', '三项联合信条', '威斯敏斯特标准（条目位置）'], [
-            ['圣经正典', 'BC 4–7', 'WCF 1.2–1.3'], ['以经解经', 'BC 7', '<a href="bible.html#b-wm1">WCF 1.9</a>'], ['神的护理', 'HC 27–28；BC 13', '<a href="job.html#j-wm1">WCF 5.1</a>；<a href="proverbs.html#r-wm2">WSC 11</a>'],
-            ['神的预旨', 'CD 第一项教义', '<a href="proverbs.html#r-wm1">WCF 3.1</a>'], ['行为之约与恩典之约', '（HC 6–11 隐含）；BC 14', '<a href="bible.html#b-wm2">WCF 7.2–7.3</a>（明确称“行为之约”）'],
+            ['圣经正典', 'BC 4–7', 'WCF 1.2–1.3'], ['以经解经', 'BC 7', '<a href="index.html#b-wm1">WCF 1.9</a>'], ['神的护理', 'HC 27–28；BC 13', '<a href="job.html#j-wm1">WCF 5.1</a>；<a href="proverbs.html#r-wm2">WSC 11</a>'],
+            ['神的预旨', 'CD 第一项教义', '<a href="proverbs.html#r-wm1">WCF 3.1</a>'], ['行为之约与恩典之约', '（HC 6–11 隐含）；BC 14', '<a href="index.html#b-wm2">WCF 7.2–7.3</a>（明确称“行为之约”）'],
             ['敬拜中唱诗篇', '多特教会法规第 69 条', '<a href="psalms.html#p-wm1">WCF 21.5</a>（“以感恩的心吟唱诗篇”）'], ['祷告', 'HC 116–129', '<a href="psalms.html#p-wm2">WSC 98</a>；<a href="psalms.html#p-wm3">WLC 186</a>'],
             ['人生的目的', 'HC 1', '<a href="eccl.html#e-wm1">WSC 1；WLC 1</a>'], ['基督三职', 'HC 31', 'WSC 23–26；WLC 42–45'], ['十诫', 'HC 92–115', 'WSC 41–81；WLC 91–148']]))
     body += NOTE('来源与引用规则', f'威斯敏斯特标准的中文引文一律逐字采用 <a href="{wm.RTF_URL}" target="_blank" rel="noopener">{wm.RTF_NAME}</a>（© 2024 RTF-USA，允许免费传播），每段引文都注明 PDF 页码。少数无法与 PDF 逐字核对的段落（WSC 4、WLC 109）本站没有引用。英文原文可参阅 <a href="https://www.opc.org/confessions.html" target="_blank" rel="noopener">opc.org</a>。')
